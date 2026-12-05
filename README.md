@@ -72,4 +72,4 @@ You stay signed in. The PIN keeps the app private if someone picks up your phone
 | `firebase.js` | Sign-in screen and sync |
 | `firestore.rules` | Who can read and write (paste into Firebase) |
 | `sw.js` | Offline support and fast loading |
-| `manifest.webmanifest`, `icons/` | Makes it installable with its own icon |
+| `manifest.webmanifest`, `*.png` | Makes it installable with its own icon |
