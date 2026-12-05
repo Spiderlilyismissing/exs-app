@@ -270,6 +270,25 @@ input[type=date].in{min-height:48px}
 #ps{flex:none}
 .navb{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;padding:0 0 3px;font-weight:700}
 .navb:disabled{opacity:.35;cursor:default}
+.home-names{text-align:center;margin:0 0 6px;font-family:"Playfair Display",serif;font-size:clamp(28px,7vw,44px);line-height:1.1}
+.home-names i{font-style:normal;color:var(--acc);font-size:.7em;vertical-align:.12em;margin:0 .3em}
+.home-days{text-align:center;margin:0 0 14px}.home-days b{display:block;font-family:"Playfair Display",serif;font-size:clamp(40px,10vw,64px);color:var(--acc);line-height:1}.home-days span{font-weight:700;color:var(--soft)}
+.home-split{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin:8px 0 0}
+#view.slide-n{animation:slideN .28s ease-out}#view.slide-b{animation:slideB .28s ease-out}
+@keyframes slideN{from{opacity:0;transform:translateX(36px)}}@keyframes slideB{from{opacity:0;transform:translateX(-36px)}}
+.navlbl{font-size:12px;color:var(--soft);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9em}
+.cele{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;
+ background:radial-gradient(circle at 50% 35%,#ffd6e6 0,#e98aa8 35%,#5b2a6e 75%,#2b1631 100%);color:#fff}
+.cele h2{font-size:clamp(32px,8vw,56px);margin:10px 0 8px;line-height:1.05;text-shadow:0 2px 18px #0006;animation:pop .6s ease-out}
+.cele p{margin:4px 0;font-size:clamp(16px,4vw,20px);max-width:28em;text-shadow:0 1px 8px #0005}
+.cele .big{width:min(180px,40vw);height:auto;animation:float 3s ease-in-out infinite}
+.cele .row{justify-content:center;margin-top:18px}.cele .btn{background:#fff;color:#7a1f3d}.cele .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.cele .fl{position:absolute;bottom:-60px;animation:rise linear infinite;opacity:.45;pointer-events:none;z-index:0}
+.cele .in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;background:#2b163133;border-radius:28px;padding:22px 18px;backdrop-filter:blur(2px)}
+@keyframes rise{to{transform:translateY(-120vh) rotate(25deg)}}
+.hush{display:block;width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:20px;margin:0 auto;box-shadow:0 10px 30px #0003}
+.hush-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;aspect-ratio:1;margin:0 auto;border-radius:20px;border:3px dashed var(--line,#e5b8c8);color:var(--soft);font-weight:700}
+.hush-cap{text-align:center;margin:10px 0 0;font-family:"Playfair Display",serif;font-size:28px}
 .modal{position:fixed;inset:0;z-index:70;background:#0d071099;display:flex;align-items:center;justify-content:center;padding:20px}
 .mbox{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px -20px #000}.mbox p{margin:0 0 6px;font-weight:700;font-size:17px}
 .seg{display:flex;background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:4px;gap:4px;margin-top:10px}
@@ -306,6 +325,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 50px
 <div class="toast" id="toast" hidden></div>
 <div class="modal" id="modal" hidden><div class="mbox" role="alertdialog" aria-modal="true" aria-labelledby="mt"><p id="mt"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">Confirm</button></div></div></div>
 <div class="lb" id="lb" hidden></div>
+<div class="cele" id="cele" role="dialog" aria-modal="true" aria-label="You made it back to each other" hidden></div>
 
 <script>
 {
@@ -384,7 +404,7 @@ const GTOTAL=CH.reduce((a,c)=>a+c.q.length,0);
 const YES=["Correct! She'd be proud.","Yes! Gold star for you.","Perfect. Promotion incoming.","Look at you, learning!"];
 const NO=["Wrong. Very wrong.","Oh no. Oh no no no.","Detention.","Bold choice. Also wrong."];
 const TIERS=[[0,"Strangers Again"],[80,"Awkward Exes"],[200,"Texting Again"],[400,"Talking Stage"],[700,"Situationship"],[1100,"Spark Reignited"],[1600,"Almost Official"],[2400,"Endgame"]];
-const TABS=[["today","Today"],["deep","Get to know"],["answers","Our answers"],["games","Games"],["dates","Dates & bucket list"],["story","Our story"],["letters","Letters"],["us","Check-in"],["talk","Work it out"],["diary","Diary"],["album","Album"],["guide","Training"],["grow","Growth"],["ranks","Ranks"],["me","Profile"]];
+const TABS=[["today","Today"],["deep","Get to know"],["val","Valorant"],["answers","Our answers"],["games","Games"],["dates","Dates & bucket list"],["story","Our story"],["letters","Letters"],["us","Check-in"],["talk","Work it out"],["diary","Diary"],["album","Album"],["guide","Training"],["grow","Growth"],["ranks","Ranks"],["me","Profile"]];
 const MATCH=["Opposites attract, right?","Hmm. Interesting.","Not bad at all.","Okay, that's a little cute.","Suspiciously in sync.","Same brain. Get back together."];
 
 const JAR={
@@ -515,10 +535,11 @@ function render(){
  renderBar();const v=$("view");
  if(mode==="loading"||(mode==="shared"&&!gotPlayers)){v.innerHTML=`<article class="ch"><p class="muted">Loading your world…</p></article>`;return}
  if(mode==="shared"&&me&&!S.players[me]){v.innerHTML=banner()+joinCard();return}
- const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vBucket(),story:vStory,letters:vLetters,us:vUs,talk:vTalk,me:vMe,diary:vDiary,album:vAlbum,guide:vGuide,grow:vGrow,ranks:vRanks}[route]||vToday;
+ const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vBucket(),story:vStory,val:vVal,letters:vLetters,us:vUs,talk:vTalk,me:vMe,diary:vDiary,album:vAlbum,guide:vGuide,grow:vGrow,ranks:vRanks}[route]||vToday;
  v.innerHTML=banner()+f();
  if(route==="guide")guideUpdate();
  if(route==="diary")drawMood();
+ checkCele();
 }
 function joinCard(){return `<article class="ch"><header><span class="num">Welcome</span><h2>What should we call you?</h2></header>
  <p class="intro">This is the name the other person will see next to your answers, diary entries and photos.</p>
@@ -534,7 +555,7 @@ function reveal(q){
 }
 function emoGrid(act,sel){return `<div class="emos">${EMO.map(e=>`<button class="emo ${sel===e[0]?"on":""}" data-act="${act}" data-m="${esc(e[0])}" aria-pressed="${sel===e[0]}">${moodPic(e[0],56)}<span>${esc(e[0])}</span></button>`).join("")}</div>`}
 
-function vToday(){return vCounter()+vTodayCore()+vTank()+vMenu()}
+function vToday(){return vTank()+vCounter()+vTodayCore()+vMenu()}
 function vTodayCore(){
  const id=ME(),o=partner(),q=todayQ(),mine=ansOf(id,q),c=QC[q],mood=dayOf(id).mood,tm=o?dayOf(o).mood:null;
  const left=ALLQ.filter(x=>!ansOf(id,x)).length,dcount=Object.values(allAns(id)).filter(r=>r&&r.d&&isStr(r.a)).length;
@@ -553,21 +574,23 @@ function vTodayCore(){
 
 function nextQ(){
  const id=ME();if(deepPick&&QT[deepPick])return deepPick;
- const c=CATS.find(x=>x.k===deepCat)||CATS[0];
+ const c=CATS.find(x=>x.k===deepCat&&!VALCATS.includes(x.k))||CATS.find(x=>!VALCATS.includes(x.k));
  return c.q.map((_,i)=>c.k+"-"+i).find(q=>!ansOf(id,q)&&!skipped.has(q))||c.q.map((_,i)=>c.k+"-"+i).find(q=>!ansOf(id,q))||null;
 }
-const GROUPS=[["Flashcards: yes or no",["ync","ynu","ynv","ynf"]],["Closure & a second chance",["close","again","feel","back","grown","trust","match","next","gut","us"]],["Building something new",["bound","safe","daily","values","love","fut","plan"]],["Getting to know you",["val","basic","friend","life","fam","exp","deep"]],["Just for fun",["fun","jflirty"]]];
+const VALCATS=["val","ynv"];
+const GROUPS=[["Flashcards: yes or no",["ync","ynu","ynf"]],["Closure & a second chance",["close","again","feel","back","grown","trust","match","next","gut","us"]],["Building something new",["bound","safe","daily","values","love","fut","plan"]],["Getting to know you",["basic","friend","life","fam","exp","deep"]],["Just for fun",["fun","jflirty"]]];
 function grouped(){const used=new Set();const out=GROUPS.map(([g,ks])=>[g,ks.map(k=>CATS.find(c=>c.k===k)).filter(Boolean)]).map(([g,cs])=>{cs.forEach(c=>used.add(c.k));return [g,cs]});
- const rest=CATS.filter(c=>!used.has(c.k));if(rest.length)out.push(["More",rest]);return out.filter(x=>x[1].length)}
+ const rest=CATS.filter(c=>!used.has(c.k)&&!VALCATS.includes(c.k));if(rest.length)out.push(["More",rest]);return out.filter(x=>x[1].length)}
 
 /* ---------- flashcards ---------- */
 let fcMode=true,fcDeck="all",lastCard=null;
 const YNRE=/^(Do|Does|Did|Is|Are|Was|Were|Have|Has|Had|Would|Could|Can|Will|Should|Am)\b/;
-const DECKS=[["all","Everything"],["close","Closure & future"],["us","Us"],["val","Valorant"],["fun","Just for fun"]];
+const DECKS=[["all","Everything"],["close","Closure & future"],["us","Us"],["fun","Just for fun"]];
 const deckOf=q=>{const k=QC[q].k;if(k==="ync"||GROUPS[1][1].includes(k))return "close";if(k==="ynu"||GROUPS[2][1].includes(k))return "us";if(k==="ynv"||k==="val")return "val";return "fun"};
 const CARDS=ORDER.filter(q=>/^yn/.test(QC[q].k)||YNRE.test(QT[q]));
 const ynOf=r=>{if(!r)return null;const w=String(r.a).trim().split(/[\s.,!]/)[0];return /^(yes|no)$/i.test(w)?w[0].toUpperCase()+w.slice(1).toLowerCase():String(r.a).slice(0,40)};
-function deckCards(){return CARDS.filter(q=>fcDeck==="all"||deckOf(q)===fcDeck)}
+const curDeck=()=>route==="val"?"val":(fcDeck==="val"?"all":fcDeck);
+function deckCards(){const d=curDeck();return CARDS.filter(q=>d==="val"?deckOf(q)==="val":deckOf(q)!=="val"&&(d==="all"||deckOf(q)===d))}
 function nextCard(){const id=ME(),o=partner(),d=deckCards().filter(q=>!ansOf(id,q)&&!skipped.has(q));
  return (o&&d.find(q=>ansOf(o,q)))||d[0]||deckCards().find(q=>!ansOf(id,q))||null}
 function vCards(){
@@ -581,8 +604,8 @@ function vCards(){
   <div class="fcb"><button class="fcbtn no" data-act="fc" data-v="No" data-q="${q}" aria-label="No">No</button><button class="chip" data-act="fcskip" data-q="${q}">Skip</button><button class="fcbtn yes" data-act="fc" data-v="Yes" data-q="${q}" aria-label="Yes">Yes</button></div>
   <details class="fcn"><summary>Add a note with your answer</summary><textarea id="fcNote" maxlength="500" placeholder="Optional: explain your answer"></textarea></details>`
   :`<div class="fc done"><h2>You've answered every card here.</h2><p class="muted">Pick another deck, or switch to Write answers.</p></div>`;
- return `<article class="ch"><div class="chips">${chips}</div>
-  <p class="muted" style="margin:12px 0 0">${done} of ${dk.length} answered${o?` · you matched on ${same} of ${bothA.length} you've both answered`:""}</p>
+ return `<article class="ch">${route==="val"?"":`<div class="chips">${chips}</div>`}
+  <p class="muted" style="margin:${route==="val"?0:12}px 0 0">${done} of ${dk.length} answered${o?` · you matched on ${same} of ${bothA.length} you've both answered`:""}</p>
   ${last}${card}</article>`;
 }
 function fcAnswer(q,v){
@@ -596,11 +619,11 @@ const endDrag=e=>{if(!fcDrag||e.pointerId!==fcDrag.id)return;const dx=e.clientX-
  if(Math.abs(dx)>90){el.style.transition="transform .2s";el.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx>0?20:-20}deg)`;setTimeout(()=>fcAnswer(el.dataset.q,dx>0?"Yes":"No"),160)}
  else{el.style.transform="";el.classList.remove("ry","rn")}};
 document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",endDrag);
-document.addEventListener("keydown",e=>{if(route!=="deep"||!fcMode||!$("lock").hidden||!$("modal").hidden)return;const a=document.activeElement;if(a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT"))return;const c=$("fc");if(!c||!c.dataset.q)return;
+document.addEventListener("keydown",e=>{if(!((route==="deep"&&fcMode)||route==="val")||!$("lock").hidden||!$("modal").hidden)return;const a=document.activeElement;if(a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT"))return;const c=$("fc");if(!c||!c.dataset.q)return;
  if(e.key==="ArrowRight"){e.preventDefault();fcAnswer(c.dataset.q,"Yes")}else if(e.key==="ArrowLeft"){e.preventDefault();fcAnswer(c.dataset.q,"No")}});
 function vDeep(){
  const seg=`<div class="seg" role="tablist"><button role="tab" aria-selected="${fcMode}" class="${fcMode?"on":""}" data-act="mode" data-v="fc">Flashcards</button><button role="tab" aria-selected="${!fcMode}" class="${fcMode?"":"on"}" data-act="mode" data-v="write">Write answers</button></div>`;
- if(fcMode)return `<article class="ch"><header><span class="num">Get to know each other</span><h2>${CARDS.length} yes-or-no flashcards</h2></header><p class="intro">Answer yes or no and the next card appears. The moment you both answer a card, you see if you matched.</p>${seg}</article>`+vCards();
+ if(fcMode)return `<article class="ch"><header><span class="num">Get to know each other</span><h2>${CARDS.filter(q=>deckOf(q)!=="val").length} yes-or-no flashcards</h2></header><p class="intro">Answer yes or no and the next card appears. The moment you both answer a card, you see if you matched.</p>${seg}</article>`+vCards();
  const id=ME(),o=partner(),q=nextQ(),c=CATS.find(x=>x.k===deepCat)||CATS[0];
  const chips=grouped().map(([g,cs])=>`<h3 class="grp">${esc(g)}</h3><div class="chips">${cs.map(x=>{const n=x.q.filter((_,i)=>ansOf(id,x.k+"-"+i)).length;return `<button class="chip ${x.k===deepCat&&!deepPick?"on":""}" data-act="cat" data-k="${x.k}">${esc(x.l)} <small>${n}/${x.q.length}</small></button>`}).join("")}</div>`).join("");
  const total=ALLQ.filter(x=>ansOf(id,x)).length;
@@ -917,6 +940,7 @@ function vCounter(){
  if(!tiles.length)return `<article class="ch"><header><span class="num">Our days</span><h2>Start your counter</h2></header><p class="intro">Add the day you met and the day you started talking again, and the app counts every day from there.</p><a class="btn" href="#story" style="text-decoration:none;display:inline-flex;align-items:center">Add our dates</a></article>`;
  return `<article class="ch"><div class="tiles">${tiles.map(([n,l])=>`<div class="tile"><b>${n}</b><span>${l}</span></div>`).join("")}</div></article>`;
 }
+function usedDays(p){return Object.keys(S.days[p]||{}).filter(okDate).length}
 function together(){const id=ME(),o=partner();if(!o)return {n:0,last:null};const a=S.days[id]||{},b=S.days[o]||{};const d=Object.keys(a).filter(k=>b[k]).sort();return {n:d.length,last:d[d.length-1]||null}}
 function vTank(){
  const o=partner(),tg=together(),gap=tg.last?dayDiff(parseD(tg.last),todayD()):99;
@@ -925,13 +949,17 @@ function vTank(){
  const sc=.45+Math.min(tg.n,60)/150,pos=[[110,90],[230,70],[330,110],[60,150],[180,150],[290,165],[380,60],[140,40],[250,130]];
  const jel=pos.slice(0,count).map(([x,y],i)=>`<g class="jelly" style="animation-delay:-${i*0.9}s;opacity:${health}"><use href="#jf" transform="translate(${x} ${y}) scale(${(i?sc*.7:sc).toFixed(2)})"/></g>`).join("");
  const msg=!o?"Your aquarium starts growing once your partner joins.":gap>7?`${esc(name)} misses you both. Do something together today.`:gap>1?`It's been ${gap} days. Check in together to keep ${esc(name)} glowing.`:`${esc(name)} is glowing. You both showed up.`;
- return `<article class="ch"><header><span class="num">Our aquarium</span><h2>${esc(name)}'s tank</h2></header>
-  <p class="intro">Every day you both use the app, your jellyfish grow. A new one joins every 7 days together. Go quiet and they start to fade.</p>
+ const id=ME(),names=o?`${esc(nick(id))}<i>&amp;</i>${esc(nick(o))}`:esc(nick(id));
+ const anyDays=new Set([...Object.keys(S.days[id]||{}),...(o?Object.keys(S.days[o]||{}):[])].filter(okDate)).size;
+ return `<article class="ch"><p class="home-names">${names}</p>
+  <div class="home-days"><b>${o?tg.n:usedDays(id)}</b><span>${o?(tg.n===1?"day we've both used the app":"days we've both used the app"):(usedDays(id)===1?"day in the app":"days in the app")}</span></div>
+  ${backTogether()?`<p class="love hand" style="text-align:center;margin:0 0 12px">Back together since ${esc(fmtD(backTogether()))} 💞</p>`:""}
   <svg class="tank" viewBox="0 0 440 230" role="img" aria-label="${count} jellyfish in your aquarium"><defs><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="1" stop-color="#5d7fc4"/></linearGradient></defs>
   <rect width="440" height="230" rx="18" fill="url(#water)" opacity="${.55+health*.45}"/><path d="M0 205 Q110 190 220 205 T440 200 V230 H0Z" fill="#f3d9b1"/>
   <g fill="#fff" opacity=".5"><circle cx="400" cy="180" r="4"/><circle cx="410" cy="150" r="3"/><circle cx="395" cy="120" r="2"/><circle cx="30" cy="100" r="3"/></g>${jel}</svg>
   <p class="love hand" style="margin:12px 0 4px">${msg}</p>
-  <p class="muted">Level ${lvl} · ${plural(tg.n,"day")} together · next jellyfish in ${plural(7-tg.n%7,"day")}</p>
+  <p class="muted">${esc(name)}'s tank · level ${lvl} · next jellyfish in ${plural(7-tg.n%7,"day")}${o?` · ${plural(anyDays,"day")} at least one of you opened it`:""}</p>
+  ${o?`<div class="home-split"><span>${esc(nick(id))}: ${plural(usedDays(id),"day")}</span><span>${esc(nick(o))}: ${plural(usedDays(o),"day")}</span></div>`:""}
   <div class="row"><input class="in" id="petIn" maxlength="20" placeholder="Rename your jellyfish" style="flex:1;min-width:160px"><button class="btn ghost" data-act="pet">Rename</button></div></article>`;
 }
 function inWeek(t,off){const s=parseD(weekKey(off)),e=new Date(s);e.setDate(e.getDate()+7);const d=typeof t==="number"?new Date(t):parseD(t);return d&&d>=s&&d<e}
@@ -955,8 +983,44 @@ function vRecap(off){
   <tr><td>Most felt</td>${r.map(x=>`<td>${x.mood?esc(x.mood):"–"}</td>`).join("")}</tr></tbody></table>
   ${o?`<p class="love hand" style="margin:14px 0 0">You both answered ${shared} of the same question${shared===1?"":"s"}.</p>`:""}</article>`;
 }
-const MENU=[["deep","Get to know","663 questions, from closure to Valorant"],["answers","Our answers","Everything you've told each other"],["games","Games","Five quick games every day"],["dates","Dates & bucket list","Today's little date and your list"],["story","Our story","Timeline, counters and important dates"],["letters","Letters","Time capsules and closure letters"],["us","Check-in","Weekly sliders and where you stand"],["talk","Work it out","A calm way through disagreements"],["diary","Diary","Feelings and your mood graph"],["album","Album","Photos for each other"],["guide","Training","The guide, Part 1 and Part 2"],["grow","Growth","Track the change you want to see"],["ranks","Ranks","Points and leaderboard"],["me","Profile","You, your partner and settings"]];
+const MENU=[["deep","Get to know","Hundreds of questions, from closure to your future"],["val","Valorant","Hush, how we met, and every Valorant question"],["answers","Our answers","Everything you've told each other"],["games","Games","Five quick games every day"],["dates","Dates & bucket list","Today's little date and your list"],["story","Our story","Timeline, counters and important dates"],["letters","Letters","Time capsules and closure letters"],["us","Check-in","Weekly sliders and where you stand"],["talk","Work it out","A calm way through disagreements"],["diary","Diary","Feelings and your mood graph"],["album","Album","Photos for each other"],["guide","Training","The guide, Part 1 and Part 2"],["grow","Growth","Track the change you want to see"],["ranks","Ranks","Points and leaderboard"],["me","Profile","You, your partner and settings"]];
 const vMenu=()=>`<article class="ch"><header><span class="num">Everything</span><h2>Explore the app</h2></header><div class="menu">${MENU.map(([k,t,d])=>`<a href="#${k}"><b>${t}</b><span>${d}</span></a>`).join("")}</div></article>`;
+
+/* ---------- Valorant ---------- */
+const VALQ=(()=>{const re=/valorant|lobby|\bagents?\b|ranked|crosshair|clutch|gaming|\bduo\b/i;const out=[];
+ CATS.forEach(c=>c.q.forEach((t,i)=>{const q=c.k+"-"+i;if(c.k==="val"||(c.k!=="ynv"&&!/^yn/.test(c.k)&&re.test(t)))out.push(q)}));return out.filter(q=>QT[q]&&!CARDS.includes(q)||QC[q].k==="val")})();
+function hushPic(){let best=null;both().forEach(p=>{const x=(S.hz||{})[p];if(x&&okImg(x.img)&&(!best||(+x.t||0)>(+best.t||0)))best={...x,p}});return best}
+function valNextQ(){const id=ME();return VALQ.find(q=>!ansOf(id,q)&&!skipped.has(q))||VALQ.find(q=>!ansOf(id,q))||null}
+function vVal(){
+ const id=ME(),o=partner(),hp=hushPic(),met=sharedDate("met"),t=todayD();
+ const done=VALQ.filter(q=>ansOf(id,q)).length,q=valNextQ();
+ const vc=CARDS.filter(x=>deckOf(x)==="val"),both2=o?vc.filter(x=>ansOf(id,x)&&ansOf(o,x)):[],same=both2.filter(x=>ynOf(ansOf(id,x))===ynOf(ansOf(o,x))).length;
+ const tiles=[];if(met)tiles.push([dayDiff(parseD(met),t)+1,"days since that first lobby"]);if(o)tiles.push([same+"/"+both2.length,"Valorant cards you matched on"]);tiles.push([done+"/"+VALQ.length,"how-we-met questions you've answered"]);
+ const pic=hp?`<img class="hush" src="${hp.img}" alt="Hush"><p class="hush-cap">${esc(isStr(hp.cap)&&hp.cap?hp.cap:"Hush")}</p><p class="muted" style="text-align:center;margin:0">Added by ${esc(nick(hp.p))}</p>`
+  :`<label class="hush-empty" style="cursor:pointer"><svg viewBox="-60 -50 120 140" width="90" aria-hidden="true"><use href="#jf"/></svg>Add a picture of Hush<input type="file" id="hzfile" accept="image/*" hidden></label>`;
+ const answered=VALQ.filter(x=>ansOf(id,x));
+ const list=answered.length?`<details class="fcn" style="margin-top:16px"><summary>Read your answers side by side (${answered.length})</summary>${answered.map(x=>{const a=ansOf(id,x),b=o?ansOf(o,x):null;return `<div class="them" style="margin-top:12px"><b>${esc(QT[x])}</b><span>You: ${esc(a.a)}</span>${o?`<span>${esc(nick(o))}: ${b?esc(b.a):"<i>hasn't answered yet</i>"}</span>`:""}</div>`}).join("")}</details>`:"";
+ const write=q?`<h2 style="font-size:clamp(22px,4.5vw,32px);margin:8px 0 14px">${esc(QT[q])}</h2>
+   <textarea id="deepA" maxlength="2000" placeholder="Your answer">${esc(ansOf(id,q)?ansOf(id,q).a:"")}</textarea>
+   <div class="row"><button class="btn" data-act="deepSave" data-q="${q}">Save & next</button><button class="btn ghost" data-act="vskip" data-q="${q}">Skip for now</button></div>${reveal(q)}`
+  :`<p class="love hand">You've answered every one. Open the answers below and compare.</p>`;
+ return `<article class="ch" style="text-align:center"><header style="justify-content:center"><span class="num">Valorant</span><h2>Where it all started</h2></header>
+  <p class="intro">One lobby, one match, and here you are. This page is all about the game that brought you together.</p>${pic}
+  ${hp?`<div class="row" style="justify-content:center"><label class="btn ghost" style="display:inline-flex;align-items:center">Change picture<input type="file" id="hzfile" accept="image/*" hidden></label></div>`:""}
+  <input class="in" id="hzcap" maxlength="40" placeholder="Caption under the picture (optional)" style="max-width:420px;margin:12px auto 0;display:block">
+  <span class="muted" id="hzstat"></span></article>
+ <article class="ch"><div class="tiles">${tiles.map(([n,l])=>`<div class="tile"><b>${n}</b><span>${l}</span></div>`).join("")}</div></article>
+ <article class="ch"><header><span class="num">Yes or no</span><h2>Valorant flashcards</h2></header><p class="intro">Swipe or tap. The moment you both answer a card, you see if you matched.</p></article>${vCards()}
+ <article class="ch"><header><span class="num">How we met · ${done} of ${VALQ.length}</span></header>${write}${list}</article>`;
+}
+async function setHush(file){
+ if(!file)return;if(file.type&&!/^image\//.test(file.type)){toast("That file isn't a photo.");return}
+ const st=$("hzstat");if(st)st.textContent="Preparing…";let img;try{img=await shrink(file,900,200000)}catch{if(st)st.textContent="";toast("Couldn't read that photo. Try a JPEG or PNG.");return}
+ const rec={img,cap:(($("hzcap")?.value)||"").trim().slice(0,40),t:Date.now()},id=ME();S.hz=S.hz||{};
+ if(db&&me){try{await db.doc("p/"+me+"/hz/pic").set(rec)}catch(e){if(st)st.textContent="";toast(errMsg(e));return}}
+ S.hz[id]=rec;const ae=document.activeElement;if(ae&&ae.id==="hzcap")ae.blur();if($("hzcap"))$("hzcap").value="";toast("Picture added");render();
+}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="hzfile")setHush(e.target.files[0])});
 
 /* ---------- Our story ---------- */
 const KINDS=[["m","Milestone"],["g","Good times"],["h","Hard times"],["a","Starting again"]];
@@ -1043,12 +1107,30 @@ async function delPriv(k){if(db&&me){try{await db.doc("data/users/"+me+"/cl/"+k)
 
 /* ---------- Check-in: weekly sliders + where are we ---------- */
 const CK=[["trust","Trust"],["effort","Effort"],["comm","Communication"],["fun","Fun"],["close","Closeness"]];
-const WHERE=["Just closure","Friends","Figuring it out","Trying again"];
+const WHERE=["Just closure","Friends","Figuring it out","Trying again","Back together"];
+const BT="Back together";
+function backTogether(){const id=ME(),o=partner();if(!o)return null;const a=S.players[id],b=S.players[o];if(a?.where!==BT||b?.where!==BT)return null;
+ const t=Math.max(+a.whereAt||0,+b.whereAt||0);if(!t)return dstr();const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function celeKey(){const id=ME(),o=partner();return "xcele:"+id+":"+Math.max(+S.players[id]?.whereAt||0,+S.players[o]?.whereAt||0)}
+function checkCele(force){
+ const bt=backTogether();if(!bt||!$("lock").hidden||!$("cele").hidden)return;
+ if(!force){try{if(localStorage.getItem(celeKey()))return;localStorage.setItem(celeKey(),"1")}catch{}}
+ const id=ME(),o=partner(),met=sharedDate("met"),days=met?dayDiff(parseD(met),parseD(bt))+1:null;
+ const fl=Array.from({length:18},(_,i)=>i%3?`<span class="fl" style="left:${(i*53)%100}%;font-size:${18+(i*7)%22}px;animation-duration:${6+(i*1.7)%6}s;animation-delay:-${(i*.8)%6}s">${["💗","💞","✨","💖"][i%4]}</span>`
+  :`<svg class="fl" viewBox="-60 -50 120 140" width="${40+(i*9)%40}" style="left:${(i*37)%100}%;animation-duration:${8+(i%5)}s;animation-delay:-${i%7}s" aria-hidden="true"><use href="#jf"/></svg>`).join("");
+ const c=$("cele");c.innerHTML=`${fl}<div class="in"><svg class="big" viewBox="-60 -50 120 140" aria-hidden="true"><use href="#jf"/></svg>
+  <h2>You made it back to each other</h2><p><b>${esc(nick(id))} &amp; ${esc(nick(o))}</b></p><p>Together again since ${esc(fmtD(bt))}${days?`, ${plural(days,"day")} after that first lobby`:""}.</p>
+  <p style="opacity:.9">From exes who couldn't stay exes to this. Look after it this time. 💞</p>
+  <div class="row"><button class="btn" id="celeStory">Add it to our story</button><button class="btn ghost" id="celeClose">Close</button></div></div>`;
+ c.hidden=false;$("celeClose").focus();
+ $("celeClose").onclick=()=>{c.hidden=true};
+ $("celeStory").onclick=async()=>{c.hidden=true;await addDoc("st",{d:bt,title:"We got back together",text:"We made it back to each other.",kind:"a",c:Date.now()});toast("Added to your story")};
+}
 function ckOf(p,w){const x=L("ck",p)[w];return x&&CK.every(([k])=>Number.isInteger(x[k])&&x[k]>=1&&x[k]<=10)?x:null}
 function vUs(){
  const id=ME(),o=partner(),wk=weekKey(),mine=ckOf(id,wk),th=o?ckOf(o,wk):null;
  const mw=S.players[id]?.where,tw=o?S.players[o]?.where:null,mv=WHERE.includes(mw)?mw:null,tv=WHERE.includes(tw)?tw:null;
- const res=!o?`<p class="muted">Once your partner joins, you'll find out if you're on the same page.</p>`:!mv?`<p class="muted">Pick one to see where you both stand.</p>`:!tv?`<p class="muted">Waiting for ${esc(nick(o))} to pick.</p>`:mv===tv?`<p class="love hand">You're both on: ${esc(mv)}.</p>`:`<p class="muted">You've both picked, but not the same thing yet. That's worth talking about.</p>`;
+ const res=!o?`<p class="muted">Once your partner joins, you'll find out if you're on the same page.</p>`:!mv?`<p class="muted">Pick one to see where you both stand.</p>`:!tv?`<p class="muted">Waiting for ${esc(nick(o))} to pick.</p>`:mv===tv?(mv===BT?`<p class="love hand">You're back together 💞</p><div class="row"><button class="btn" data-act="cele">See your moment again</button></div>`:`<p class="love hand">You're both on: ${esc(mv)}.</p>`):`<p class="muted">You've both picked, but not the same thing yet. That's worth talking about.</p>`;
  const weeks=Array.from({length:8},(_,i)=>weekKey(7-i));
  const avg=x=>x?CK.reduce((s,[k])=>s+x[k],0)/CK.length:null;
  return `<article class="ch"><header><span class="num">Where are we?</span><h2>Be honest about what you want</h2></header>
@@ -1138,6 +1220,7 @@ async function wipe(){
  Object.keys(S.wk[id]||{}).forEach(k=>jobs.push("p/"+me+"/w/"+k));Object.keys(S.fb[id]||{}).forEach(k=>jobs.push("p/"+me+"/f/"+k));
  LISTS.forEach(c=>Object.keys(L(c,id)).forEach(k=>jobs.push("p/"+me+"/"+c+"/"+k)));
  Object.keys(PRIV.cl).forEach(k=>jobs.push("data/users/"+me+"/cl/"+k));
+ if(S.hz&&S.hz[id])jobs.push("p/"+me+"/hz/pic");
  if(sealOn())Object.keys(L("l",id)).forEach(k=>jobs.push("s/"+me+"/l/"+k));
  if(db&&me)for(const j of jobs)await del(j);
  S.days[id]={};S.ans[id]={};S.diary[id]=[];S.photos[id]=[];S.wk[id]={};S.fb[id]={};LISTS.forEach(c=>S[c][id]={});PRIV.cl={};
@@ -1197,7 +1280,8 @@ async function act(b,ok){
  if(a==="lopen"){if(okId(b.dataset.k))setDoc("lo",b.dataset.k,{t:Date.now()});return}
  if(a==="clsend"){const k=b.dataset.k;if(delArm!=="s"+k){delArm="s"+k;render();return}delArm=null;const x=PRIV.cl[k];if(!x)return;const ok=await sendLetter({title:x.title||"",text:x.text,open:dstr(),kind:"c",t:Date.now()},"now");if(ok){await delPriv(k);toast("Sent")}return}
  if(a==="cldel"){const k=b.dataset.k;if(delArm!==k){delArm=k;render();return}delArm=null;await delPriv(k);return}
- if(a==="where"){if(WHERE.includes(b.dataset.v))savePlayer({where:b.dataset.v});return}
+ if(a==="where"){if(WHERE.includes(b.dataset.v)&&S.players[ME()]?.where!==b.dataset.v)savePlayer({where:b.dataset.v,whereAt:Date.now()});return}
+ if(a==="cele"){checkCele(true);return}
  if(a==="cksave"){const rec={note:val("ckN").slice(0,600),t:Date.now()};CK.forEach(([k])=>{const v=+($("ck-"+k)?.value);rec[k]=Math.max(1,Math.min(10,Math.round(v)||5))});setDoc("ck",weekKey(),rec);touch();toast("Checked in");return}
  if(a==="tadd"){const feel=val("tF").slice(0,80),when=val("tW").slice(0,500);if(!feel||!when){toast("Fill in how you feel and when.");return}const ok=await addDoc("tk",{feel,when,need:val("tN").slice(0,200),ask:val("tA").slice(0,200),t:Date.now()});if(ok)toast("Shared. Take a breath.");return}
  if(a==="rpsave"){const k=b.dataset.k;if(!okId(k))return;const t=val("rp-"+k).slice(0,1000);if(!t){toast("Write a reply first.");return}b.blur();setDoc("rp",k,{text:t,t:Date.now()});toast("Reply saved");return}
@@ -1213,6 +1297,7 @@ async function act(b,ok){
  if(a==="join"){const n=($("nickIn").value||"").trim().slice(0,24);if(!n){toast("Pick a name first.");return}savePlayer({nick:n,joined:Date.now(),guide:0});return}
  if(a==="dq"){const t=($("dq").value||"").trim().slice(0,2000);if(!t){toast("Write something first.");return}b.blur();saveAns(todayQ(),t,true);toast("Saved");return}
  if(a==="mood"){saveDay({mood:b.dataset.m});return}
+ if(a==="vskip"){skipped.add(b.dataset.q);if(VALQ.every(q=>ansOf(ME(),q)||skipped.has(q)))VALQ.forEach(q=>skipped.delete(q));render();return}
  if(a==="cat"){deepCat=b.dataset.k;deepPick=null;render();return}
  if(a==="deepSave"){const q=b.dataset.q,t=($("deepA").value||"").trim().slice(0,2000);if(!t){toast("Write something first.");return}b.blur();const was=!!ansOf(ME(),q);
   if(!was)deepPick=null;saveAns(q,t,q===todayQ());toast(was?"Updated":"Saved. Here's the next one");return}
@@ -1257,13 +1342,14 @@ async function loadGuide(){let x=null;
  if(db&&me){try{const s=await db.doc("data/users/"+me+"/guide").get();if(s.exists)x=s.data()}catch{}}
  if(!x){try{x=JSON.parse(localStorage.getItem("xguide:"+ME())||"null")}catch{}}
  guideAns=cleanGuide(x&&x.a);spots={};if(x&&x.s&&typeof x.s==="object")for(const k of Object.keys(x.s))if(/^\d+-\d+$/.test(k)&&x.s[k]===true)spots[k]=true;render()}
-const NAV={s:["today"],i:0,move:false};
-function navBtns(){$("navBack").disabled=NAV.i<=0;$("navFwd").disabled=NAV.i>=NAV.s.length-1}
-$("navBack").addEventListener("click",()=>{if(NAV.i>0){NAV.i--;NAV.move=true;location.hash=NAV.s[NAV.i]}});
-$("navFwd").addEventListener("click",()=>{if(NAV.i<NAV.s.length-1){NAV.i++;NAV.move=true;location.hash=NAV.s[NAV.i]}});
+// The arrows step through the pages in order, one at a time, like turning pages.
+const tabIdx=r=>Math.max(0,TABS.findIndex(t=>t[0]===r));
+function navBtns(){const i=tabIdx(route),pv=TABS[i-1],nx=TABS[i+1],bk=$("navBack"),fw=$("navFwd");
+ bk.disabled=!pv;fw.disabled=!nx;bk.title=pv?"Back to "+pv[1]:"";fw.title=nx?"Next: "+nx[1]:"";bk.setAttribute("aria-label",pv?"Back to "+pv[1]:"Go back");fw.setAttribute("aria-label",nx?"Next: "+nx[1]:"Go forward")}
+$("navBack").addEventListener("click",()=>{const i=tabIdx(route);if(i>0)location.hash=TABS[i-1][0]});
+$("navFwd").addEventListener("click",()=>{const i=tabIdx(route);if(i<TABS.length-1)location.hash=TABS[i+1][0]});
 function go(){const h=(location.hash||"").slice(1);const r=TABS.some(t=>t[0]===h)?h:"today";
- if(NAV.move)NAV.move=false;else if(NAV.s[NAV.i]!==r){NAV.s=NAV.s.slice(0,NAV.i+1);NAV.s.push(r);if(NAV.s.length>50)NAV.s.shift();NAV.i=NAV.s.length-1}
- navBtns();if(jg)stopJelly(null);if(r!==route){route=r;delArm=null;const top=$("view").offsetTop-110;if(window.scrollY>top)window.scrollTo({top:Math.max(0,top)})}route=r;render()}
+ const prev=route;if(jg)stopJelly(null);if(r!==route){const v=$("view"),dir=tabIdx(r)>=tabIdx(prev)?"slide-n":"slide-b";v.classList.remove("slide-n","slide-b");void v.offsetWidth;v.classList.add(dir);route=r;delArm=null;const top=$("view").offsetTop-110;if(window.scrollY>top)window.scrollTo({top:Math.max(0,top)})}route=r;navBtns();render()}
 window.addEventListener("hashchange",go);
 /* ---------- lock ---------- */
 let pin="",lstate="wait",firstPin="",fails=0,coolUntil=0,hiddenAt=0;
@@ -1319,6 +1405,7 @@ function watch(id){
  db.collection("p/"+id+"/q").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data(),q=JARKEY[d.id];if(q&&x&&isStr(x.text))o[q]={a:x.text,t:x.t}});S.jar[id]=o;render()},fail);
  const wkSnap=kind=>s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(/^\d{4}-\d\d-\d\d$/.test(d.id)&&x&&x.h&&typeof x.h==="object")o[d.id]=x});S[kind][id]=o;render()};
  db.collection("p/"+id+"/w").onSnapshot(wkSnap("wk"),fail);
+ db.collection("p/"+id+"/hz").onSnapshot(s=>{S.hz=S.hz||{};const d=s.docs.find(x=>x.id==="pic");const x=d&&d.data();if(x&&okImg(x.img))S.hz[id]=x;else delete S.hz[id];render()},fail);
  db.collection("p/"+id+"/f").onSnapshot(wkSnap("fb"),fail);
  LISTS.forEach(c=>db.collection("p/"+id+"/"+c).limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(okId(d.id)&&x&&typeof x==="object")o[d.id]=x});S[c][id]=o;if(c==="l"&&id===me&&sealOn()&&!s.metadata.fromCache)migrateLetters(id);render()},fail));
  if(id===me&&sealOn())db.collection("s/"+id+"/l").limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&isStr(x.text))o[d.id]=x.text});SEAL[id]=o;render()},fail);
