@@ -869,7 +869,8 @@ $("lb").addEventListener("click",async e=>{
  const b=e.target.closest("[data-lb]");if(!b){if(e.target===$("lb"))$("lb").hidden=true;return}
  if(b.dataset.lb==="close"){$("lb").hidden=true;$("lb").style.zIndex="";return}
  if(b.dataset.lb==="jsave"){const i=+b.dataset.i,n=(($("jnIn")?.value)||"").trim().slice(0,24);const cur={...(S.players[ME()]?.jn||{})};cur[i]={n,t:Date.now()};savePlayer({jn:cur});$("lb").hidden=true;sfx("bubble");toast(n?"Named "+n:"Name removed");return}
- if(b.dataset.lb==="install"){const p=window.__bip;if(p){p.prompt();p.userChoice.finally(()=>{window.__bip=null;render()})}$("lb").hidden=true;return}
+ if(b.dataset.lb==="install"){$("lb").hidden=true;promptInstall();return}
+ if(b.dataset.lb==="copy"){try{await navigator.clipboard.writeText(appUrl());toast("Link copied. Paste it into "+(/android/i.test(navigator.userAgent)?"Chrome":"Safari"))}catch{prompt("Copy this link:",appUrl())}return}
  if(b.dataset.lb==="del"){if(!b.dataset.arm){ask("Delete this photo?","Delete",()=>{b.dataset.arm=1;b.click()});return}
   const pid=b.dataset.id,id=ME();$("lb").hidden=true;
   if(db&&me){try{await db.doc("p/"+me+"/ph/"+pid).delete()}catch(er){toast(errMsg(er));return}}
@@ -1278,7 +1279,7 @@ function vMe(){
   <label class="tog"><input type="checkbox" id="vibChk" ${prefOn("xvib",true)?"checked":""}> Little vibrations on answers and matches</label>
   <div class="row"><button class="btn" data-act="setsave">Confirm settings</button></div>
   <div class="row"><button class="btn ghost" data-act="pin">Change PIN</button><button class="btn ghost" data-act="lockme">Lock now</button></div>
-  ${window.__signOut?`<h3 class="grp" style="margin-top:24px">This device</h3><p class="muted" style="margin:0 0 8px">${window.__bip?"Install the app so it opens from its own icon, full-screen.":/iphone|ipad/i.test(navigator.userAgent)?"To install on iPhone: tap Share in Safari, then Add to Home Screen.":"To install: use your browser's Install app or Add to Home Screen option."}</p><div class="row" style="margin-top:0">${window.__bip?`<button class="btn" data-act="install">Install app</button>`:""}<button class="btn ghost" data-act="signout">Sign out</button></div>`:""}
+  ${window.__signOut?`<h3 class="grp" style="margin-top:24px">This device</h3><p class="muted" style="margin:0 0 8px">${isStandalone()?"You're using the installed app.":"Install the app so it opens from its own icon, full-screen."}</p><div class="row" style="margin-top:0">${isStandalone()?"":`<button class="btn" data-act="getapp">${window.__bip?"Install app":"Get the app"}</button>`}<button class="btn ghost" data-act="signout">Sign out</button></div>`:""}
   </article>${vDownload()}<article class="ch">
   <h3 class="grp" style="margin-top:0">Start fresh</h3><p class="muted" style="margin:0 0 8px">Deletes your answers, games, moods, diary, photos, story, letters, check-ins, bucket list and growth. Your name and profile stay. You'll be asked to confirm first.</p>
   <div class="row" style="margin-top:0"><button class="btn" data-act="wipe">Start fresh</button></div></article>`;
@@ -1331,7 +1332,7 @@ async function act(b,ok){
  const a=b.dataset.act;
  if(CONF[a]&&!ok){ask(CONF[a][0],CONF[a][1],()=>{delArm=a==="ddel"?b.dataset.id:a==="hdel"?b.dataset.h:a==="clsend"?"s"+b.dataset.k:b.dataset.k;act(b,true)});return}
  if(a==="signout"){if(window.__signOut)window.__signOut();return}
- if(a==="install"){const p=window.__bip;if(p){p.prompt();p.userChoice.finally(()=>{window.__bip=null;render()})}return}
+ if(a==="install"){getApp();return}
  if(a==="mode"){fcMode=b.dataset.v==="fc";render();return}
  if(a==="deck"){fcDeck=b.dataset.k;lastCard=null;fcRev[curDeck()]=null;render();return}
  if(a==="fcprev"){const k=curDeck(),d=fcDone();if(!d.length)return;fcRev[k]=fcRev[k]==null?d.length-1:Math.max(0,fcRev[k]-1);render();return}
@@ -1521,11 +1522,23 @@ function getAppCard(){if(isStandalone()||prefOn("xgethide",false))return "";
   <div class="row"><button class="btn" data-act="getapp">${window.__bip?"Install now":"Show me how"}</button><button class="chip" data-act="gethide">Not now</button></div></article>`}
 const SHARE_I=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`,
  PLUS_I=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`;
+const inAppBrowser=()=>/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|TikTok|musical_ly|Line\/|; wv\)/i.test(navigator.userAgent);
+const appUrl=()=>location.href.split("#")[0];
+function promptInstall(){const p=window.__bip;if(!p)return false;
+ try{p.prompt();p.userChoice.then(c=>{window.__bip=null;if(c&&c.outcome==="accepted")toast("Installing… look for the jellyfish icon 🪼");else{toast("No problem. You can install it later from Profile.")}render()}).catch(()=>{})}catch{return false}return true}
 function getApp(){const lb=$("lb");
  if(isStandalone()){toast("You're already using the app 💞");return}
+ if(promptInstall())return;
+ const url=appUrl(),andr=/android/i.test(navigator.userAgent);
+ if(inAppBrowser()){
+  lb.innerHTML=`<img src="icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px"><p class="hand" style="font-size:30px">Open it in ${andr?"Chrome":"Safari"} first</p>
+  <p>You opened the link inside another app's browser, which can't install apps.</p>
+  <div class="row" style="justify-content:center">${andr?`<a class="btn" href="intent://${url.replace(/^https?:\/\//,"")}#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a>`:""}<button class="btn ${andr?"ghost":""}" data-lb="copy">Copy the link</button><button class="btn ghost" data-lb="close">Close</button></div>
+  <p style="font-size:14px;opacity:.85">${andr?"Or tap ⋮ at the top and choose Open in Chrome.":"Or tap the ••• or compass button and choose Open in Safari."}</p>`;
+  lb.hidden=false;lb.style.zIndex=$("auth").hidden?"":"96";return}
  const steps=window.__bip?`<p>One tap and it's on your home screen.</p><div class="row" style="justify-content:center"><button class="btn" data-lb="install">Install now</button><button class="btn ghost" data-lb="close">Later</button></div>`
-  :isIOS()?`<ol class="steps"><li>Open this page in <b>Safari</b> (not Chrome or Instagram).</li><li>Tap the <b>Share</b> button ${SHARE_I} at the bottom.</li><li>Scroll down and tap <b>Add to Home Screen</b> ${PLUS_I}.</li><li>Tap <b>Add</b>. The jellyfish icon appears on your home screen.</li></ol><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Got it</button></div>`
-  :/android/i.test(navigator.userAgent)?`<ol class="steps"><li>In <b>Chrome</b>, tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>. The jellyfish icon appears on your home screen.</li></ol><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Got it</button></div>`
+  :isIOS()?`<ol class="steps"><li>Open this page in <b>Safari</b> (or Chrome on newer iPhones).</li><li>Tap the <b>Share</b> button ${SHARE_I} at the bottom.</li><li>Scroll down and tap <b>Add to Home Screen</b> ${PLUS_I}.</li><li>Tap <b>Add</b>. The jellyfish icon appears on your home screen.</li></ol><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Got it</button></div>`
+  :/android/i.test(navigator.userAgent)?`<ol class="steps"><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>).</li><li>If it asks, choose <b>Install</b>, not "Create shortcut". The jellyfish icon appears on your home screen.</li></ol><p style="font-size:14px;opacity:.85">Using Samsung Internet? Tap ☰, then <b>Add page to</b> → <b>Home screen</b>.</p><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Got it</button></div>`
   :`<ol class="steps"><li>In <b>Chrome</b> or <b>Edge</b>, click the install icon at the right of the address bar.</li><li>Or open the browser menu and choose <b>Install app</b>.</li><li>It opens in its own window, with its own icon.</li></ol><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Got it</button></div>`;
  lb.innerHTML=`<img src="icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px"><p class="hand" style="font-size:30px">Get the app</p>${steps}`;lb.hidden=false;lb.style.zIndex=$("auth").hidden?"":"96";lb.querySelector("[data-lb]")?.focus()}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="aGet")getApp()});
