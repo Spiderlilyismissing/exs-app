@@ -341,6 +341,8 @@ input[type=date].in{min-height:48px}
 .seg button{flex:1;min-height:42px;border:0;border-radius:99px;background:transparent;color:var(--soft);font-weight:800}.seg button.on{background:var(--acc);color:#fff}
 .fc{margin:16px auto 0;max-width:520px;min-height:230px;border-radius:24px;padding:26px 22px;background:linear-gradient(160deg,var(--note),var(--card));border:2px solid var(--line);display:flex;flex-direction:column;justify-content:center;text-align:center;touch-action:pan-y;user-select:none;cursor:grab;box-shadow:0 14px 30px -18px #c9283f66;transition:border-color .15s}
 .fc h2{font-size:clamp(24px,5.5vw,34px);margin:10px 0}.fc small{color:var(--acc);font-weight:800;font-size:13px}.fc.ry{border-color:#3e9b6b}.fc.rn{border-color:var(--acc)}.fc.done{cursor:default}
+.fcnav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:520px;margin:12px auto 0}.fcnav .chip[disabled]{opacity:.45}
+.fc.rev{border-style:dashed;border-color:var(--acc)}.fcbtn.cur{box-shadow:0 0 0 4px var(--acc)}
 .fcb{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0 6px}
 .fcbtn{width:86px;height:86px;border-radius:50%;border:0;font-weight:800;font-size:20px;color:#fff;box-shadow:0 10px 20px -10px #0007}.fcbtn.yes{background:#3e9b6b}.fcbtn.no{background:var(--acc)}.fcbtn:active{transform:scale(.94)}
 .fcn{max-width:520px;margin:8px auto 0}.fcn summary{cursor:pointer;color:var(--soft);font-weight:700;text-align:center;padding:8px}.fcn textarea{margin-top:8px}
@@ -638,29 +640,35 @@ const ynOf=r=>{if(!r)return null;const w=String(r.a).trim().split(/[\s.,!]/)[0];
 const curDeck=()=>route==="val"?"val":(fcDeck==="val"?"all":fcDeck);
 function deckCards(){const d=curDeck();return CARDS.filter(q=>d==="val"?deckOf(q)==="val":deckOf(q)!=="val"&&(d==="all"||deckOf(q)===d))}
 // The card on screen stays put until you tap Yes, No or Skip, even if the other person answers something meanwhile.
-const fcCur={};
+const fcCur={},fcRev={};
+// Cards you've already answered in this deck, in the order you first answered them.
+function fcDone(){const id=ME();return deckCards().filter(q=>ansOf(id,q)).sort((a,b)=>(+ansOf(id,a).t||+ansOf(id,a).e||0)-(+ansOf(id,b).t||+ansOf(id,b).e||0))}
+function fcRevQ(){const k=curDeck(),i=fcRev[k],d=fcDone();if(i==null||!d.length)return null;if(i>=d.length){fcRev[k]=null;return null}return d[Math.max(0,i)]}
 function nextCard(){const id=ME(),o=partner(),k=curDeck(),cur=fcCur[k];
  if(cur&&QT[cur]&&!ansOf(id,cur)&&!skipped.has(cur)&&deckCards().includes(cur))return cur;
  const d=deckCards().filter(q=>!ansOf(id,q)&&!skipped.has(q));
  return fcCur[k]=(o&&d.find(q=>ansOf(o,q)))||d[0]||deckCards().find(q=>!ansOf(id,q))||null}
 function vCards(){
- const id=ME(),o=partner(),dk=deckCards(),q=nextCard(),done=dk.filter(x=>ansOf(id,x)).length;
+ const id=ME(),o=partner(),dk=deckCards(),rq=fcRevQ(),q=rq||nextCard(),done=dk.filter(x=>ansOf(id,x)).length,dl=fcDone(),ri=fcRev[curDeck()];
+ const mineYN=rq?ynOf(ansOf(id,rq)):null,theirs=rq&&o?ansOf(o,rq):null;
+ const nav=`<div class="fcnav"><button class="chip" data-act="fcprev" ${!dl.length||(rq&&ri<=0)?"disabled":""}>‹ Previous card</button>${rq?`<span class="muted" style="font-size:14px">Earlier card ${ri+1} of ${dl.length}</span><button class="chip" data-act="fcnext">${ri>=dl.length-1?"Back to new cards ›":"Next ›"}</button>`:""}</div>`;
  const bothA=o?dk.filter(x=>ansOf(id,x)&&ansOf(o,x)):[],same=bothA.filter(x=>ynOf(ansOf(id,x))===ynOf(ansOf(o,x))).length;
  const chips=DECKS.map(([k,l])=>`<button class="chip ${fcDeck===k?"on":""}" data-act="deck" data-k="${k}">${l}</button>`).join("");
  let last="";if(lastCard&&QT[lastCard]){const a=ansOf(id,lastCard),b=o?ansOf(o,lastCard):null,m=a&&b&&ynOf(a)===ynOf(b);
   last=`<div class="last ${m?"m":""}"><small>Last card</small><b>${esc(QT[lastCard])}</b><span>You: ${esc(ynOf(a)||"–")}${o?` · ${esc(nick(o))}: ${b?esc(ynOf(b)):"waiting…"}`:""}</span>${m?(matchFx(lastCard),`<em>It's a match</em>`):b&&a?`<em class="x">Different answers. Talk about it?</em>`:""}</div>`}
  const th=q&&o?ansOf(o,q):null;
- const card=q?`<div class="fc" id="fc" data-q="${q}" tabindex="0" aria-label="Flashcard: ${esc(QT[q])}"><small>${esc(QC[q].l.replace(/^Yes or no: /,""))}${th?` · ${esc(nick(o))} already answered`:""}</small><h2>${esc(QT[q])}</h2><p class="muted">Tap yes or no below</p></div>
-  <div class="fcb"><button class="fcbtn no" data-act="fc" data-v="No" data-q="${q}" aria-label="No">No</button><button class="chip" data-act="fcskip" data-q="${q}">Skip</button><button class="fcbtn yes" data-act="fc" data-v="Yes" data-q="${q}" aria-label="Yes">Yes</button></div>
+ const card=q?`${nav}<div class="fc ${rq?"rev":""}" id="fc" data-q="${q}" tabindex="0" aria-label="Flashcard: ${esc(QT[q])}"><small>${esc(QC[q].l.replace(/^Yes or no: /,""))}${!rq&&th?` · ${esc(nick(o))} already answered`:""}</small><h2>${esc(QT[q])}</h2><p class="muted">${rq?`You said <b>${esc(mineYN||"–")}</b>${o?` · ${esc(nick(o))}: ${theirs?esc(ynOf(theirs)):"not yet"}`:""}. Tap to change it.`:"Tap yes or no below"}</p></div>
+  <div class="fcb"><button class="fcbtn no ${rq&&mineYN==="No"?"cur":""}" data-act="fc" data-v="No" data-q="${q}" aria-label="No">No</button>${rq?`<button class="chip" data-act="fcnext">Keep it</button>`:`<button class="chip" data-act="fcskip" data-q="${q}">Skip</button>`}<button class="fcbtn yes ${rq&&mineYN==="Yes"?"cur":""}" data-act="fc" data-v="Yes" data-q="${q}" aria-label="Yes">Yes</button></div>
   <details class="fcn"><summary>Add a note with your answer</summary><textarea id="fcNote" maxlength="500" placeholder="Optional: explain your answer"></textarea></details>`
-  :`<div class="fc done"><h2>You've answered every card here.</h2><p class="muted">Pick another deck, or switch to Write answers.</p></div>`;
+  :`${nav}<div class="fc done"><h2>You've answered every card here.</h2><p class="muted">Tap Previous card to change an answer, pick another deck, or switch to Write answers.</p></div>`;
  return `<article class="ch">${route==="val"?"":`<div class="chips">${chips}</div>`}
   <p class="muted" style="margin:${route==="val"?0:12}px 0 0">${done} of ${dk.length} answered${o?` · you matched on ${same} of ${bothA.length} you've both answered`:""}</p>
   ${last}${card}</article>`;
 }
 function fcAnswer(q,v){
  if(!QT[q])return;buzz(10);const note=(($("fcNote")?.value)||"").trim().slice(0,500);
- saveAns(q,v+(note?". "+note:""),q===todayQ());lastCard=q;skipped.delete(q);touch();
+ const k=curDeck(),rv=fcRev[k]!=null;saveAns(q,v+(note?". "+note:""),q===todayQ());lastCard=q;skipped.delete(q);
+ if(rv){fcRev[k]++;if(fcRev[k]>=fcDone().length)fcRev[k]=null;toast("Answer changed");render()}touch();
 }
 let fcDrag=null;
 
@@ -1325,7 +1333,9 @@ async function act(b,ok){
  if(a==="signout"){if(window.__signOut)window.__signOut();return}
  if(a==="install"){const p=window.__bip;if(p){p.prompt();p.userChoice.finally(()=>{window.__bip=null;render()})}return}
  if(a==="mode"){fcMode=b.dataset.v==="fc";render();return}
- if(a==="deck"){fcDeck=b.dataset.k;lastCard=null;render();return}
+ if(a==="deck"){fcDeck=b.dataset.k;lastCard=null;fcRev[curDeck()]=null;render();return}
+ if(a==="fcprev"){const k=curDeck(),d=fcDone();if(!d.length)return;fcRev[k]=fcRev[k]==null?d.length-1:Math.max(0,fcRev[k]-1);render();return}
+ if(a==="fcnext"){const k=curDeck();if(fcRev[k]==null)return;fcRev[k]++;if(fcRev[k]>=fcDone().length)fcRev[k]=null;render();return}
  if(a==="fc"){fcAnswer(b.dataset.q,b.dataset.v==="Yes"?"Yes":"No");return}
  if(a==="fcskip"){skipped.add(b.dataset.q);const d=deckCards();if(d.every(q=>ansOf(ME(),q)||skipped.has(q)))d.forEach(q=>skipped.delete(q));render();return}
  if(a==="setsave"){const v=$("thSel")?.value;if(["auto","light","dark"].includes(v)){try{localStorage.setItem("xtheme",v)}catch{}applyTheme()}
