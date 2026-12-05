@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Put both of your emails here, in lowercase.
+    function allowed() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['YOUR_EMAIL@example.com', 'HIS_EMAIL@example.com'];
+    }
+    // Shared space: both of you can read everything; each of you only writes your own.
+    match /p/{uid} {
+      allow read: if allowed();
+      allow write: if allowed() && request.auth.uid == uid;
+      match /{rest=**} {
+        allow read: if allowed();
+        allow write: if allowed() && request.auth.uid == uid;
+      }
+    }
+    // Private space: only you can see it (PIN, closure letters, guide progress).
+    match /u/{uid}/{rest=**} {
+      allow read, write: if allowed() && request.auth.uid == uid;
+    }
+  }
+}
