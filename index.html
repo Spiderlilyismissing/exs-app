@@ -1084,8 +1084,10 @@ const letterText=(owner,k,x)=>isStr(x.text)?x.text:((SEAL[owner]||{})[k]);
 async function sendLetter(rec,kind){
  if(!sealOn())return addDoc("l",rec);
  const {text,...meta}=rec;const did="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- try{await db.doc("s/"+me+"/l/"+did).set({text,openAt:sealAt(rec.open,kind),t:rec.t});await db.doc("p/"+me+"/l/"+did).set({...meta,sealed:1})}
- catch(e){toast(errMsg(e));return null}
+ try{await db.doc("s/"+me+"/l/"+did).set({text,openAt:sealAt(rec.open,kind),t:rec.t})}
+ catch(e){if(e&&e.code==="invalid_argument")return addDoc("l",rec); // database rules not updated yet: send it the old way
+  toast(errMsg(e));return null}
+ try{await db.doc("p/"+me+"/l/"+did).set({...meta,sealed:1})}catch(e){toast(errMsg(e));return null}
  const id=ME();ensure(id);(SEAL[id]=SEAL[id]||{})[did]=text;S.l[id][did]={...meta,sealed:1};touch();render();return did;
 }
 function fetchSeal(o,k){
