@@ -16,6 +16,12 @@ service cloud.firestore {
         allow write: if allowed() && request.auth.uid == uid;
       }
     }
+    // Sealed letters: the writer can always read their own; the other person
+    // only from the open date on, checked against Google's clock.
+    match /s/{uid}/l/{id} {
+      allow read: if allowed() && (request.auth.uid == uid || resource.data.openAt <= request.time);
+      allow write: if allowed() && request.auth.uid == uid;
+    }
     // Private space: only you can see it (PIN, closure letters, guide progress).
     match /u/{uid}/{rest=**} {
       allow read, write: if allowed() && request.auth.uid == uid;

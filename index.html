@@ -987,15 +987,16 @@ function vStory(){
 /* ---------- Letters ---------- */
 function vLetters(){
  const id=ME(),o=partner(),t=dstr();
- const inbox=o?Object.entries(L("l",o)).filter(([k,x])=>x&&isStr(x.text)&&okDate(x.open)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0)):[];
+ const inbox=o?Object.entries(L("l",o)).filter(([k,x])=>x&&(isStr(x.text)||x.sealed)&&okDate(x.open)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0)):[];
  const opened=k=>!!L("lo",id)[k];
- const sent=Object.entries(L("l",id)).filter(([k,x])=>x&&isStr(x.text)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0));
+ const sent=Object.entries(L("l",id)).filter(([k,x])=>x&&(isStr(x.text)||x.sealed)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0));
  const priv=Object.entries(PRIV.cl).filter(([k,x])=>x&&isStr(x.text)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0));
  const card=(k,x,mode)=>{const locked=x.open>t,n=locked?dayDiff(todayD(),parseD(x.open)):0;
   if(mode==="in"){if(locked)return `<div class="letter locked"><b>${esc(isStr(x.title)?x.title:"A letter")}</b><span>Locked. Opens ${esc(fmtD(x.open))} (${plural(n,"day")} to go).</span></div>`;
    if(!opened(k))return `<div class="letter"><b>${esc(isStr(x.title)?x.title:"A letter")}</b><span>${x.kind==="c"?"A closure letter. ":""}From ${esc(nick(o))}.</span><div class="row"><button class="btn" data-act="lopen" data-k="${esc(k)}">Open it</button></div></div>`;
-   return `<div class="letter open"><small>From ${esc(nick(o))} · ${esc(fmtD(x.open))}</small><b>${esc(isStr(x.title)?x.title:"A letter")}</b><p>${esc(x.text)}</p></div>`}
-  return `<div class="letter ${mode==="priv"?"":"open"}"><small>${mode==="priv"?"Private, only you can see this":locked?`Opens for ${o?esc(nick(o)):"them"} on ${esc(fmtD(x.open))}`:(o&&L("lo",o)[k]?"Opened":"Delivered")}</small><b>${esc(isStr(x.title)?x.title:"Untitled")}</b><p>${esc(x.text)}</p>
+   const tx=letterText(o,k,x);if(tx==null)fetchSeal(o,k);
+   return `<div class="letter open"><small>From ${esc(nick(o))} · ${esc(fmtD(x.open))}</small><b>${esc(isStr(x.title)?x.title:"A letter")}</b><p>${tx==null?`<i class="muted">Unsealing…</i>`:esc(tx)}</p></div>`}
+  return `<div class="letter ${mode==="priv"?"":"open"}"><small>${mode==="priv"?"Private, only you can see this":locked?`Opens for ${o?esc(nick(o)):"them"} on ${esc(fmtD(x.open))}`:(o&&L("lo",o)[k]?"Opened":"Delivered")}</small><b>${esc(isStr(x.title)?x.title:"Untitled")}</b><p>${esc(mode==="priv"?x.text:(letterText(id,k,x)??""))}</p>
    <div class="row">${mode==="priv"?`<button class="btn" data-act="clsend" data-k="${esc(k)}">${delArm==="s"+k?"Tap again to send":"Send it"}</button><button class="chip" data-act="cldel" data-k="${esc(k)}">${delArm===k?"Tap again to delete":"Delete"}</button>`:`<button class="chip" data-act="ldel" data-k="${esc(k)}">${delArm===k?"Tap again to unsend":"Unsend"}</button>`}</div></div>`};
  return `<article class="ch"><header><span class="num">Letters</span><h2>Say it properly</h2></header>
   <p class="intro">Write a letter that arrives now, or lock it until a date. Or write a closure letter just for yourself, and decide later whether to send it. 5 points per letter sent.</p>
@@ -1011,6 +1012,28 @@ function vLetters(){
 }
 let lkind="now";
 const PRIV={cl:{}};
+/* Sealed letters: the words live in s/{owner}/l/{id}; the database only lets the other person read them from the open date on. */
+const SEAL={},sealBusy={};
+const sealOn=()=>!!(db&&me&&window.__host==="firebase"&&!window.claude);
+const sealAt=(open,kind)=>kind==="time"?parseD(open):new Date(0);
+const letterText=(owner,k,x)=>isStr(x.text)?x.text:((SEAL[owner]||{})[k]);
+async function sendLetter(rec,kind){
+ if(!sealOn())return addDoc("l",rec);
+ const {text,...meta}=rec;const did="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ try{await db.doc("s/"+me+"/l/"+did).set({text,openAt:sealAt(rec.open,kind),t:rec.t});await db.doc("p/"+me+"/l/"+did).set({...meta,sealed:1})}
+ catch(e){toast(errMsg(e));return null}
+ const id=ME();ensure(id);(SEAL[id]=SEAL[id]||{})[did]=text;S.l[id][did]={...meta,sealed:1};touch();render();return did;
+}
+function fetchSeal(o,k){
+ const key=o+"/"+k;if(!sealOn()||sealBusy[key])return;sealBusy[key]=1;
+ db.doc("s/"+o+"/l/"+k).get().then(s=>{if(s.exists&&isStr(s.data().text)){(SEAL[o]=SEAL[o]||{})[k]=s.data().text;render()}else setTimeout(()=>{delete sealBusy[key]},60000)})
+  .catch(()=>setTimeout(()=>{delete sealBusy[key];render()},30000));
+}
+async function migrateLetters(id){
+ // Older letters kept their words next to the title. Move them into the sealed store.
+ for(const [k,x] of Object.entries(L("l",id))){if(!x||!isStr(x.text)||x.sealed)continue;
+  const {text,...meta}=x;try{await db.doc("s/"+me+"/l/"+k).set({text,openAt:x.open>dstr()?parseD(x.open):new Date(0),t:x.t||Date.now()});await db.doc("p/"+me+"/l/"+k).set({...meta,sealed:1})}catch{return}}
+}
 async function savePriv(rec){
  let k="l"+Date.now().toString(36);
  if(db&&me){try{const ref=await db.collection("data/users/"+me+"/cl").add(rec);k=ref.id}catch(e){toast(errMsg(e));return}}
@@ -1115,6 +1138,7 @@ async function wipe(){
  Object.keys(S.wk[id]||{}).forEach(k=>jobs.push("p/"+me+"/w/"+k));Object.keys(S.fb[id]||{}).forEach(k=>jobs.push("p/"+me+"/f/"+k));
  LISTS.forEach(c=>Object.keys(L(c,id)).forEach(k=>jobs.push("p/"+me+"/"+c+"/"+k)));
  Object.keys(PRIV.cl).forEach(k=>jobs.push("data/users/"+me+"/cl/"+k));
+ if(sealOn())Object.keys(L("l",id)).forEach(k=>jobs.push("s/"+me+"/l/"+k));
  if(db&&me)for(const j of jobs)await del(j);
  S.days[id]={};S.ans[id]={};S.diary[id]=[];S.photos[id]=[];S.wk[id]={};S.fb[id]={};LISTS.forEach(c=>S[c][id]={});PRIV.cl={};
  guideAns={};spots={};saveGuide();savePlayer({habits:[],where:null,guide:0});toast("Done. A fresh start.");
@@ -1163,15 +1187,15 @@ async function act(b,ok){
  if(a==="pet"){const n=val("petIn").slice(0,20);if(!n){toast("Pick a name first.");return}savePlayer({pet:n});toast("Renamed");return}
  if(a==="dsave"){const m=val("dMet"),g=val("dAgain");savePlayer({dates:{met:okDate(m)?m:null,again:okDate(g)?g:null}});toast("Dates saved");return}
  if(a==="evadd"){const t=val("evT").slice(0,60),d=val("evD");if(!t||!okDate(d)){toast("Add a name and a date.");return}await addDoc("ev",{t,d,y:!!$("evY")?.checked,c:Date.now()});toast("Date added");return}
- if(a==="evdel"||a==="stdel"||a==="bkdel"||a==="tdel"||a==="ldel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc({evdel:"ev",stdel:"st",bkdel:"bk",tdel:"tk",ldel:"l"}[a],k);return}
+ if(a==="evdel"||a==="stdel"||a==="bkdel"||a==="tdel"||a==="ldel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;if(a==="ldel"&&sealOn()){try{await db.doc("s/"+me+"/l/"+k).delete()}catch{}}await delDoc({evdel:"ev",stdel:"st",bkdel:"bk",tdel:"tk",ldel:"l"}[a],k);return}
  if(a==="stadd"){const t=val("stT").slice(0,80),d=val("stD");if(!t||!okDate(d)){toast("Add a title and a date.");return}b.disabled=true;const img=await pickPhoto($("stP"));if(img===null){b.disabled=false;return}const rec={d,title:t,text:val("stX").slice(0,1500),kind:KINDS.some(x=>x[0]===val("stK"))?val("stK"):"m",c:Date.now()};if(img)rec.img=img;await addDoc("st",rec);b.disabled=false;toast("Added to your story");return}
  if(a==="lkind"){lkind=b.dataset.k;render();return}
  if(a==="lsave"){const title=val("lT").slice(0,80),text=val("lX").slice(0,5000);if(!text){toast("Write your letter first.");return}
   if(lkind==="c"){await savePriv({title,text,t:Date.now()});return}
   const open=lkind==="time"?val("lD"):dstr();if(!okDate(open)||open<dstr()){toast("Pick a date from today on.");return}
-  const ok=await addDoc("l",{title,text,open,kind:"n",t:Date.now()});if(ok)toast(lkind==="time"?"Locked until "+fmtD(open):"Letter sent");return}
+  const ok=await sendLetter({title,text,open,kind:"n",t:Date.now()},lkind);if(ok)toast(lkind==="time"?"Locked until "+fmtD(open):"Letter sent");return}
  if(a==="lopen"){if(okId(b.dataset.k))setDoc("lo",b.dataset.k,{t:Date.now()});return}
- if(a==="clsend"){const k=b.dataset.k;if(delArm!=="s"+k){delArm="s"+k;render();return}delArm=null;const x=PRIV.cl[k];if(!x)return;const ok=await addDoc("l",{title:x.title||"",text:x.text,open:dstr(),kind:"c",t:Date.now()});if(ok){await delPriv(k);toast("Sent")}return}
+ if(a==="clsend"){const k=b.dataset.k;if(delArm!=="s"+k){delArm="s"+k;render();return}delArm=null;const x=PRIV.cl[k];if(!x)return;const ok=await sendLetter({title:x.title||"",text:x.text,open:dstr(),kind:"c",t:Date.now()},"now");if(ok){await delPriv(k);toast("Sent")}return}
  if(a==="cldel"){const k=b.dataset.k;if(delArm!==k){delArm=k;render();return}delArm=null;await delPriv(k);return}
  if(a==="where"){if(WHERE.includes(b.dataset.v))savePlayer({where:b.dataset.v});return}
  if(a==="cksave"){const rec={note:val("ckN").slice(0,600),t:Date.now()};CK.forEach(([k])=>{const v=+($("ck-"+k)?.value);rec[k]=Math.max(1,Math.min(10,Math.round(v)||5))});setDoc("ck",weekKey(),rec);touch();toast("Checked in");return}
@@ -1296,7 +1320,8 @@ function watch(id){
  const wkSnap=kind=>s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(/^\d{4}-\d\d-\d\d$/.test(d.id)&&x&&x.h&&typeof x.h==="object")o[d.id]=x});S[kind][id]=o;render()};
  db.collection("p/"+id+"/w").onSnapshot(wkSnap("wk"),fail);
  db.collection("p/"+id+"/f").onSnapshot(wkSnap("fb"),fail);
- LISTS.forEach(c=>db.collection("p/"+id+"/"+c).limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(okId(d.id)&&x&&typeof x==="object")o[d.id]=x});S[c][id]=o;render()},fail));
+ LISTS.forEach(c=>db.collection("p/"+id+"/"+c).limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(okId(d.id)&&x&&typeof x==="object")o[d.id]=x});S[c][id]=o;if(c==="l"&&id===me&&sealOn()&&!s.metadata.fromCache)migrateLetters(id);render()},fail));
+ if(id===me&&sealOn())db.collection("s/"+id+"/l").limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&isStr(x.text))o[d.id]=x.text});SEAL[id]=o;render()},fail);
  db.collection("p/"+id+"/x").limit(1000).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data(),q=JMAP[d.id]||d.id;if(QT[q]&&x&&isStr(x.a)&&(!o[q]||(+x.e||0)>(+o[q].e||0)))o[q]=x});S.ans[id]=o;render()},fail);
 }
 async function boot(){
