@@ -637,8 +637,12 @@ const CARDS=ORDER.filter(q=>/^yn/.test(QC[q].k)||YNRE.test(QT[q]));
 const ynOf=r=>{if(!r)return null;const w=String(r.a).trim().split(/[\s.,!]/)[0];return /^(yes|no)$/i.test(w)?w[0].toUpperCase()+w.slice(1).toLowerCase():String(r.a).slice(0,40)};
 const curDeck=()=>route==="val"?"val":(fcDeck==="val"?"all":fcDeck);
 function deckCards(){const d=curDeck();return CARDS.filter(q=>d==="val"?deckOf(q)==="val":deckOf(q)!=="val"&&(d==="all"||deckOf(q)===d))}
-function nextCard(){const id=ME(),o=partner(),d=deckCards().filter(q=>!ansOf(id,q)&&!skipped.has(q));
- return (o&&d.find(q=>ansOf(o,q)))||d[0]||deckCards().find(q=>!ansOf(id,q))||null}
+// The card on screen stays put until you tap Yes, No or Skip, even if the other person answers something meanwhile.
+const fcCur={};
+function nextCard(){const id=ME(),o=partner(),k=curDeck(),cur=fcCur[k];
+ if(cur&&QT[cur]&&!ansOf(id,cur)&&!skipped.has(cur)&&deckCards().includes(cur))return cur;
+ const d=deckCards().filter(q=>!ansOf(id,q)&&!skipped.has(q));
+ return fcCur[k]=(o&&d.find(q=>ansOf(o,q)))||d[0]||deckCards().find(q=>!ansOf(id,q))||null}
 function vCards(){
  const id=ME(),o=partner(),dk=deckCards(),q=nextCard(),done=dk.filter(x=>ansOf(id,x)).length;
  const bothA=o?dk.filter(x=>ansOf(id,x)&&ansOf(o,x)):[],same=bothA.filter(x=>ynOf(ansOf(id,x))===ynOf(ansOf(o,x))).length;
@@ -646,7 +650,7 @@ function vCards(){
  let last="";if(lastCard&&QT[lastCard]){const a=ansOf(id,lastCard),b=o?ansOf(o,lastCard):null,m=a&&b&&ynOf(a)===ynOf(b);
   last=`<div class="last ${m?"m":""}"><small>Last card</small><b>${esc(QT[lastCard])}</b><span>You: ${esc(ynOf(a)||"–")}${o?` · ${esc(nick(o))}: ${b?esc(ynOf(b)):"waiting…"}`:""}</span>${m?(matchFx(lastCard),`<em>It's a match</em>`):b&&a?`<em class="x">Different answers. Talk about it?</em>`:""}</div>`}
  const th=q&&o?ansOf(o,q):null;
- const card=q?`<div class="fc" id="fc" data-q="${q}" tabindex="0" aria-label="Flashcard: ${esc(QT[q])}"><small>${esc(QC[q].l.replace(/^Yes or no: /,""))}${th?` · ${esc(nick(o))} already answered`:""}</small><h2>${esc(QT[q])}</h2><p class="muted">Swipe right for yes, left for no</p></div>
+ const card=q?`<div class="fc" id="fc" data-q="${q}" tabindex="0" aria-label="Flashcard: ${esc(QT[q])}"><small>${esc(QC[q].l.replace(/^Yes or no: /,""))}${th?` · ${esc(nick(o))} already answered`:""}</small><h2>${esc(QT[q])}</h2><p class="muted">Tap yes or no below</p></div>
   <div class="fcb"><button class="fcbtn no" data-act="fc" data-v="No" data-q="${q}" aria-label="No">No</button><button class="chip" data-act="fcskip" data-q="${q}">Skip</button><button class="fcbtn yes" data-act="fc" data-v="Yes" data-q="${q}" aria-label="Yes">Yes</button></div>
   <details class="fcn"><summary>Add a note with your answer</summary><textarea id="fcNote" maxlength="500" placeholder="Optional: explain your answer"></textarea></details>`
   :`<div class="fc done"><h2>You've answered every card here.</h2><p class="muted">Pick another deck, or switch to Write answers.</p></div>`;
@@ -659,7 +663,7 @@ function fcAnswer(q,v){
  saveAns(q,v+(note?". "+note:""),q===todayQ());lastCard=q;skipped.delete(q);touch();
 }
 let fcDrag=null;
-document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest("#fc");if(!c||c.classList.contains("done"))return;fcDrag={x:e.clientX,el:c,id:e.pointerId};c.setPointerCapture(e.pointerId)});
+
 document.addEventListener("pointermove",e=>{if(!fcDrag||e.pointerId!==fcDrag.id)return;const dx=e.clientX-fcDrag.x;fcDrag.el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;fcDrag.el.classList.toggle("ry",dx>60);fcDrag.el.classList.toggle("rn",dx<-60)});
 const endDrag=e=>{if(!fcDrag||e.pointerId!==fcDrag.id)return;const dx=e.clientX-fcDrag.x,el=fcDrag.el;fcDrag=null;
  if(Math.abs(dx)>90){el.style.transition="transform .2s";el.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx>0?20:-20}deg)`;setTimeout(()=>fcAnswer(el.dataset.q,dx>0?"Yes":"No"),160)}
@@ -1064,7 +1068,7 @@ function vVal(){
   <input class="in" id="hzcap" maxlength="40" placeholder="Caption under the picture (optional)" style="max-width:420px;margin:12px auto 0;display:block">
   <span class="muted" id="hzstat"></span></article>
  <article class="ch"><div class="tiles">${tiles.map(([n,l])=>`<div class="tile"><b>${n}</b><span>${l}</span></div>`).join("")}</div></article>
- <article class="ch"><header><span class="num">Yes or no</span><h2>Valorant flashcards</h2></header><p class="intro">Swipe or tap. The moment you both answer a card, you see if you matched.</p></article>${vCards()}
+ <article class="ch"><header><span class="num">Yes or no</span><h2>Valorant flashcards</h2></header><p class="intro">Tap yes or no. The moment you both answer a card, you see if you matched.</p></article>${vCards()}
  <article class="ch"><header><span class="num">How we met · ${done} of ${VALQ.length}</span></header>${write}${list}</article>`;
 }
 async function setHush(file){
