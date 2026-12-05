@@ -80,6 +80,7 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
       </g>
     </defs>
 </svg>
+<div class="splash" id="splash" aria-hidden="true"><svg viewBox="-60 -50 120 140"><use href="#jf"/></svg><p>Exs Who Can't Stay Exs</p></div>
 <div class="auth" id="auth" hidden><div class="abox">
   <svg viewBox="-60 -50 120 140" aria-hidden="true"><use href="#jf"/></svg>
   <h2>Exs Who Can't Stay Exs</h2><p id="aSub">Sign in to your private world.</p>
@@ -92,6 +93,7 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
   <button class="linkbtn" id="aReset" type="button">Forgot password?</button>
   <div id="aVerify" hidden><button class="btn" id="aDone" type="button">I've verified my email</button><button class="linkbtn" id="aResend" type="button">Send the email again</button><button class="linkbtn" id="aOut" type="button">Use a different account</button></div>
   <p class="amsg" id="aMsg" role="status"></p>
+  <button class="linkbtn" id="aGet" type="button">📲 Get the app on this device</button>
 </div></div>
 <div class="lock" id="lock" role="dialog" aria-label="Locked">
   <svg viewBox="-60 -50 120 140" aria-hidden="true"><use href="#jf"/></svg>
@@ -289,6 +291,50 @@ input[type=date].in{min-height:48px}
 .hush{display:block;width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:20px;margin:0 auto;box-shadow:0 10px 30px #0003}
 .hush-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;aspect-ratio:1;margin:0 auto;border-radius:20px;border:3px dashed var(--line,#e5b8c8);color:var(--soft);font-weight:700}
 .hush-cap{text-align:center;margin:10px 0 0;font-family:"Playfair Display",serif;font-size:28px}
+
+/* ---- colour themes ---- */
+:root[data-pal=midnight]{color-scheme:dark;--bg:#0f0b1f;--card:#1a1530;--ink:#ece6ff;--soft:#a9a0c9;--acc:#ff6f91;--lav:#7d6cf0;--note:#261f45;--line:#2f2752}
+:root[data-pal=valorant]{--bg:light-dark(#f6f1ee,#0f1923);--card:light-dark(#fffdfb,#17232f);--ink:light-dark(#0f1923,#ece8e1);--soft:light-dark(#5b6670,#9aa6b2);--acc:#ff4655;--lav:light-dark(#5b7c99,#53748f);--note:light-dark(#ffe1e3,#24303c);--line:light-dark(#e6d9d5,#2a3846)}
+:root[data-pal=lavender]{--bg:light-dark(#f3eefc,#15112a);--card:light-dark(#fbf9ff,#1f1938);--ink:light-dark(#2a1f47,#efe9ff);--soft:light-dark(#6f6390,#b8acd9);--acc:light-dark(#8a4fd8,#c39bff);--lav:#7aa7e0;--note:light-dark(#e9defb,#2c2350);--line:light-dark(#ddd0f3,#342a5c)}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0 4px}
+.pal{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);font-weight:800;text-align:left}
+.pal.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.pal i{display:flex;gap:4px;margin-bottom:6px}.pal i b{width:18px;height:18px;border-radius:50%;display:block}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;margin:10px 0}.tog input{width:22px;height:22px;accent-color:var(--acc)}
+/* ---- handwritten names + heartbeat ---- */
+.home-names{font-family:Caveat,cursive!important;font-weight:700;font-size:clamp(40px,11vw,64px)!important;line-height:1!important}
+.beat{display:block;width:100%;max-width:420px;height:46px;margin:0 auto 4px}
+.beat path{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.streak{text-align:center;color:var(--soft);font-weight:700;font-size:14px;margin:0 0 10px}
+/* ---- living aquarium ---- */
+.tank .jelly{cursor:pointer}.tank .pulse{animation:pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 30%}
+@keyframes pulse{50%{transform:scale(1.06,.9)}}
+.tank text{font-family:Caveat,cursive;font-size:21px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#2b1631aa;stroke-width:4px}
+.tank .ray{animation:ray 7s ease-in-out infinite}@keyframes ray{50%{opacity:.05}}
+/* ---- envelopes ---- */
+.env{position:relative;background:linear-gradient(#f7e6d8,#efd6c3);border-radius:12px;padding:112px 18px 18px;margin-bottom:16px;color:#4a2c2a;overflow:hidden;box-shadow:0 8px 20px #0002;text-align:center}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:78px;background:linear-gradient(#ecd0bb,#e2bfa6);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .seal{position:absolute;left:50%;top:50px;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e2566e,#9c1430);box-shadow:0 3px 8px #0004,inset 0 0 0 4px #b51f3c;display:grid;place-items:center;color:#ffd9e0;font:700 22px/1 "Playfair Display",serif}
+.env b{display:block;font-family:"Playfair Display",serif;font-size:20px}.env span{display:block;color:#7a5a50;font-size:14px;margin-top:4px}
+.env.locked{filter:saturate(.75)}.env .btn{margin-top:12px}
+.paper{background:repeating-linear-gradient(#fffdf8 0 31px,#e8dcd0 31px 32px);color:#3a2b2b;border-radius:6px;padding:18px 20px 22px;margin-bottom:16px;box-shadow:0 8px 20px #0002;position:relative}
+.paper small{display:block;color:#8a7068;font-size:13px}.paper b{display:block;font-family:"Playfair Display",serif;font-size:21px;margin:2px 0 6px}
+.paper p{font-family:Caveat,cursive;font-size:24px;line-height:32px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.paper.opening{animation:unfold .7s cubic-bezier(.2,.9,.3,1.2)}@keyframes unfold{from{transform:translateY(40px) scaleY(.4);opacity:0}}
+/* ---- polaroids ---- */
+.grid .pol{aspect-ratio:auto;background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 6px 16px #0003;transform:rotate(-2deg);overflow:visible;margin:10px 4px}
+.grid .pol:nth-child(2n){transform:rotate(2.2deg)}.grid .pol:nth-child(3n){transform:rotate(-.8deg)}
+.grid .pol img{aspect-ratio:1;height:auto;border-radius:2px}
+.grid .pol::before{content:"";position:absolute;top:-11px;left:50%;width:64px;height:22px;margin-left:-32px;background:#fff9;border:1px solid #0001;transform:rotate(-5deg);box-shadow:0 1px 2px #0001;z-index:1}
+.grid .pol>span{top:16px;left:16px;bottom:auto}
+.pol .cap{display:block;font:700 20px/1.2 Caveat,cursive;font-style:normal;color:#3a2b2b;padding:6px 4px 10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:34px}
+/* ---- splash + get the app ---- */
+.splash{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#2b1631,#5b2a6e 60%,#e98aa8);color:#fff;transition:opacity .5s}
+.splash.out{opacity:0;pointer-events:none}.splash svg{width:110px;animation:upfloat 2.4s ease-in-out infinite}.splash p{font:600 22px "Playfair Display",serif;margin:14px 0 0;opacity:.9}
+@keyframes upfloat{0%{transform:translateY(30px);opacity:.3}50%{opacity:1}100%{transform:translateY(-30px);opacity:.3}}
+.getapp{display:flex;gap:14px;align-items:center}.getapp img{width:56px;height:56px;border-radius:14px;flex:none}
+.steps{text-align:left;max-width:26em;margin:0;padding-left:1.2em;color:#f6e8f0}.steps li{margin:8px 0}.steps svg{vertical-align:-4px}
 .modal{position:fixed;inset:0;z-index:70;background:#0d071099;display:flex;align-items:center;justify-content:center;padding:20px}
 .mbox{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px -20px #000}.mbox p{margin:0 0 6px;font-weight:700;font-size:17px}
 .seg{display:flex;background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:4px;gap:4px;margin-top:10px}
@@ -555,7 +601,7 @@ function reveal(q){
 }
 function emoGrid(act,sel){return `<div class="emos">${EMO.map(e=>`<button class="emo ${sel===e[0]?"on":""}" data-act="${act}" data-m="${esc(e[0])}" aria-pressed="${sel===e[0]}">${moodPic(e[0],56)}<span>${esc(e[0])}</span></button>`).join("")}</div>`}
 
-function vToday(){return vTank()+vCounter()+vTodayCore()+vMenu()}
+function vToday(){return getAppCard()+vTank()+vCounter()+vTodayCore()+vMenu()}
 function vTodayCore(){
  const id=ME(),o=partner(),q=todayQ(),mine=ansOf(id,q),c=QC[q],mood=dayOf(id).mood,tm=o?dayOf(o).mood:null;
  const left=ALLQ.filter(x=>!ansOf(id,x)).length,dcount=Object.values(allAns(id)).filter(r=>r&&r.d&&isStr(r.a)).length;
@@ -598,7 +644,7 @@ function vCards(){
  const bothA=o?dk.filter(x=>ansOf(id,x)&&ansOf(o,x)):[],same=bothA.filter(x=>ynOf(ansOf(id,x))===ynOf(ansOf(o,x))).length;
  const chips=DECKS.map(([k,l])=>`<button class="chip ${fcDeck===k?"on":""}" data-act="deck" data-k="${k}">${l}</button>`).join("");
  let last="";if(lastCard&&QT[lastCard]){const a=ansOf(id,lastCard),b=o?ansOf(o,lastCard):null,m=a&&b&&ynOf(a)===ynOf(b);
-  last=`<div class="last ${m?"m":""}"><small>Last card</small><b>${esc(QT[lastCard])}</b><span>You: ${esc(ynOf(a)||"–")}${o?` · ${esc(nick(o))}: ${b?esc(ynOf(b)):"waiting…"}`:""}</span>${m?`<em>It's a match</em>`:b&&a?`<em class="x">Different answers. Talk about it?</em>`:""}</div>`}
+  last=`<div class="last ${m?"m":""}"><small>Last card</small><b>${esc(QT[lastCard])}</b><span>You: ${esc(ynOf(a)||"–")}${o?` · ${esc(nick(o))}: ${b?esc(ynOf(b)):"waiting…"}`:""}</span>${m?(matchFx(lastCard),`<em>It's a match</em>`):b&&a?`<em class="x">Different answers. Talk about it?</em>`:""}</div>`}
  const th=q&&o?ansOf(o,q):null;
  const card=q?`<div class="fc" id="fc" data-q="${q}" tabindex="0" aria-label="Flashcard: ${esc(QT[q])}"><small>${esc(QC[q].l.replace(/^Yes or no: /,""))}${th?` · ${esc(nick(o))} already answered`:""}</small><h2>${esc(QT[q])}</h2><p class="muted">Swipe right for yes, left for no</p></div>
   <div class="fcb"><button class="fcbtn no" data-act="fc" data-v="No" data-q="${q}" aria-label="No">No</button><button class="chip" data-act="fcskip" data-q="${q}">Skip</button><button class="fcbtn yes" data-act="fc" data-v="Yes" data-q="${q}" aria-label="Yes">Yes</button></div>
@@ -609,7 +655,7 @@ function vCards(){
   ${last}${card}</article>`;
 }
 function fcAnswer(q,v){
- if(!QT[q])return;const note=(($("fcNote")?.value)||"").trim().slice(0,500);
+ if(!QT[q])return;buzz(10);const note=(($("fcNote")?.value)||"").trim().slice(0,500);
  saveAns(q,v+(note?". "+note:""),q===todayQ());lastCard=q;skipped.delete(q);touch();
 }
 let fcDrag=null;
@@ -782,12 +828,12 @@ const okImg=s=>typeof s==="string"&&s.length<400000&&/^data:image\/(jpeg|png|web
 function vAlbum(){
  const id=ME(),o=partner();
  const all=[...(S.photos[id]||[]).map(p=>({...p,who:id})),...(o?(S.photos[o]||[]).map(p=>({...p,who:o})):[])].sort((a,b)=>(+b.t||0)-(+a.t||0));
- const grid=all.length?`<div class="grid">${all.map(p=>`<button class="ph" data-act="open" data-w="${esc(p.who)}" data-id="${esc(p.id)}" aria-label="Open photo">${okImg(p.img)?`<img src="${p.img}" alt="${esc(p.cap||"Photo")}" loading="lazy">`:""}<span>${esc(nick(p.who))}</span></button>`).join("")}</div>`:`<p class="muted">No photos yet. Add the first one.</p>`;
+ const grid=all.length?`<div class="grid">${all.map(p=>`<button class="ph pol" data-act="open" data-w="${esc(p.who)}" data-id="${esc(p.id)}" aria-label="Open photo">${okImg(p.img)?`<img src="${p.img}" alt="${esc(p.cap||"Photo")}" loading="lazy">`:""}<span>${esc(nick(p.who))}</span><em class="cap">${esc(isStr(p.cap)&&p.cap?p.cap:fmtT(+p.t).split(",")[0])}</em></button>`).join("")}</div>`:`<p class="muted">No photos yet. Add the first one.</p>`;
  return `<article class="ch"><header><span class="num">Our album</span><h2>Send each other pictures</h2></header>
   <p class="intro">Photos are shrunk a little so they send fast. Only people you've shared the app with can see them. Each photo is worth 5 points.</p>
   <input class="in" id="pcap" maxlength="200" placeholder="Caption (optional)">
   <div class="row"><label class="btn" style="display:inline-flex;align-items:center">Add a photo<input type="file" id="pfile" accept="image/*" hidden></label><span class="muted" id="pstat"></span></div></article>
-  <article class="ch"><header><span class="num">Photos</span><h2>${all.length} memories</h2></header><div style="margin-top:14px">${grid}</div></article>`;
+  ${vDownload()}<article class="ch"><header><span class="num">Photos</span><h2>${plural(all.length,"memory").replace("memorys","memories")}</h2></header><div style="margin-top:14px">${grid}</div></article>`;
 }
 function shrink(file,M=1280,LIM=240000){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();
  im.onload=()=>{URL.revokeObjectURL(u);let max=M,q=.82,out="";for(let i=0;i<8;i++){const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<LIM)return res(out);if(q>.55)q-=.1;else max=Math.round(max*.8)}out.length<Math.max(LIM*1.5,90000)?res(out):rej(new Error("big"))};
@@ -809,7 +855,9 @@ function openPhoto(w,pid){
 }
 $("lb").addEventListener("click",async e=>{
  const b=e.target.closest("[data-lb]");if(!b){if(e.target===$("lb"))$("lb").hidden=true;return}
- if(b.dataset.lb==="close"){$("lb").hidden=true;return}
+ if(b.dataset.lb==="close"){$("lb").hidden=true;$("lb").style.zIndex="";return}
+ if(b.dataset.lb==="jsave"){const i=+b.dataset.i,n=(($("jnIn")?.value)||"").trim().slice(0,24);const cur={...(S.players[ME()]?.jn||{})};cur[i]={n,t:Date.now()};savePlayer({jn:cur});$("lb").hidden=true;sfx("bubble");toast(n?"Named "+n:"Name removed");return}
+ if(b.dataset.lb==="install"){const p=window.__bip;if(p){p.prompt();p.userChoice.finally(()=>{window.__bip=null;render()})}$("lb").hidden=true;return}
  if(b.dataset.lb==="del"){if(!b.dataset.arm){ask("Delete this photo?","Delete",()=>{b.dataset.arm=1;b.click()});return}
   const pid=b.dataset.id,id=ME();$("lb").hidden=true;
   if(db&&me){try{await db.doc("p/"+me+"/ph/"+pid).delete()}catch(er){toast(errMsg(er));return}}
@@ -947,17 +995,23 @@ function vTank(){
  const health=gap<=1?1:gap<=3?.75:gap<=7?.5:.3,count=Math.min(9,1+Math.floor(tg.n/7)),lvl=1+Math.floor(tg.n/7);
  const name=isStr(S.players[ME()]?.pet)?S.players[ME()].pet:(o&&isStr(S.players[o]?.pet)?S.players[o].pet:"Jelly");
  const sc=.45+Math.min(tg.n,60)/150,pos=[[110,90],[230,70],[330,110],[60,150],[180,150],[290,165],[380,60],[140,40],[250,130]];
- const jel=pos.slice(0,count).map(([x,y],i)=>`<g class="jelly" style="animation-delay:-${i*0.9}s;opacity:${health}"><use href="#jf" transform="translate(${x} ${y}) scale(${(i?sc*.7:sc).toFixed(2)})"/></g>`).join("");
+ const jn=jellyNames(),motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const jel=pos.slice(0,count).map(([x,y],i)=>{const s=(i?sc*.7:sc),nm=jn[i];return `<g class="jelly" data-act="jname" data-i="${i}" role="button" aria-label="${nm?esc(nm):"Name this jellyfish"}" style="animation-delay:-${i*0.9}s;opacity:${health}"><g transform="translate(${x} ${y}) scale(${s.toFixed(2)})"><g class="pulse" style="animation-delay:-${i*.7}s"><use href="#jf"/></g></g>${nm?`<text x="${x}" y="${Math.min(222,y+s*95)}" text-anchor="middle">${esc(nm)}</text>`:""}</g>`}).join("");
+ const bub=motion?Array.from({length:9},(_,i)=>`<circle cx="${30+i*47}" cy="240" r="${2+i%3}" fill="#fff" opacity=".55"><animate attributeName="cy" from="235" to="-10" dur="${5+i%4}s" begin="-${(i*1.3).toFixed(1)}s" repeatCount="indefinite"/></circle>`).join(""):"";
+ const rays=`<g fill="#fff" opacity=".14"><polygon class="ray" points="60,0 110,0 200,230 120,230"/><polygon class="ray" style="animation-delay:-2s" points="200,0 240,0 330,230 260,230"/><polygon class="ray" style="animation-delay:-4s" points="330,0 360,0 430,230 380,230"/></g>`;
+ const sea=season(),deco=sea?Array.from({length:7},(_,i)=>`<text x="${40+i*60}" y="${30+(i%3)*22}" style="font-size:18px;stroke:none" opacity=".9">${sea.e}${motion?`<animate attributeName="y" values="${30+(i%3)*22};${40+(i%3)*22};${30+(i%3)*22}" dur="${3+i%3}s" repeatCount="indefinite"/>`:""}</text>`).join(""):"";
  const msg=!o?"Your aquarium starts growing once your partner joins.":gap>7?`${esc(name)} misses you both. Do something together today.`:gap>1?`It's been ${gap} days. Check in together to keep ${esc(name)} glowing.`:`${esc(name)} is glowing. You both showed up.`;
  const id=ME(),names=o?`${esc(nick(id))}<i>&amp;</i>${esc(nick(o))}`:esc(nick(id));
  const anyDays=new Set([...Object.keys(S.days[id]||{}),...(o?Object.keys(S.days[o]||{}):[])].filter(okDate)).size;
  return `<article class="ch"><p class="home-names">${names}</p>
+  ${beatLine()}
   <div class="home-days"><b>${o?tg.n:usedDays(id)}</b><span>${o?(tg.n===1?"day we've both used the app":"days we've both used the app"):(usedDays(id)===1?"day in the app":"days in the app")}</span></div>
   ${backTogether()?`<p class="love hand" style="text-align:center;margin:0 0 12px">Back together since ${esc(fmtD(backTogether()))} 💞</p>`:""}
   <svg class="tank" viewBox="0 0 440 230" role="img" aria-label="${count} jellyfish in your aquarium"><defs><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="1" stop-color="#5d7fc4"/></linearGradient></defs>
-  <rect width="440" height="230" rx="18" fill="url(#water)" opacity="${.55+health*.45}"/><path d="M0 205 Q110 190 220 205 T440 200 V230 H0Z" fill="#f3d9b1"/>
-  <g fill="#fff" opacity=".5"><circle cx="400" cy="180" r="4"/><circle cx="410" cy="150" r="3"/><circle cx="395" cy="120" r="2"/><circle cx="30" cy="100" r="3"/></g>${jel}</svg>
+  <rect width="440" height="230" rx="18" fill="url(#water)" opacity="${.55+health*.45}"/>${rays}<path d="M0 205 Q110 190 220 205 T440 200 V230 H0Z" fill="#f3d9b1"/>
+  <g fill="#fff" opacity=".5"><circle cx="400" cy="180" r="4"/><circle cx="410" cy="150" r="3"/><circle cx="395" cy="120" r="2"/><circle cx="30" cy="100" r="3"/></g>${bub}${deco}${jel}</svg>${sea?`<p class="love hand" style="margin:8px 0 0;text-align:center">${esc(sea.msg)}</p>`:""}
   <p class="love hand" style="margin:12px 0 4px">${msg}</p>
+  <p class="muted" style="margin:0 0 6px;font-size:14px">A new jellyfish joins every 7 days you both show up. Tap one to name it after a moment.</p>
   <p class="muted">${esc(name)}'s tank · level ${lvl} · next jellyfish in ${plural(7-tg.n%7,"day")}${o?` · ${plural(anyDays,"day")} at least one of you opened it`:""}</p>
   ${o?`<div class="home-split"><span>${esc(nick(id))}: ${plural(usedDays(id),"day")}</span><span>${esc(nick(o))}: ${plural(usedDays(o),"day")}</span></div>`:""}
   <div class="row"><input class="in" id="petIn" maxlength="20" placeholder="Rename your jellyfish" style="flex:1;min-width:160px"><button class="btn ghost" data-act="pet">Rename</button></div></article>`;
@@ -1056,10 +1110,10 @@ function vLetters(){
  const sent=Object.entries(L("l",id)).filter(([k,x])=>x&&(isStr(x.text)||x.sealed)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0));
  const priv=Object.entries(PRIV.cl).filter(([k,x])=>x&&isStr(x.text)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0));
  const card=(k,x,mode)=>{const locked=x.open>t,n=locked?dayDiff(todayD(),parseD(x.open)):0;
-  if(mode==="in"){if(locked)return `<div class="letter locked"><b>${esc(isStr(x.title)?x.title:"A letter")}</b><span>Locked. Opens ${esc(fmtD(x.open))} (${plural(n,"day")} to go).</span></div>`;
-   if(!opened(k))return `<div class="letter"><b>${esc(isStr(x.title)?x.title:"A letter")}</b><span>${x.kind==="c"?"A closure letter. ":""}From ${esc(nick(o))}.</span><div class="row"><button class="btn" data-act="lopen" data-k="${esc(k)}">Open it</button></div></div>`;
+  if(mode==="in"){if(locked)return `<div class="env locked"><div class="seal" aria-hidden="true">🔒</div><b>${esc(isStr(x.title)?x.title:"A letter")}</b><span>Sealed until ${esc(fmtD(x.open))} · ${plural(n,"day")} to go</span><span>From ${esc(nick(o))}</span></div>`;
+   if(!opened(k))return `<div class="env"><div class="seal" aria-hidden="true">${esc((nick(o)||"?").slice(0,1).toUpperCase())}</div><b>${esc(isStr(x.title)?x.title:"A letter")}</b><span>${x.kind==="c"?"A closure letter · ":""}From ${esc(nick(o))}</span><button class="btn" data-act="lopen" data-k="${esc(k)}">Break the seal</button></div>`;
    const tx=letterText(o,k,x);if(tx==null)fetchSeal(o,k);
-   return `<div class="letter open"><small>From ${esc(nick(o))} · ${esc(fmtD(x.open))}</small><b>${esc(isStr(x.title)?x.title:"A letter")}</b><p>${tx==null?`<i class="muted">Unsealing…</i>`:esc(tx)}</p></div>`}
+   return `<div class="paper ${justOpened===k?"opening":""}"><small>From ${esc(nick(o))} · ${esc(fmtD(x.open))}</small><b>${esc(isStr(x.title)?x.title:"A letter")}</b><p>${tx==null?`<i class="muted">Unsealing…</i>`:esc(tx)}</p></div>`}
   return `<div class="letter ${mode==="priv"?"":"open"}"><small>${mode==="priv"?"Private, only you can see this":locked?`Opens for ${o?esc(nick(o)):"them"} on ${esc(fmtD(x.open))}`:(o&&L("lo",o)[k]?"Opened":"Delivered")}</small><b>${esc(isStr(x.title)?x.title:"Untitled")}</b><p>${esc(mode==="priv"?x.text:(letterText(id,k,x)??""))}</p>
    <div class="row">${mode==="priv"?`<button class="btn" data-act="clsend" data-k="${esc(k)}">${delArm==="s"+k?"Tap again to send":"Send it"}</button><button class="chip" data-act="cldel" data-k="${esc(k)}">${delArm===k?"Tap again to delete":"Delete"}</button>`:`<button class="chip" data-act="ldel" data-k="${esc(k)}">${delArm===k?"Tap again to unsend":"Unsend"}</button>`}</div></div>`};
  return `<article class="ch"><header><span class="num">Letters</span><h2>Say it properly</h2></header>
@@ -1124,7 +1178,7 @@ function checkCele(force){
   <h2>You made it back to each other</h2><p><b>${esc(nick(id))} &amp; ${esc(nick(o))}</b></p><p>Together again since ${esc(fmtD(bt))}${days?`, ${plural(days,"day")} after that first lobby`:""}.</p>
   <p style="opacity:.9">From exes who couldn't stay exes to this. Look after it this time. 💞</p>
   <div class="row"><button class="btn" id="celeStory">Add it to our story</button><button class="btn ghost" id="celeClose">Close</button></div></div>`;
- c.hidden=false;$("celeClose").focus();
+ c.hidden=false;$("celeClose").focus();sfx("cele");buzz([30,60,30,60,80]);
  $("celeClose").onclick=()=>{c.hidden=true};
  $("celeStory").onclick=async()=>{c.hidden=true;await addDoc("st",{d:bt,title:"We got back together",text:"We made it back to each other.",kind:"a",c:Date.now()});toast("Added to your story")};
 }
@@ -1206,14 +1260,21 @@ function vMe(){
   <div class="row"><label class="btn ghost" style="display:inline-flex;align-items:center">Change photo<input type="file" id="pP" accept="image/*" hidden></label><button class="btn" data-act="psave">Save profile</button></div></article>
  ${o?`<article class="ch"><header><span class="num">Your partner</span><h2>${esc(nick(o))}</h2></header>${profCard(o)}</article>`:""}
  <article class="ch"><header><span class="num">Settings</span><h2>Make it yours</h2></header>
-  <p class="muted" style="margin:0">Use the arrows at the top of the screen to go back and forward between pages.</p><label class="lbl">Theme<select class="in" id="thSel">${[["auto","Match my phone"],["light","Light"],["dark","Dark"]].map(([k,l])=>`<option value="${k}" ${th===k?"selected":""}>${l}</option>`).join("")}</select></label>
+  <p class="muted" style="margin:0">Use the arrows at the top of the screen to go back and forward between pages.</p><h3 class="grp" style="margin-top:16px">Colour theme</h3><div class="pals">${PALS.map(([k,l,c])=>`<button class="pal ${pal()===k?"on":""}" data-act="pal" data-k="${k}" aria-pressed="${pal()===k}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join("")}</i>${l}</button>`).join("")}</div>
+  <label class="lbl">Light or dark<select class="in" id="thSel">${[["auto","Match my phone"],["light","Light"],["dark","Dark"]].map(([k,l])=>`<option value="${k}" ${th===k?"selected":""}>${l}</option>`).join("")}</select></label>
+  <label class="tog"><input type="checkbox" id="sndChk" ${prefOn("xsound",false)?"checked":""}> Gentle sounds (a chime when you match, bubbles in the tank)</label>
+  <label class="tog"><input type="checkbox" id="vibChk" ${prefOn("xvib",true)?"checked":""}> Little vibrations on answers and matches</label>
   <div class="row"><button class="btn" data-act="setsave">Confirm settings</button></div>
   <div class="row"><button class="btn ghost" data-act="pin">Change PIN</button><button class="btn ghost" data-act="lockme">Lock now</button></div>
   ${window.__signOut?`<h3 class="grp" style="margin-top:24px">This device</h3><p class="muted" style="margin:0 0 8px">${window.__bip?"Install the app so it opens from its own icon, full-screen.":/iphone|ipad/i.test(navigator.userAgent)?"To install on iPhone: tap Share in Safari, then Add to Home Screen.":"To install: use your browser's Install app or Add to Home Screen option."}</p><div class="row" style="margin-top:0">${window.__bip?`<button class="btn" data-act="install">Install app</button>`:""}<button class="btn ghost" data-act="signout">Sign out</button></div>`:""}
-  <h3 class="grp" style="margin-top:24px">Start fresh</h3><p class="muted" style="margin:0 0 8px">Deletes your answers, games, moods, diary, photos, story, letters, check-ins, bucket list and growth. Your name and profile stay. You'll be asked to confirm first.</p>
+  </article>${vDownload()}<article class="ch">
+  <h3 class="grp" style="margin-top:0">Start fresh</h3><p class="muted" style="margin:0 0 8px">Deletes your answers, games, moods, diary, photos, story, letters, check-ins, bucket list and growth. Your name and profile stay. You'll be asked to confirm first.</p>
   <div class="row" style="margin-top:0"><button class="btn" data-act="wipe">Start fresh</button></div></article>`;
 }
-function applyTheme(){let t="auto";try{t=localStorage.getItem("xtheme")||"auto"}catch{}if(t==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t}
+const PALS=[["blush","Blush",["#fbeef2","#c9283f","#b597dc"]],["midnight","Midnight",["#0f0b1f","#ff6f91","#7d6cf0"]],["valorant","Valorant",["#0f1923","#ff4655","#ece8e1"]],["lavender","Lavender",["#f3eefc","#8a4fd8","#7aa7e0"]]];
+function pal(){try{const p=localStorage.getItem("xpal");return PALS.some(x=>x[0]===p)?p:"blush"}catch{return "blush"}}
+function applyTheme(){let t="auto";try{t=localStorage.getItem("xtheme")||"auto"}catch{}if(t==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
+ const p=pal();if(p==="blush")delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=p}
 async function wipe(){
  const id=ME();const del=async path=>{if(db&&me){try{await db.doc(path).delete()}catch{}}};
  const jobs=[];
@@ -1263,7 +1324,9 @@ async function act(b,ok){
  if(a==="deck"){fcDeck=b.dataset.k;lastCard=null;render();return}
  if(a==="fc"){fcAnswer(b.dataset.q,b.dataset.v==="Yes"?"Yes":"No");return}
  if(a==="fcskip"){skipped.add(b.dataset.q);const d=deckCards();if(d.every(q=>ansOf(ME(),q)||skipped.has(q)))d.forEach(q=>skipped.delete(q));render();return}
- if(a==="setsave"){const v=$("thSel")?.value;if(["auto","light","dark"].includes(v)){try{localStorage.setItem("xtheme",v)}catch{}applyTheme()}toast("Settings saved");return}
+ if(a==="setsave"){const v=$("thSel")?.value;if(["auto","light","dark"].includes(v)){try{localStorage.setItem("xtheme",v)}catch{}applyTheme()}
+  setPref("xsound",!!$("sndChk")?.checked);setPref("xvib",!!$("vibChk")?.checked);if(prefOn("xsound",false))sfx("match");toast("Settings saved");render();return}
+ if(a==="pal"){const k=b.dataset.k;if(PALS.some(x=>x[0]===k)){try{localStorage.setItem("xpal",k)}catch{}applyTheme();render()}return}
  if(a==="track"){addHabit(b.dataset.t);return}
  if(a==="hadd"){const el=$("habIn");addHabit(el?el.value:"");if(el)el.blur();return}
  if(a==="hdel"){const hid=b.dataset.h;if(delArm!==hid){delArm=hid;render();return}delArm=null;savePlayer({habits:habitsOf(ME()).filter(x=>x.id!==hid)});return}
@@ -1279,7 +1342,7 @@ async function act(b,ok){
   if(lkind==="c"){await savePriv({title,text,t:Date.now()});return}
   const open=lkind==="time"?val("lD"):dstr();if(!okDate(open)||open<dstr()){toast("Pick a date from today on.");return}
   const ok=await sendLetter({title,text,open,kind:"n",t:Date.now()},lkind);if(ok)toast(lkind==="time"?"Locked until "+fmtD(open):"Letter sent");return}
- if(a==="lopen"){if(okId(b.dataset.k))setDoc("lo",b.dataset.k,{t:Date.now()});return}
+ if(a==="lopen"){if(okId(b.dataset.k)){justOpened=b.dataset.k;sfx("seal");buzz([12,40,20]);setDoc("lo",b.dataset.k,{t:Date.now()});setTimeout(()=>{justOpened=null},900)}return}
  if(a==="clsend"){const k=b.dataset.k;if(delArm!=="s"+k){delArm="s"+k;render();return}delArm=null;const x=PRIV.cl[k];if(!x)return;const ok=await sendLetter({title:x.title||"",text:x.text,open:dstr(),kind:"c",t:Date.now()},"now");if(ok){await delPriv(k);toast("Sent")}return}
  if(a==="cldel"){const k=b.dataset.k;if(delArm!==k){delArm=k;render();return}delArm=null;await delPriv(k);return}
  if(a==="where"){if(WHERE.includes(b.dataset.v)&&S.players[ME()]?.where!==b.dataset.v)savePlayer({where:b.dataset.v,whereAt:Date.now()});return}
@@ -1300,6 +1363,11 @@ async function act(b,ok){
  if(a==="dq"){const t=($("dq").value||"").trim().slice(0,2000);if(!t){toast("Write something first.");return}b.blur();saveAns(todayQ(),t,true);toast("Saved");return}
  if(a==="mood"){saveDay({mood:b.dataset.m});return}
  if(a==="vskip"){skipped.add(b.dataset.q);if(VALQ.every(q=>ansOf(ME(),q)||skipped.has(q)))VALQ.forEach(q=>skipped.delete(q));render();return}
+ if(a==="jname"){openJellyName(+b.dataset.i);return}
+ if(a==="getapp"){getApp();return}
+ if(a==="gethide"){setPref("xgethide",true);render();return}
+ if(a==="dlzip"){b.disabled=true;await dlZip().catch(()=>toast("Couldn't make the download. Try again."));b.disabled=false;return}
+ if(a==="dlkeep"){b.disabled=true;await dlKeep().catch(()=>toast("Couldn't make the download. Try again."));b.disabled=false;return}
  if(a==="cat"){deepCat=b.dataset.k;deepPick=null;render();return}
  if(a==="deepSave"){const q=b.dataset.q,t=($("deepA").value||"").trim().slice(0,2000);if(!t){toast("Write something first.");return}b.blur();const was=!!ansOf(ME(),q);
   if(!was)deepPick=null;saveAns(q,t,q===todayQ());toast(was?"Updated":"Saved. Here's the next one");return}
@@ -1396,6 +1464,118 @@ $("lforgot").addEventListener("click",async()=>{if(!forgotArm){forgotArm=true;$(
 $("lockNow").addEventListener("click",()=>{lstate=lockHash?"enter":"create";showLock()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>60000&&$("lock").hidden&&lstate!=="wait"){showLock()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lb").hidden)$("lb").hidden=true});
+
+
+/* ---------- prettiness: sounds, haptics, heartbeat, aquarium extras ---------- */
+let justOpened=null;const matchSeen=new Set();
+function prefOn(k,d){try{const v=localStorage.getItem(k);return v==null?d:v==="1"}catch{return d}}
+function setPref(k,v){try{localStorage.setItem(k,v?"1":"0")}catch{}}
+function buzz(p){if(prefOn("xvib",true)&&navigator.vibrate)try{navigator.vibrate(p)}catch{}}
+let actx=null;
+function tone(f,t0,d,g,type="sine",f2){const c=actx,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t0+d);
+ v.gain.setValueAtTime(0,c.currentTime+t0);v.gain.linearRampToValueAtTime(g,c.currentTime+t0+.02);v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t0+d);o.connect(v);v.connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d+.05)}
+function sfx(k){if(!prefOn("xsound",false))return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
+ if(k==="match"){tone(880,0,.35,.08);tone(1318,.12,.5,.07)}
+ else if(k==="bubble"){tone(300,0,.18,.07,"sine",900)}
+ else if(k==="seal"){tone(140,0,.15,.12,"triangle",70);tone(1046,.12,.6,.06)}
+ else if(k==="cele"){[523,659,784,1046].forEach((f,i)=>tone(f,i*.14,.7,.06))}}catch{}}
+function matchFx(q){if(matchSeen.has(q))return;matchSeen.add(q);setTimeout(()=>{sfx("match");buzz([15,40,15])},30)}
+function streak(){const id=ME(),o=partner();if(!o)return 0;const a=S.days[id]||{},b=S.days[o]||{};let n=0;const d=todayD();
+ if(!(a[dstr()]&&b[dstr()]))d.setDate(d.getDate()-1);
+ for(let i=0;i<400;i++){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(a[k]&&b[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
+function beatLine(){const s=streak(),beats=Math.min(Math.max(s,0),12);let x=0,pth="M0 23";const W=420,seg=beats?W/(beats+1):W;
+ for(let i=0;i<beats;i++){x+=seg;pth+=` L${(x-14).toFixed(0)} 23 L${(x-8).toFixed(0)} 10 L${(x-3).toFixed(0)} 38 L${(x+3).toFixed(0)} 4 L${(x+8).toFixed(0)} 30 L${(x+13).toFixed(0)} 23`}
+ pth+=` L${W} 23`;
+ return `<svg class="beat" viewBox="0 0 420 46" aria-hidden="true"><path d="${pth}"/></svg><p class="streak">${partner()?(s?`${plural(s,"day")} in a row together ♥`:"Use the app on the same day to start a heartbeat"):""}</p>`}
+function jellyNames(){const out={};both().forEach(p=>{const j=S.players[p]?.jn;if(j&&typeof j==="object")for(const [i,v] of Object.entries(j)){if(v&&isStr(v.n)&&(!out[i]||(+v.t||0)>out[i].t))out[i]={n:v.n,t:+v.t||0}}});const r={};for(const [i,v] of Object.entries(out))if(v.n)r[i]=v.n;return r}
+function openJellyName(i){sfx("bubble");buzz(8);const cur=jellyNames()[i]||"",lb=$("lb");
+ lb.innerHTML=`<svg viewBox="-60 -50 120 140" width="90" aria-hidden="true"><use href="#jf"/></svg><p class="hand" style="font-size:28px">Name this jellyfish after a moment</p>
+ <input class="in" id="jnIn" maxlength="24" value="${esc(cur)}" placeholder="e.g. first duo win" style="max-width:320px">
+ <div class="row" style="justify-content:center"><button class="btn" data-lb="jsave" data-i="${i}">Save</button><button class="btn ghost" data-lb="close">Cancel</button></div>`;
+ lb.hidden=false;$("jnIn").focus()}
+function season(){const t=todayD(),m=t.getMonth(),md=String(m+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+ const met=sharedDate("met"),bt=backTogether();
+ if(met&&met.slice(5)===md&&met!==dstr())return {e:"⭐",msg:"Happy anniversary of the day you met ✨"};
+ if(bt&&bt.slice(5)===md&&bt!==dstr())return {e:"💞",msg:"Happy back-together anniversary 💞"};
+ if(m===1)return {e:"💗",msg:""};if(m===11)return {e:"❄️",msg:""};if(m===9&&t.getDate()>24)return {e:"🎃",msg:""};return null}
+
+/* ---------- get the app ---------- */
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function getAppCard(){if(isStandalone()||prefOn("xgethide",false))return "";
+ return `<article class="ch"><div class="getapp"><img src="icon-192.png" alt=""><div><h2 style="font-size:22px">Get the app</h2><p class="muted" style="margin:2px 0 0">Open it from its own icon, full-screen, like any other app.</p></div></div>
+  <div class="row"><button class="btn" data-act="getapp">${window.__bip?"Install now":"Show me how"}</button><button class="chip" data-act="gethide">Not now</button></div></article>`}
+const SHARE_I=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`,
+ PLUS_I=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`;
+function getApp(){const lb=$("lb");
+ if(isStandalone()){toast("You're already using the app 💞");return}
+ const steps=window.__bip?`<p>One tap and it's on your home screen.</p><div class="row" style="justify-content:center"><button class="btn" data-lb="install">Install now</button><button class="btn ghost" data-lb="close">Later</button></div>`
+  :isIOS()?`<ol class="steps"><li>Open this page in <b>Safari</b> (not Chrome or Instagram).</li><li>Tap the <b>Share</b> button ${SHARE_I} at the bottom.</li><li>Scroll down and tap <b>Add to Home Screen</b> ${PLUS_I}.</li><li>Tap <b>Add</b>. The jellyfish icon appears on your home screen.</li></ol><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Got it</button></div>`
+  :/android/i.test(navigator.userAgent)?`<ol class="steps"><li>In <b>Chrome</b>, tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>. The jellyfish icon appears on your home screen.</li></ol><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Got it</button></div>`
+  :`<ol class="steps"><li>In <b>Chrome</b> or <b>Edge</b>, click the install icon at the right of the address bar.</li><li>Or open the browser menu and choose <b>Install app</b>.</li><li>It opens in its own window, with its own icon.</li></ol><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Got it</button></div>`;
+ lb.innerHTML=`<img src="icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px"><p class="hand" style="font-size:30px">Get the app</p>${steps}`;lb.hidden=false;lb.style.zIndex=$("auth").hidden?"":"96";lb.querySelector("[data-lb]")?.focus()}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="aGet")getApp()});
+window.addEventListener("beforeinstallprompt",()=>setTimeout(()=>render(),0));
+window.addEventListener("appinstalled",()=>{window.__bip=null;toast("Installed 💞");render()});
+if(isStandalone()&&$("aGet"))$("aGet").hidden=true;
+
+/* ---------- splash ---------- */
+(function(){const t0=Date.now();const iv=setInterval(()=>{const ready=(typeof lstate!=="undefined"&&lstate!=="wait")||!$("auth").hidden||mode!=="loading";
+ if((ready&&Date.now()-t0>700)||Date.now()-t0>9000){clearInterval(iv);const s=$("splash");s.classList.add("out");setTimeout(()=>s.hidden=true,550)}},120)})();
+
+/* ---------- download our memories ---------- */
+function vDownload(){return `<article class="ch"><header><span class="num">Keep it forever</span><h2>Download our memories</h2></header>
+ <p class="intro">Save everything to your phone or laptop: a bundle of all your photos, or a keepsake page with your story, letters and answers that you can print or save as a PDF.</p>
+ <div class="row"><button class="btn" data-act="dlzip">Download photos</button><button class="btn ghost" data-act="dlkeep">Download keepsake</button></div></article>`}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+ for(const f of files){const nm=enc.encode(f.name),data=f.data,c=crc32(data);const lh=new DataView(new ArrayBuffer(30));
+  lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,dt,true);lh.setUint16(12,dd,true);lh.setUint32(14,c,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),nm,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,dt,true);ch.setUint16(14,dd,true);ch.setUint32(16,c,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+  cd.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+data.length}
+ const cdLen=cd.reduce((s,x)=>s+x.length,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cdLen,true);end.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(end.buffer)],{type:"application/zip"})}
+function dataBytes(u){const b=atob(u.split(",")[1]||"");const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+const safeName=s=>String(s||"").replace(/[^A-Za-z0-9 _-]+/g,"").trim().replace(/\s+/g,"-").slice(0,40);
+async function saveBlob(blob,name){
+ const mobile=/android|iphone|ipad|ipod/i.test(navigator.userAgent)||isIOS();
+ try{const f=new File([blob],name,{type:blob.type});if(mobile&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+function allPhotos(){const id=ME(),o=partner();return [...(S.photos[id]||[]).map(p=>({...p,who:id})),...(o?(S.photos[o]||[]).map(p=>({...p,who:o})):[])].filter(p=>okImg(p.img)).sort((a,b)=>(+a.t||0)-(+b.t||0))}
+function storyItems(){const items=[];both().forEach(p=>Object.entries(L("st",p)).forEach(([k,e])=>{if(e&&isStr(e.title)&&okDate(e.d))items.push({...e,k,who:p})}));return items.sort((a,b)=>a.d.localeCompare(b.d))}
+async function dlZip(){const ph=allPhotos(),hp=hushPic(),files=[],seen={};
+ const add=(name,img)=>{let n=name,i=2;while(seen[n])n=name.replace(/(\.jpg)$/,"-"+(i++)+"$1");seen[n]=1;files.push({name:n,data:dataBytes(img)})};
+ ph.forEach(p=>{const d=new Date(+p.t||Date.now());add(`photos/${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}-${safeName(nick(p.who))}${p.cap?"-"+safeName(p.cap):""}.jpg`,p.img)});
+ storyItems().forEach(e=>{if(okImg(e.img))add(`our-story/${e.d}-${safeName(e.title)}.jpg`,e.img)});
+ if(hp)add("valorant/hush.jpg",hp.img);
+ if(!files.length){toast("No photos yet to download.");return}
+ toast("Preparing "+plural(files.length,"photo")+"…");await saveBlob(makeZip(files),"our-memories-"+dstr()+".zip")}
+async function dlKeep(){const id=ME(),o=partner(),names=o?esc(nick(id))+" &amp; "+esc(nick(o)):esc(nick(id));
+ const met=sharedDate("met"),again=sharedDate("again"),bt=backTogether(),hp=hushPic();
+ const st=storyItems().map(e=>`<li><small>${esc(fmtD(e.d))}</small><b>${esc(e.title)}</b>${isStr(e.text)&&e.text?`<p>${esc(e.text)}</p>`:""}${okImg(e.img)?`<img src="${e.img}" alt="">`:""}</li>`).join("");
+ const lets=[];if(o)Object.entries(L("l",o)).forEach(([k,x])=>{const tx=letterText(o,k,x);if(x&&L("lo",id)[k]&&tx)lets.push({f:o,x,tx})});
+ Object.entries(L("l",id)).forEach(([k,x])=>{const tx=letterText(id,k,x);if(x&&tx&&o&&L("lo",o)[k])lets.push({f:id,x,tx})});
+ lets.sort((a,b)=>(+a.x.t||0)-(+b.x.t||0));
+ const qa=o?ALLQ.filter(q=>ansOf(id,q)&&ansOf(o,q)).map(q=>`<div class="qa"><b>${esc(QT[q])}</b><p><i>${esc(nick(id))}:</i> ${esc(ansOf(id,q).a)}</p><p><i>${esc(nick(o))}:</i> ${esc(ansOf(o,q).a)}</p></div>`).join(""):"";
+ const ph=allPhotos().map(p=>`<figure><img src="${p.img}" alt=""><figcaption>${esc(isStr(p.cap)&&p.cap?p.cap:fmtD(new Date(+p.t).toISOString().slice(0,10)))}</figcaption></figure>`).join("");
+ const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${names.replace(/&amp;/g,"&")} · our keepsake</title>
+<style>body{margin:0;background:#fbeef2;color:#2b1631;font:16px/1.6 Georgia,serif}main{max-width:760px;margin:0 auto;padding:40px 20px}h1{font-size:44px;text-align:center;margin:0}h2{font-size:28px;margin:48px 0 14px;border-bottom:2px solid #e8b9c6;padding-bottom:6px}
+.sub{text-align:center;color:#7a5a80}.tl{list-style:none;padding:0}.tl li{border-left:3px solid #c9283f;padding:0 0 18px 16px}.tl small{color:#7a5a80}.tl b{display:block;font-size:19px}.tl img,.hush{max-width:100%;border-radius:10px;margin-top:6px}
+.paper{background:#fffdf8;border-radius:6px;padding:16px 20px;margin:0 0 16px;box-shadow:0 4px 12px #0002;white-space:pre-wrap}.paper small{color:#8a7068}
+.qa{background:#fff8fa;border-radius:10px;padding:12px 16px;margin:0 0 12px}.qa p{margin:4px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+figure{margin:0;background:#fff;padding:10px 10px 4px;box-shadow:0 4px 12px #0002;transform:rotate(-1.5deg)}figure:nth-child(2n){transform:rotate(1.5deg)}figure img{width:100%;aspect-ratio:1;object-fit:cover}figcaption{text-align:center;font-style:italic;padding:6px 0}
+@media print{body{background:#fff}h2{break-after:avoid}.paper,.qa,figure,.tl li{break-inside:avoid}}</style></head><body><main>
+<h1>${names}</h1><p class="sub">Exs Who Can't Stay Exs · keepsake made ${esc(fmtD(dstr()))}</p>
+<p class="sub">${met?`Met ${esc(fmtD(met))}`:""}${again?` · talking again ${esc(fmtD(again))}`:""}${bt?` · back together ${esc(fmtD(bt))}`:""}</p>
+${hp?`<h2>Where it all started</h2><img class="hush" src="${hp.img}" alt="Hush"><p class="sub">${esc(isStr(hp.cap)&&hp.cap?hp.cap:"Hush")}</p>`:""}
+${st?`<h2>Our story</h2><ul class="tl">${st}</ul>`:""}
+${lets.length?`<h2>Letters</h2>${lets.map(l=>`<div class="paper"><small>From ${esc(nick(l.f))} · ${esc(fmtD(l.x.open))}</small><h3>${esc(isStr(l.x.title)?l.x.title:"A letter")}</h3>${esc(l.tx)}</div>`).join("")}`:""}
+${ph?`<h2>Photos</h2><div class="grid">${ph}</div>`:""}
+${qa?`<h2>What we told each other</h2>${qa}`:""}
+<p class="sub" style="margin-top:48px">To save as a PDF, use Print and choose Save as PDF.</p></main></body></html>`;
+ await saveBlob(new Blob([html],{type:"text/html"}),"our-keepsake-"+dstr()+".html");toast("Keepsake ready")}
 
 /* ---------- boot ---------- */
 function watch(id){
