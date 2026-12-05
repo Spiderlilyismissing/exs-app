@@ -1,13 +1,10 @@
-// Paste your Firebase web app settings here (Firebase console > Project settings > Your apps).
+// Firebase web app settings for the exs-app project.
 // These values are not secret: the Firestore rules decide who can read and write.
-window.FIREBASE_CONFIG = null;
-/* Example:
 window.FIREBASE_CONFIG = {
-  apiKey: "AIza...",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "1234567890",
-  appId: "1:1234567890:web:abc123"
+  apiKey: "AIzaSyC9aFVVMAo84WHpkSxE5fLmtA1ZxUdMzwg",
+  authDomain: "exs-app.firebaseapp.com",
+  projectId: "exs-app",
+  storageBucket: "exs-app.firebasestorage.app",
+  messagingSenderId: "226914313076",
+  appId: "1:226914313076:web:7d9bee7442964832ec4221"
 };
-*/
