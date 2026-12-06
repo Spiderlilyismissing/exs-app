@@ -1,6 +1,6 @@
 // Lets the app open fast and work offline. The page is always fetched fresh
 // when online, so updates show up on the next open.
-const CACHE = "exs-v15";
+const CACHE = "exs-v16";
 const CORE = ["./", "index.html", "config.js", "firebase.js", "manifest.webmanifest",
   "fonts/Nunito-012b61.woff2", "fonts/Nunito-798ec6.woff2",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png"];

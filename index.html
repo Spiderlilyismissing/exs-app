@@ -165,7 +165,7 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
 </header>
 
 <div class="prog">
-  <div class="wrap"><button class="navb" id="navBack" aria-label="Go back" disabled>&#8249;</button><button class="navb" id="navFwd" aria-label="Go forward" disabled>&#8250;</button><span id="rk">Strangers Again</span><div class="bar"><i id="pb"></i></div><span id="ps">0 pts</span><a class="srb" href="#search" aria-label="Search everything">🔍</a><div class="mewrap"><button class="mebtn" id="meBtn" aria-haspopup="true" aria-expanded="false" aria-label="Your profile"><span id="meAv" class="meav"></span><span id="meNm"></span></button><div class="memenu" id="meMenu" hidden><div id="meForm"></div><div class="row mefoot"><a class="chip" href="#me">All settings</a><button class="lockbtn" id="lockNow" aria-label="Lock the app">🔒 Lock</button></div></div></div></div>
+  <div class="wrap"><button class="navb" id="navBack" aria-label="Go back" disabled>&#8249;</button><button class="navb" id="navFwd" aria-label="Go forward" disabled>&#8250;</button><span id="rk">Strangers Again</span><div class="bar"><i id="pb"></i></div><span id="ps">0 pts</span><span id="duo" hidden><button id="duoB" type="button" aria-label="You're both here. Send a heartbeat">💞<span id="duoN" hidden></span></button></span><a class="srb" href="#search" aria-label="Search everything">🔍</a><div class="mewrap"><button class="mebtn" id="meBtn" aria-haspopup="true" aria-expanded="false" aria-label="Your profile"><span id="meAv" class="meav"></span><span id="meNm"></span></button><div class="memenu" id="meMenu" hidden><div id="meForm"></div><div class="row mefoot"><a class="chip" href="#me">All settings</a><button class="lockbtn" id="lockNow" aria-label="Lock the app">🔒 Lock</button></div></div></div></div>
   <nav class="tabs" id="tabs"></nav>
 </div>
 
@@ -628,6 +628,53 @@ body{background:var(--bg)}
 .hero h1{background:linear-gradient(120deg,var(--ink) 30%,var(--acc) 70%,var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1 em{color:inherit}
 @media (prefers-reduced-motion:reduce){.fx i{display:none}}
+/* ---------- new games & extras ---------- */
+.wzg{display:grid;gap:6px;justify-content:center;margin:14px 0}
+.wzr{display:grid;grid-template-columns:repeat(5,52px);gap:6px}
+.wzt{height:52px;border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;background:var(--bg);color:var(--ink)}
+.wzt.t-in{border-color:var(--soft);animation:tpop .12s ease}
+.wzt.t-g{background:#4fae66;border-color:#4fae66;color:#fff}.wzt.t-y{background:#e3b23c;border-color:#e3b23c;color:#fff}.wzt.t-b{background:color-mix(in srgb,var(--soft) 60%,var(--bg));border-color:transparent;color:#fff}
+.wzr.new .wzt{animation:flip .5s calc(var(--i)*.1s) both}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}@keyframes tpop{50%{transform:scale(1.1)}}
+.wzk{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:6px}.wzk div{display:flex;gap:4px;justify-content:center}
+.wzk button{min-width:30px;height:48px;border-radius:8px;border:0;background:var(--note);color:var(--ink);font-weight:800;padding:0 4px;flex:1;max-width:40px}
+.wzk button.wide{max-width:64px;min-width:56px;font-size:13px}.wzk .k-g{background:#4fae66;color:#fff}.wzk .k-y{background:#e3b23c;color:#fff}.wzk .k-b{opacity:.35}
+.wzres{display:flex;gap:24px;justify-content:center;text-align:center;margin-top:12px}.wzres div{display:flex;flex-direction:column;gap:4px}.wzem{font-size:15px;line-height:1.15;letter-spacing:1px}
+@media (max-width:380px){.wzr{grid-template-columns:repeat(5,44px)}.wzt{height:44px;font-size:20px}.wzk button{min-width:24px;height:44px}}
+.dgcv{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:10px auto;border-radius:16px;background:#fffdf8;touch-action:none;border:1.5px solid var(--line);box-shadow:0 10px 24px -18px var(--acc)}
+.scard{position:relative;border-radius:18px;overflow:hidden;margin:12px 0 4px;min-height:170px;background:var(--note);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center}
+.scin{padding:18px;text-align:center;font-size:22px;width:100%}.scin img{max-width:100%;max-height:260px;border-radius:12px;display:block;margin:0 auto 8px}.scin p{margin:0}
+.scfoil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}.scfoil.gone{opacity:0;pointer-events:none}
+#duo{display:inline-flex;flex:none}
+#duo button{width:38px;height:38px;border:0;border-radius:50%;background:var(--grad);color:#fff;font-size:18px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px -6px var(--acc);animation:duoP 1.6s ease-in-out infinite}
+@keyframes duoP{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.14)}30%{transform:scale(.96)}}
+html.duo-on .prog{box-shadow:0 4px 22px -8px var(--acc)}html.duo-on .fx::before{opacity:.9}
+.beatfx{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:65;font-size:130px;animation:beatA 1.6s ease-out forwards}
+@keyframes beatA{0%{transform:scale(.4);opacity:0}15%{transform:scale(1.1);opacity:1}30%{transform:scale(.9)}45%{transform:scale(1.15)}100%{transform:scale(1.5);opacity:0}}
+.sbx{font-size:23px;line-height:1.45;margin:12px 0;padding:14px 16px;border-radius:14px;background:var(--note)}
+.sbme{color:var(--acc)}.sbth{color:color-mix(in srgb,var(--lav) 70%,var(--ink))}
+.sbp{margin:6px 0}.sbp summary{cursor:pointer;font-weight:700}
+.phw{position:relative;display:block;line-height:0}.phw img{display:block}
+.phw::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:2px}
+.stk{position:absolute;transform:translate(-50%,-50%);font-size:24px;line-height:1;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px #0003)}
+.f-heart::before{border:6px solid #ff8fab}.f-heart::after{content:"💗";position:absolute;top:-10px;right:-8px;font-size:22px;line-height:1;z-index:3}
+.f-gold::before{border:7px double #d4a43c}.f-neon::before{box-shadow:inset 0 0 0 3px #ff4fd8,inset 0 0 20px #ff4fd8}
+.f-film::before{border:9px dashed #1b1b1b;border-top-style:solid;border-bottom-style:solid}
+.lbph{max-width:min(92vw,520px);margin:0 auto}.lbph img{width:100%;height:auto;max-height:70vh;object-fit:contain}.lbph .stk{font-size:40px}
+.deco{background:var(--card);color:var(--ink);border-radius:20px;padding:16px;max-width:480px;width:100%;margin:auto;line-height:1.5}
+.deco .phw{max-width:420px;margin:0 auto;cursor:crosshair}.deco .phw img{width:100%;height:auto;max-height:55vh;object-fit:contain}.deco .stk{font-size:38px;pointer-events:auto;cursor:pointer}
+.stkp{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.stkp button{font-size:22px;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}.stkp button.on{border-color:var(--acc);background:var(--note);transform:scale(1.1)}
+.fcookie{font-size:84px;background:none;border:0;display:block;margin:4px auto;animation:wob 2.2s ease-in-out infinite;cursor:pointer;line-height:1.2}
+@keyframes wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.fslip{background:#fffdf5;color:#4a3520;border-radius:6px;padding:14px 18px;margin:10px auto;max-width:420px;text-align:center;font-size:24px;line-height:1.3;box-shadow:0 8px 18px -10px #0006;transform:rotate(-1deg);border-left:4px solid #e8596a}
+.fslip.just{animation:unfold .7s cubic-bezier(.2,1.3,.4,1)}@keyframes unfold{from{transform:scaleX(.05) rotate(-1deg);opacity:0}}
+.confwrap{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.fx i{--o:.16}@keyframes floatUp{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:var(--o)}90%{opacity:calc(var(--o)*.75)}100%{transform:translate3d(var(--x,20px),-110vh,0) rotate(25deg);opacity:0}}
+html[data-season=snow] .fx i{--o:.55;bottom:auto;top:-40px;animation-name:fall;color:light-dark(#8fb8e0,#e6f2ff)}
+@keyframes fall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:var(--o)}90%{opacity:calc(var(--o)*.8)}100%{transform:translate3d(var(--x,20px),110vh,0) rotate(200deg);opacity:0}}
+html[data-season=love] .fx i{--o:.35}html[data-season=spooky] .fx i{--o:.3}
+.anv{background-image:linear-gradient(135deg,color-mix(in srgb,#f5b942 18%,transparent),color-mix(in srgb,var(--acc) 12%,transparent))}
+
 </style>
 <footer>Exs Who Can't Stay Exs · Private, for two · Training never really ends</footer>
 </div>
@@ -1022,13 +1069,13 @@ function tierInfo(p){let t=0;TIERS.forEach((x,i)=>{if(p>=x[0])t=i});
  return {name:TIERS[t][1],i:t,lo:TIERS[t][0],hi:TIERS[t+1][0],next:TIERS[t+1][1]}}
 
 /* ---------- rendering ---------- */
-function busy(){const a=document.activeElement;return !!jg||wheelBusy||!!drawing||[...$("view").querySelectorAll("audio,video:not(#vrPrev)")].some(x=>!x.paused)||(a&&$("view").contains(a)&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&a.type!=="checkbox"&&a.type!=="file")))}
+function busy(){const a=document.activeElement;return !!jg||wheelBusy||!!drawing||!!dgDraw||!!scDrag||[...$("view").querySelectorAll("audio,video:not(#vrPrev)")].some(x=>!x.paused)||(a&&$("view").contains(a)&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&a.type!=="checkbox"&&a.type!=="file")))}
 $("view").addEventListener("pause",()=>setTimeout(()=>{if(pending&&!busy()){pending=false;render()}},60),true);
 document.addEventListener("focusout",()=>setTimeout(()=>{if(pending&&!busy()){pending=false;render()}},60));
 function renderBar(){
  const o=partner(),p=pts(ME())+(o?pts(o):0),t=tierInfo(p);
  $("rk").textContent=t.name;$("ps").textContent=p+" pts";$("pb").style.width=Math.min(100,(p-t.lo)/(t.hi-t.lo)*100)+"%";
- meCorner();
+ meCorner();duoUpd();
  {const vt=visTabs(),key=route+"|"+vt.map(t=>t[0]).join(",");if(renderBar.k!==key){renderBar.k=key; // only rebuild the tab bar when it actually changes
   $("tabs").innerHTML=vt.map(([k,l])=>`<a href="#${k}" class="${k===route?"on":""}"><span class="ti" aria-hidden="true">${TICON[k]||"✦"}</span>${l}</a>`).join("");
   $("tabs").querySelector(".on")?.scrollIntoView({block:"nearest",inline:"nearest"})}}
@@ -1049,7 +1096,7 @@ function render(){
  renderBar();const v=$("view");
  if(mode==="loading"||(mode==="shared"&&!gotPlayers)){v.innerHTML=`<article class="ch"><p class="muted">Loading your world…</p></article>`;return}
  if(mode==="shared"&&me&&!S.players[me]){v.innerHTML=banner()+joinCard();return}
- const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vBirthdays()+vDates()+vCdManage()+vGoals()+vWatch()+vBucket(),story:vStory,val:()=>vVal()+vXh(),play:vPlay,close:()=>vClose()+vSleep()+vAm()+vCallTopics()+vCallTime()+vReasons()+vGratitude()+vHabits()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:()=>vReport(false)+vUs(),talk:()=>vPause()+vTalk()+vApology(),me:()=>vMe()+vTabPick(),search:vSearch,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:()=>vTrack()+vBadges()+vDrill()+vBQ()+(trk(ME())==="gf"?vGfGuide():vGuide()),grow:vGrow,ranks:vRanks}[route]||vToday;
+ const f={today:vToday,deep:vDeep,answers:vAnswers,games:()=>vWz()+vGames(),dates:()=>vBirthdays()+vDates()+vCdManage()+vGoals()+vWatch()+vBucket(),story:vStory,val:()=>vVal()+vXh(),play:vPlay,close:()=>vClose()+vSleep()+vAm()+vCallTopics()+vCallTime()+vReasons()+vGratitude()+vHabits()+vJokes(),wish:()=>vScratch()+vWish(),letters:()=>vLetters()+vVideos(),us:()=>vReport(false)+vUs(),talk:()=>vPause()+vTalk()+vApology(),me:()=>vMe()+vTabPick(),search:vSearch,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:()=>vTrack()+vBadges()+vDrill()+vBQ()+(trk(ME())==="gf"?vGfGuide():vGuide()),grow:vGrow,ranks:vRanks}[route]||vToday;
  v.innerHTML=fastImgs(banner()+f());
  if(route==="guide")guideUpdate();
  if(route==="diary")drawMood();
@@ -1069,7 +1116,7 @@ function reveal(q){
 }
 function emoGrid(act,sel){return `<div class="emos">${EMO.map(e=>`<button class="emo ${sel===e[0]?"on":""}" data-act="${act}" data-m="${esc(e[0])}" aria-pressed="${sel===e[0]}">${moodPic(e[0],56)}<span>${esc(e[0])}</span></button>`).join("")}</div>`}
 
-const HOME=[["bd","Birthdays today",()=>vBdHome()],["am","Good-morning messages",()=>vAmHome()],["sleep","Sleep call timer",()=>vSleepHome()],["coming","Coming up",()=>vComing()],["tank","Jellyfish tank",()=>vTank()],["pulse","Together today",()=>vPulse()],["visit","Visit countdown",()=>vCountdown(true)],["cd","Pinned countdowns",()=>vCdHome()],["ow","Open-when reminder",()=>vOwHome()],["report","Weekly report card (Sun & Mon)",()=>vReportHome()],["sn","Sticky notes",()=>vStickies()],["dp","Daily photo drop",()=>vDrop()],["otd","On this day",()=>vOnThisDay()],["tip","Love tip",()=>vLoveTip()],["jc","Jellyfish collection",()=>vCollection()],["cnt","Counters",()=>vCounter()],["core","Question of the day & check-in",()=>vTodayCore()],["menu","Explore the app",()=>vMenu()]];
+const HOME=[["anniv","Anniversary celebrations",()=>vAnnivHome()],["bd","Birthdays today",()=>vBdHome()],["fc","Fortune cookie",()=>vFcHome()],["am","Good-morning messages",()=>vAmHome()],["sleep","Sleep call timer",()=>vSleepHome()],["coming","Coming up",()=>vComing()],["tank","Jellyfish tank",()=>vTank()],["pulse","Together today",()=>vPulse()],["visit","Visit countdown",()=>vCountdown(true)],["cd","Pinned countdowns",()=>vCdHome()],["ow","Open-when reminder",()=>vOwHome()],["report","Weekly report card (Sun & Mon)",()=>vReportHome()],["sn","Sticky notes",()=>vStickies()],["dp","Daily photo drop",()=>vDrop()],["otd","On this day",()=>vOnThisDay()],["tip","Love tip",()=>vLoveTip()],["jc","Jellyfish collection",()=>vCollection()],["cnt","Counters",()=>vCounter()],["core","Question of the day & check-in",()=>vTodayCore()],["menu","Explore the app",()=>vMenu()]];
 let hmEdit=false;
 function homeCfg(){const h=S.players[ME()]?.hm||{},ks=HOME.map(x=>x[0]),o=(Array.isArray(h.o)?h.o:[]).filter(k=>ks.includes(k));ks.forEach((k,i)=>{if(!o.includes(k))o.splice(Math.min(i,o.length),0,k)});return {o,off:new Set((Array.isArray(h.off)?h.off:[]).filter(k=>ks.includes(k)))}}
 function vToday(){const c=homeCfg();return vPauseHome()+(hmEdit?vHomeEdit(c):"")+c.o.filter(k=>!c.off.has(k)).map(k=>HOME.find(x=>x[0]===k)[2]()).join("")+`<div class="row" style="justify-content:center;margin:-8px 0 24px"><button class="chip" data-act="hmedit">${hmEdit?"Done customising":"✏️ Customise Home"}</button></div>`}
@@ -1312,7 +1359,7 @@ const okImg=s=>typeof s==="string"&&s.length<400000&&/^data:image\/(jpeg|png|web
 function vAlbum(){
  const id=ME(),o=partner();
  const all=[...(S.photos[id]||[]).map(p=>({...p,who:id})),...(o?(S.photos[o]||[]).map(p=>({...p,who:o})):[])].sort((a,b)=>(+b.t||0)-(+a.t||0));
- const grid=all.length?`<div class="grid">${all.map(p=>`<button class="ph pol" data-act="open" data-w="${esc(p.who)}" data-id="${esc(p.id)}" aria-label="Open photo">${okImg(p.img)?`<img src="${p.img}" alt="${esc(p.cap||"Photo")}" loading="lazy">`:""}<span>${esc(nick(p.who))}</span><em class="cap">${esc(isStr(p.cap)&&p.cap?p.cap:fmtT(+p.t).split(",")[0])}</em></button>`).join("")}</div>`:`<p class="muted">No photos yet. Add the first one.</p>`;
+ const grid=all.length?`<div class="grid">${all.map(p=>`<button class="ph pol" data-act="open" data-w="${esc(p.who)}" data-id="${esc(p.id)}" aria-label="Open photo">${okImg(p.img)?(()=>{const d=pstOf(p.who,p.id);return `<span class="phw ${frameCls(d)}"><img src="${p.img}" alt="${esc(p.cap||"Photo")}" loading="lazy">${decoHtml(d)}</span>`})():""}<span>${esc(nick(p.who))}</span><em class="cap">${esc(isStr(p.cap)&&p.cap?p.cap:fmtT(+p.t).split(",")[0])}</em></button>`).join("")}</div>`:`<p class="muted">No photos yet. Add the first one.</p>`;
  return `<article class="ch"><header><span class="num">Our album</span><h2>Send each other pictures</h2></header>
   <p class="intro">Photos are shrunk a little so they send fast. Only people you've shared the app with can see them. Each photo is worth 5 points.</p>
   <input class="in" id="pcap" maxlength="200" placeholder="Caption (optional)">
@@ -1333,8 +1380,8 @@ async function addPhoto(file){
 }
 function openPhoto(w,pid){
  const p=(S.photos[w]||[]).find(x=>x.id===pid);if(!p)return;const lb=$("lb");
- lb.innerHTML=`${okImg(p.img)?`<img src="${p.img}" alt="">`:"<p>Photo unavailable</p>"}<p><b>${esc(nick(w))}</b> · ${esc(fmtT(+p.t))}</p>${p.cap?`<p class="hand" style="font-size:24px">${esc(p.cap)}</p>`:""}
- <div class="row" style="justify-content:center">${w===ME()?`<button class="btn ghost" data-lb="del" data-id="${esc(pid)}">Delete</button>`:""}<button class="btn" data-lb="close">Close</button></div>`;
+ const dd=pstOf(w,pid);lb.innerHTML=`${okImg(p.img)?`<span class="phw lbph ${frameCls(dd)}"><img src="${p.img}" alt="">${decoHtml(dd)}</span>`:"<p>Photo unavailable</p>"}<p><b>${esc(nick(w))}</b> · ${esc(fmtT(+p.t))}</p>${p.cap?`<p class="hand" style="font-size:24px">${esc(p.cap)}</p>`:""}
+ <div class="row" style="justify-content:center">${okImg(p.img)?`<button class="btn ghost" data-lb="deco" data-w="${esc(w)}" data-id="${esc(pid)}">✨ Decorate</button>`:""}${w===ME()?`<button class="btn ghost" data-lb="del" data-id="${esc(pid)}">Delete</button>`:""}<button class="btn" data-lb="close">Close</button></div>`;
  lb.hidden=false;lb.querySelector("[data-lb=close]").focus();
 }
 $("lb").addEventListener("click",async e=>{
@@ -1429,7 +1476,7 @@ function saveWeek(kind,hid,v){
 }
 
 /* ---------- shared lists: story, dates, letters, talks, check-ins, bucket list ---------- */
-const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm","cd","jp","ij","rj","rjp","rx","hb","xh","bq","am","amr","gl","glp","wa","war","hw","tq","bdy","bdo","bgn"];
+const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm","cd","jp","ij","rj","rjp","rx","hb","xh","bq","am","amr","gl","glp","wa","war","hw","tq","bdy","bdo","bgn","sc","scr","sb","pst"];
 const L=(c,id)=>(S[c]||{})[id]||{};
 const both=()=>[ME(),partner()].filter(Boolean);
 const parseD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s||""));return m?new Date(+m[1],+m[2]-1,+m[3]):null};
@@ -1741,6 +1788,7 @@ function vMe(){
   <p class="muted" style="margin:0">Use the arrows at the top of the screen to go back and forward between pages.</p><h3 class="grp" style="margin-top:16px">Colour theme</h3><div class="pals">${PALS.map(([k,l,c])=>`<button class="pal ${pal()===k?"on":""}" data-act="pal" data-k="${k}" aria-pressed="${pal()===k}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join("")}</i>${l}</button>`).join("")}</div>
   <h3 class="grp" style="margin-top:16px">App icon colour</h3><div class="icons">${ICONS.map(([k,l])=>`<button class="icb ${appIcon()===k?"on":""}" data-act="icon" data-k="${k}" aria-pressed="${appIcon()===k}"><img src="${k==="pink"?"icon-192.png":"icons/icon-192-"+k+".png"}" alt=""><span>${l}</span></button>`).join("")}</div><p class="muted" style="margin:6px 0 0;font-size:14px">To see the new icon on your home screen, remove the app from your home screen and install it again. You might need to sign in again; nothing is lost.</p>
   <label class="lbl">Light or dark<select class="in" id="thSel">${[["auto","Match my phone"],["light","Light"],["dark","Dark"]].map(([k,l])=>`<option value="${k}" ${th===k?"selected":""}>${l}</option>`).join("")}</select></label>
+  <label class="tog"><input type="checkbox" id="seaChk" ${prefOn("xseason",true)?"checked":""}> Seasonal looks (snow in December, hearts in February, spooky in late October)</label>
   <label class="tog"><input type="checkbox" id="sndChk" ${prefOn("xsound",false)?"checked":""}> Gentle sounds (a chime when you match, bubbles in the tank)</label>
   <label class="tog"><input type="checkbox" id="vibChk" ${prefOn("xvib",true)?"checked":""}> Little vibrations on answers and matches</label>
   <label class="tog"><input type="checkbox" id="qhChk" ${prefOn("xquiet",false)?"checked":""}> Quiet hours: no notifications from <select id="qhF" class="in mini">${hrOpts(+lsGet("xqf")||22)}</select> to <select id="qhT" class="in mini">${hrOpts(lsGet("xqt")==null?7:+lsGet("xqt"))}</select></label>
@@ -1812,7 +1860,7 @@ async function act(b,ok){
  if(a==="fc"){fcAnswer(b.dataset.q,b.dataset.v==="Yes"?"Yes":"No");return}
  if(a==="fcskip"){skipped.add(b.dataset.q);const d=deckCards();if(d.every(q=>ansOf(ME(),q)||skipped.has(q)))d.forEach(q=>skipped.delete(q));render();return}
  if(a==="setsave"){const v=$("thSel")?.value;if(["auto","light","dark"].includes(v)){try{localStorage.setItem("xtheme",v)}catch{}applyTheme()}
-  setPref("xsound",!!$("sndChk")?.checked);setPref("xvib",!!$("vibChk")?.checked);setPref("xquiet",!!$("qhChk")?.checked);setPref("xsaver",!!$("svChk")?.checked);{const f=+$("qhF")?.value,t=+$("qhT")?.value;if(f>=0&&f<24)lsSet("xqf",String(f));if(t>=0&&t<24)lsSet("xqt",String(t))}if(prefOn("xsound",false))sfx("match");toast("Settings saved");render();return}
+  setPref("xsound",!!$("sndChk")?.checked);setPref("xseason",!!$("seaChk")?.checked);applySeason();setPref("xvib",!!$("vibChk")?.checked);setPref("xquiet",!!$("qhChk")?.checked);setPref("xsaver",!!$("svChk")?.checked);{const f=+$("qhF")?.value,t=+$("qhT")?.value;if(f>=0&&f<24)lsSet("xqf",String(f));if(t>=0&&t<24)lsSet("xqt",String(t))}if(prefOn("xsound",false))sfx("match");toast("Settings saved");render();return}
  if(a==="pal"){const k=b.dataset.k;if(PALS.some(x=>x[0]===k)){try{localStorage.setItem("xpal",k)}catch{}applyTheme();render()}return}
  if(a==="track"){addHabit(b.dataset.t);return}
  if(a==="hadd"){const el=$("habIn");addHabit(el?el.value:"");if(el)el.blur();return}
@@ -1937,6 +1985,17 @@ async function act(b,ok){
  if(a==="wast"){const k=b.dataset.k,x=L("wa",ME())[k];if(!okId(k)||!x||!["on","done"].includes(b.dataset.s))return;setDoc("wa",k,{...x,st:b.dataset.s});return}
  if(a==="wadel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("wa",k);return}
  if(a==="warate"){const k=b.dataset.k,n=+b.dataset.n;if(!okId(k)||!(n>=1&&n<=5))return;setDoc("war",k,{r:n,t:Date.now()});return}
+ if(a==="wzk"){wzKey(b.dataset.k);return}
+ if(a==="dgnew"){if(!partner())return;const c=dgCur();let w;do{w=DGW[Math.floor(Math.random()*DGW.length)]}while(c&&w===c.w);zSet("dg",{g:Date.now(),w,s:[]});return}
+ if(a==="dgclr"){const c=dgCur();if(c&&c.by===ME())zSet("dg",{g:c.g,w:c.w,s:[]});return}
+ if(a==="dgcol"){if(DGC.includes(b.dataset.c))dgC=b.dataset.c;render();return}
+ if(a==="dgguess"){const c=dgCur(),gu=val("dgIn").slice(0,30);if(!c||c.by===ME()||!gu)return;const pv=Z(ME(),"dgg"),l=pv&&+pv.g===+c.g&&Array.isArray(pv.l)?pv.l:[],ok=dgNorm(gu)===dgNorm(c.w);zSet("dgg",{g:c.g,l:[...l,gu].slice(-30),ok});if(ok){toast("🎉 You got it!");sfx("cele");buzz([30,50,30]);touch()}else toast("Not quite… keep guessing");return}
+ if(a==="scadd"){const text=val("scIn").slice(0,300),img=await pickPhoto($("scP"),700,120000);if(img===null)return;if(!text&&!img){toast("Write something or add a photo.");return}const rec={text,t:Date.now()};if(img)rec.img=img;if(await addDoc("sc",rec)){toast("Scratch card sent ✨");const i=$("scIn");if(i)i.value=""}return}
+ if(a==="scdel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("sc",k);return}
+ if(a==="sbpre"){const i=$("sbIn");if(i){i.value=b.dataset.t||"";i.focus()}return}
+ if(a==="sbadd"){const t=val("sbIn").slice(0,200);if(!t){toast("Write a line first.");return}const s0=sbCur(),cur=sbLines().filter(x=>x.s===s0),last=cur[cur.length-1];if(last&&last.who===ME()){toast("Wait for your partner's line.");return}await addDoc("sb",{text:t,s:s0,t:Date.now()});return}
+ if(a==="sbend"){zSet("sbs",{s:Date.now()});toast("The end ✨ New story started");return}
+ if(a==="fccrack"){if(fcCracked(ME()))return;fcJust=Date.now();zSet("fc",{d:dstr(),t:Date.now()});sfx("bubble");buzz(40);return}
  if(a==="t3new"){if(!partner())return;zSet("ttt",{g:Date.now(),s:ME(),m:[]});return}
  if(a==="t3m"){const G=t3Game(),i=+b.dataset.i;if(!G||G.win||G.draw||G.turn!==ME()||G.cells[i])return;zSet("ttt",{g:G.g,s:G.s,m:[...G.my,i]});buzz([10]);return}
  if(a==="hwset"){const w=val("hwW").toUpperCase().replace(/[^A-Z ]/g,"").replace(/\s+/g," ").trim();if(w.replace(/ /g,"").length<3||w.length>16){toast("Use 3 to 16 letters.");return}setDoc("hw","cur",{w,hint:val("hwH").slice(0,40),g:Date.now(),t:Date.now()});const i=$("hwW");if(i)i.value="";toast("Word set 🤫");return}
@@ -2085,14 +2144,14 @@ function changePin(){if(jg)stopJelly(null);$("lb").hidden=true;$("lock").hidden=
 $("lcancel").addEventListener("click",()=>unlock());
 function unlock(){if(chg){chg=false;}$("lcancel").hidden=true;$("lock").hidden=true;$("app").hidden=false;fails=0;render()}
 $("keys").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"del"].map(k=>k===""?"<span></span>":`<button data-k="${k}" class="${k==="del"?"sm":""}" aria-label="${k==="del"?"Delete digit":k}">${k==="del"?"Delete":k}</button>`).join("");
-const preQ=[]; // keys typed while the app is still loading are kept and used once it is ready
+const preQ=[],pinQ=[]; // keys typed while the app is still loading are kept and used once it is ready
 async function press(k){
  if(lstate==="wait"){if(/^[0-9]$/.test(k)&&preQ.length<8){preQ.push(k);pin=(pin+k).slice(-4);dots()}else if(k==="del"){preQ.pop();pin=pin.slice(0,-1);dots()}return}
  if(Date.now()<coolUntil){lockMsg("Too many tries. Wait "+Math.ceil((coolUntil-Date.now())/1000)+"s");return}
  if(k==="del"){pin=pin.slice(0,-1);dots();return}
- if(pin.length>=4)return;pin+=k;dots();if(pin.length<4)return;
- const p=pin;setTimeout(async()=>{
-  if(lstate==="create"){firstPin=p;pin="";dots();lstate="confirm";lockMsg("Type it again to confirm");return}
+ if(pin.length>=4){if(/^[0-9]$/.test(k)&&pinQ.length<4)pinQ.push(k);return}pin+=k;dots();if(pin.length<4)return;
+ const p=pin;setTimeout(async()=>{const q=pinQ.splice(0);
+  if(lstate==="create"){firstPin=p;pin="";dots();lstate="confirm";lockMsg("Type it again to confirm");for(const d of q)press(d);return}
   if(lstate==="confirm"){if(p===firstPin){await saveLock(await hash(p));firstPin="";unlock()}else{pin="";dots();lstate="create";lockMsg("Didn't match. Create your PIN again");shake()}return}
   if(lstate==="verify"){if(await hash(p)===lockHash){pin="";dots();lstate="create";lockMsg("Now create your new PIN")}else{pin="";dots();shake();lockMsg("That is not your current PIN")}return}
   if(lstate==="enter"){if(await hash(p)===lockHash){pin="";unlock()}else{pin="";dots();fails++;shake();if(fails>=5){coolUntil=Date.now()+30000;fails=0;lockMsg("Too many tries. Wait 30s")}else lockMsg("Wrong PIN, try again")}}
@@ -2326,7 +2385,7 @@ function vTwo(){const id=ME(),o=partner();
   <div class="row"><button class="btn" data-act="tladd">Post it</button></div></article>
  ${o?`<article class="ch"><header><span class="num">From ${esc(nick(o))}</span><h2>Guess the lie</h2></header>${theirs.length?theirs.map(([k,x])=>tcard(k,x,false)).join(""):`<p class="muted">Nothing yet.</p>`}</article>`:""}
  ${mine.length?`<article class="ch"><header><span class="num">Yours</span><h2>Your rounds</h2></header>${mine.map(([k,x])=>tcard(k,x,true)).join("")}</article>`:""}`}
-function vPlay(){return vPlayLive()+vWord()+vT3()+vKnow()+vHang()+vTQ()+vTod()+vQuiz()+vSentence()+vDraw()+vWheel()+vTwo()}
+function vPlay(){return vPlayLive()+vDg()+vWord()+vT3()+vSb()+vKnow()+vHang()+vTQ()+vTod()+vQuiz()+vSentence()+vDraw()+vWheel()+vTwo()}
 
 /* ---------- Closer: voice notes, playlist, distance, what's new ---------- */
 let recS=null,vnDraft=null;
@@ -2537,7 +2596,7 @@ document.addEventListener("keydown",e=>{const w=$("wrapped");if(!w||w.hidden)ret
 /* runs after each render */
 let tzDone=false,inAfter=false;
 function afterRender(){if(mode==="loading"||inAfter)return;inAfter=true;try{afterRender2()}finally{inAfter=false}}
-function afterRender2(){if($("drCv"))drPaint();if(!saverRan&&mode==="shared"&&gotPlayers&&db&&me){saverRan=1;setTimeout(runSaver,8000)}{const vp=$("vrPrev");if(vp&&vrec&&vp.srcObject!==vrec.st)vp.srcObject=vrec.st}
+function afterRender2(){if($("drCv"))drPaint();if($("dgCv"))dgPaint();if(document.querySelector(".scfoil"))scPaint();if($("annivMark"))annivFx();if(!saverRan&&mode==="shared"&&gotPlayers&&db&&me){saverRan=1;setTimeout(runSaver,8000)}{const vp=$("vrPrev");if(vp&&vrec&&vp.srcObject!==vrec.st)vp.srcObject=vrec.st}
  if(route!==lastRoute){if(route==="close"){feedPrev=feedSeen();lsSet("xfeed:"+ME(),String(Date.now()))}else feedPrev=null;lastRoute=route}
  if(mode==="shared"&&me&&S.players[me]){if(!tzDone){tzDone=true;const tz=myTz();if(tz&&S.players[me].tz!==tz)setTimeout(()=>savePlayer({tz}),0)}if(Date.now()-lastBeat>25000&&$("lock").hidden)beat()}
  checkCountdown();
@@ -3200,6 +3259,149 @@ let giftNoted=new Set();
 setInterval(()=>{if(mode!=="shared"||!partner())return;myGifts().forEach(x=>{const k=giftKey(x);if(!L("bdo",ME())[k]&&!giftNoted.has(k)){giftNoted.add(k);showNote("🎁 A birthday gift!",nick(partner())+" sent you a cake 🎂","today");if(route==="today")soon()}})},15000);
 
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="evK"){const bd=e.target.value==="bd";const w=$("evWl"),l=$("evTl"),t=$("evT");if(w)w.hidden=!bd;if(l)l.textContent=bd?"Name":"What is it?";if(t)t.placeholder=bd?"e.g. Daniel, Mom":"e.g. First game together"}});
+/* ---------- 1. daily word puzzle: same 5-letter word for both of you ---------- */
+const WZW=[...new Set("heart smile dream peace happy lucky sweet charm bliss honey candy angel adore blush faith flame cloud stars light ocean beach sunny laugh dance music movie pizza pasta lemon mango peach apple berry cocoa toast bread sugar spice crush match spike agent rifle phone video photo story share trust brave proud loyal giant tiger panda koala otter bunny puppy kitty horse zebra camel snake whale shark coral pearl jewel crown queen royal magic fairy ghost witch plant bloom tulip daisy lilac roses grass river cabin hotel train plane earth world space comet orbit lunar solar storm rainy snowy frost quilt couch chair table glove scarf boots jeans dress shirt skirt watch clock radio piano drums flute vinyl album lyric tempo disco party cheer hello sorry thank honor grace merci amour heavy wings feast salad gummy fudge sushi tacos curry juice latte cream fresh water glass plate spoon knife".split(" ").filter(w=>/^[a-z]{5}$/.test(w)))];
+const wzAns=()=>WZW[(dnum()*31+11)%WZW.length].toUpperCase();
+let wzBuf="",wzBufD="",wzJust=0;
+function wzMark(g,a){const r=Array(5).fill("b"),cnt={};for(let i=0;i<5;i++){if(g[i]===a[i])r[i]="g";else cnt[a[i]]=(cnt[a[i]]||0)+1}for(let i=0;i<5;i++){if(r[i]!=="g"&&cnt[g[i]]){r[i]="y";cnt[g[i]]--}}return r}
+function wzOf(p){const z=p?Z(p,"wz"):null;return z&&z.d===dstr()&&Array.isArray(z.g)?z.g.filter(x=>/^[A-Z]{5}$/.test(x)).slice(0,6):[]}
+const wzDone=(g,a)=>g.includes(a)||g.length>=6;
+const wzEmoji=(g,a)=>g.map(w=>wzMark(w,a).map(m=>m==="g"?"🟩":m==="y"?"🟨":"⬛").join("")).join("<br>");
+function vWz(){const id=ME(),o=partner(),a=wzAns(),g=wzOf(id),done=wzDone(g,a),won=g.includes(a);if(wzBufD!==dstr()){wzBuf="";wzBufD=dstr()}
+ let rows="";for(let i=0;i<6;i++){const w=g[i]||(i===g.length&&!done?wzBuf.padEnd(5," "):""),m=g[i]?wzMark(g[i],a):null,nw=m&&i===g.length-1&&Date.now()-wzJust<1500;
+  rows+=`<div class="wzr ${nw?"new":""}">${Array.from({length:5},(_,j)=>`<span class="wzt ${m?"t-"+m[j]:w&&w[j]!==" "?"t-in":""}" style="--i:${j}">${w&&w[j]!==" "?w[j]:""}</span>`).join("")}</div>`}
+ const ks={};g.forEach(w=>wzMark(w,a).forEach((m,j)=>{const c=w[j],p=ks[c];if(m==="g"||(m==="y"&&p!=="g")||!p)ks[c]=m}));
+ const kb=["QWERTYUIOP","ASDFGHJKL","⏎ZXCVBNM⌫"].map(r=>`<div>${[...r].map(c=>c==="⏎"?`<button class="wide" data-act="wzk" data-k="ENT">Enter</button>`:c==="⌫"?`<button class="wide" data-act="wzk" data-k="DEL" aria-label="Delete">⌫</button>`:`<button class="k-${ks[c]||""}" data-act="wzk" data-k="${c}">${c}</button>`).join("")}</div>`).join("");
+ let them="";if(o){const tg=wzOf(o),td=wzDone(tg,a),tw=tg.includes(a);
+  them=done&&td?`<div class="wzres"><div><b>You</b><span class="wzem">${wzEmoji(g,a)}</span><small>${won?g.length+"/6":"X/6"}</small></div><div><b>${esc(nick(o))}</b><span class="wzem">${wzEmoji(tg,a)}</span><small>${tw?tg.length+"/6":"X/6"}</small></div></div><p class="love hand" style="text-align:center">${won&&tw?(g.length===tg.length?"A tie! Perfectly in sync 💞":(g.length<tg.length?"You":esc(nick(o)))+" won today 🏆"):won?"You won today 🏆":tw?esc(nick(o))+" won today 🏆":"The word beat you both today 😅"}</p>`
+  :`<p class="muted" style="text-align:center">${td?esc(nick(o))+" has finished (no spoilers until you do 🤫)":tg.length?esc(nick(o))+" is on guess "+(tg.length+1)+" of 6…":esc(nick(o))+" hasn't started yet"}</p>`}
+ return `<article class="ch"><header><span class="num">Daily word</span><h2>Guess today's word together</h2></header>
+  <p class="intro">You both get the same 5-letter word each day. 🟩 right letter, right spot. 🟨 right letter, wrong spot. Six tries, then compare.</p>
+  <div class="wzg" id="wzGrid">${rows}</div>
+  ${done?`<p class="love hand" style="text-align:center">${won?"🎉 Solved in "+g.length+"/6!":"The word was <b>"+a+"</b>"}</p>`:`<div class="wzk">${kb}</div>`}${them}</article>`}
+function wzKey(k){const a=wzAns(),g=wzOf(ME());if(wzDone(g,a))return;
+ if(k==="DEL")wzBuf=wzBuf.slice(0,-1);
+ else if(k==="ENT"){if(wzBuf.length<5){toast("Five letters, please");return}const ng=[...g,wzBuf];wzBuf="";wzJust=Date.now();zSet("wz",{d:dstr(),g:ng,t:Date.now()});
+  if(ng.includes(a)){toast("🎉 Solved in "+ng.length+"/6!");sfx("cele");buzz([30,50,30]);touch()}else if(ng.length>=6)toast("The word was "+a);return}
+ else if(/^[A-Z]$/.test(k)&&wzBuf.length<5)wzBuf+=k;render()}
+document.addEventListener("keydown",e=>{if(route!=="games"||!$("wzGrid")||!$("lock").hidden||e.ctrlKey||e.metaKey||e.altKey)return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
+ if(/^[a-z]$/i.test(e.key)){wzKey(e.key.toUpperCase());e.preventDefault()}else if(e.key==="Backspace"){wzKey("DEL");e.preventDefault()}else if(e.key==="Enter"){wzKey("ENT");e.preventDefault()}});
+
+/* ---------- 2. draw & guess ---------- */
+const DGW=["cat","sun","pizza","heart","house","tree","car","fish","moon","star","flower","cake","phone","dog","rainbow","ice cream","guitar","beach","rocket","snowman","crown","umbrella","glasses","balloon","burger","bicycle","ghost","butterfly","mountain","cloud","gift","jellyfish","sword","clock","shoe","banana","apple","rose","penguin","dragon","headphones","camera","kiss","ring","castle","volcano","spider","pumpkin","robot","whale"];
+const DGC=["#2b1631","#e8596a","#4f8fd8","#3fae6a","#f5b942","#8a4fd8"];let dgC="#2b1631",dgDraw=null;
+const dgNorm=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"");
+function dgCur(){const o=partner(),l=[[ME(),Z(ME(),"dg")],[o,o?Z(o,"dg"):null]].filter(([p,x])=>p&&x&&+x.g&&isStr(x.w)).map(([p,x])=>({...x,by:p}));return l.sort((a,b)=>b.g-a.g)[0]||null}
+function dgGuess(c){const o=partner(),gs=c?Z(c.by===ME()?o:ME(),"dgg"):null;return gs&&+gs.g===+c.g?{l:Array.isArray(gs.l)?gs.l.filter(isStr):[],ok:!!gs.ok}:{l:[],ok:false}}
+function vDg(){const id=ME(),o=partner();if(!o)return "";const c=dgCur(),mine=c&&c.by===id,gs=dgGuess(c);
+ const head=`<article class="ch"><header><span class="num">Draw & guess</span><h2>Can you guess my drawing?</h2></header>`;
+ if(!c)return head+`<p class="intro">One of you gets a secret word and draws it. The other guesses live as the lines appear.</p><div class="row" style="justify-content:center"><button class="btn" data-act="dgnew">Start a round (I'll draw)</button></div></article>`;
+ const glist=gs.l.length?`<div class="chips" style="margin-top:8px">${gs.l.slice(-8).map(g=>`<span class="chip ${dgNorm(g)===dgNorm(c.w)?"on":""}">${esc(g)}</span>`).join("")}</div>`:"";
+ const won=gs.ok?`<p class="love hand" style="text-align:center">🎉 ${mine?esc(nick(o))+" got it":"You got it"} in ${plural(gs.l.length,"guess").replace("guesss","guesses")}! It was “${esc(c.w)}”.</p><div class="row" style="justify-content:center"><button class="btn" data-act="dgnew">${mine?"Draw another":"My turn to draw"}</button></div>`:"";
+ return head+(mine?`<p class="muted" style="text-align:center;margin:0">Your secret word</p><h2 class="lq" style="text-align:center">${esc(c.w)}</h2>`:`<p class="muted" style="text-align:center;margin:0">${esc(nick(o))} is drawing…</p>`)+
+  `<canvas id="dgCv" class="dgcv ${mine&&!gs.ok?"mine":""}" width="600" height="600" aria-label="Draw and guess board"></canvas>`+
+  (mine&&!gs.ok?`<div class="chips" style="justify-content:center">${DGC.map(x=>`<button class="dsw ${dgC===x?"on":""}" data-act="dgcol" data-c="${x}" style="background:${x}" aria-label="Colour"></button>`).join("")}<button class="chip" data-act="dgclr">Clear</button><button class="chip" data-act="dgnew">Skip word</button></div>`:"")+
+  (!mine&&!gs.ok?`<div class="row"><input class="in" id="dgIn" maxlength="30" placeholder="Your guess…" style="flex:1;min-width:160px" enterkeyhint="send"><button class="btn" data-act="dgguess">Guess</button></div>`:"")+
+  (gs.l.length&&!gs.ok?`<p class="muted" style="margin:8px 0 0">${mine?esc(nick(o))+"'s guesses:":"Your guesses:"}</p>`:"")+(gs.ok?"":glist)+won+`</article>`}
+function dgPaint(){const cv=$("dgCv"),c=dgCur();if(!cv)return;const g=cv.getContext("2d");g.fillStyle="#fffdf8";g.fillRect(0,0,600,600);g.lineCap="round";g.lineJoin="round";g.lineWidth=7;
+ const line=x=>{const p=x&&Array.isArray(x.p)?x.p:[];if(p.length<2)return;g.strokeStyle=/^#[0-9a-f]{6}$/i.test(x.c)?x.c:"#2b1631";g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);if(p.length===2)g.lineTo(p[0]+.1,p[1]);g.stroke()};
+ (c&&Array.isArray(c.s)?c.s:[]).forEach(line);if(dgDraw)line(dgDraw)}
+function dgPos(e){const r=$("dgCv").getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*600),Math.round((e.clientY-r.top)/r.height*600)]}
+document.addEventListener("pointerdown",e=>{if(e.target.id!=="dgCv"||!e.target.classList.contains("mine"))return;e.preventDefault();e.target.setPointerCapture?.(e.pointerId);dgDraw={p:dgPos(e),c:dgC};dgPaint()});
+document.addEventListener("pointermove",e=>{if(!dgDraw||e.target.id!=="dgCv")return;const [x,y]=dgPos(e),p=dgDraw.p;if(Math.abs(x-p[p.length-2])+Math.abs(y-p[p.length-1])<4)return;if(p.length<800)p.push(x,y);dgPaint()});
+const dgEnd=()=>{if(!dgDraw)return;const d=dgDraw;dgDraw=null;const c=dgCur();if(!c||c.by!==ME())return;const s=Array.isArray(c.s)?c.s:[];if(s.reduce((n,x)=>n+(x.p?.length||0),0)>9000){toast("The board is full. Clear it to keep drawing.");dgPaint();return}
+ zSet("dg",{g:c.g,w:c.w,s:[...s,{p:d.p.map(v=>Math.max(0,Math.min(600,v))),c:d.c}]})};
+document.addEventListener("pointerup",dgEnd);document.addEventListener("pointercancel",dgEnd);
+
+/* ---------- 3. scratch cards ---------- */
+const scP={};let scDrag=null;
+function vScratch(){const id=ME(),o=partner(),toMe=o?Object.entries(L("sc",o)).filter(([k,x])=>x&&(isStr(x.text)||okImg(x.img))).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0)):[],sent=Object.entries(L("sc",id)).filter(([k,x])=>x).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0));
+ const inner=x=>`<div class="scin">${okImg(x.img)?`<img src="${x.img}" alt="">`:""}${isStr(x.text)&&x.text?`<p class="hand">${esc(x.text)}</p>`:""}</div>`;
+ return `<article class="ch"><header><span class="num">Scratch cards</span><h2>A little surprise to scratch</h2></header>
+  <p class="intro">Hide a message, a photo, or both. ${o?esc(nick(o)):"They"} scratch it off with a finger to see it.</p>
+  <textarea id="scIn" maxlength="300" placeholder="e.g. Coupon: one free hug, no expiry"></textarea>
+  <div class="row"><label class="btn ghost" style="display:inline-flex;align-items:center">Add a photo<input type="file" id="scP" accept="image/*" hidden></label><button class="btn" data-act="scadd">Send scratch card</button></div></article>
+ ${toMe.length?`<article class="ch"><header><span class="num">For you</span><h2>From ${esc(nick(o))}</h2></header>${toMe.slice(0,10).map(([k,x])=>{const done=!!L("scr",id)[k];return `<div class="scard">${inner(x)}${done?"":`<canvas class="scfoil" data-k="${esc(k)}" width="600" height="360" aria-label="Scratch to reveal"></canvas>`}</div><small class="muted">${esc(fmtT(+x.t))}${done?" · scratched":""}</small>`}).join("")}</article>`:""}
+ ${sent.length?`<article class="ch"><header><span class="num">You sent</span><h2>Your scratch cards</h2></header>${sent.slice(0,10).map(([k,x])=>`<div class="evr"><span><b>${esc(isStr(x.text)&&x.text?x.text.slice(0,60):"📷 Photo")}</b><small>${o&&L("scr",o)[k]?"✨ Scratched by "+esc(nick(o)):"Not scratched yet"}</small></span><button class="x" data-act="scdel" data-k="${esc(k)}" aria-label="Delete">${delArm===k?"Sure?":"✕"}</button></div>`).join("")}</article>`:""}`}
+function scPaint(){document.querySelectorAll(".scfoil").forEach(cv=>{const k=cv.dataset.k,g=cv.getContext("2d"),gr=g.createLinearGradient(0,0,600,360);gr.addColorStop(0,"#d9d4e6");gr.addColorStop(.5,"#f4eef8");gr.addColorStop(1,"#c7bfd8");
+ g.globalCompositeOperation="source-over";g.fillStyle=gr;g.fillRect(0,0,600,360);g.fillStyle="#8a7aa8";for(let i=0;i<40;i++){g.globalAlpha=.25;g.fillText("✦",(i*97)%600,(i*53)%360)}g.globalAlpha=1;
+ g.font="800 40px Nunito,sans-serif";g.textAlign="center";g.fillStyle="#7a5a90";g.fillText("Scratch me ✨",300,195);
+ g.globalCompositeOperation="destination-out";(scP[k]||[]).forEach(([x,y])=>{g.beginPath();g.arc(x,y,30,0,7);g.fill()});g.globalCompositeOperation="source-over"})}
+function scAt(cv,e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*360,k=cv.dataset.k,g=cv.getContext("2d");(scP[k]=scP[k]||[]).push([x,y]);
+ g.globalCompositeOperation="destination-out";g.beginPath();g.arc(x,y,30,0,7);g.fill();g.globalCompositeOperation="source-over";
+ if(scP[k].length%8===0){const d=g.getImageData(0,0,600,360).data;let c=0,n=0;for(let i=3;i<d.length;i+=160){n++;if(d[i]<20)c++}
+  if(c/n>.5&&!L("scr",ME())[k]){cv.classList.add("gone");scDrag=null;sfx("cele");buzz([20,40,20]);setTimeout(()=>setDoc("scr",k,{t:Date.now()}),500)}}}
+document.addEventListener("pointerdown",e=>{const cv=e.target.closest?.(".scfoil");if(!cv)return;e.preventDefault();cv.setPointerCapture?.(e.pointerId);scDrag=cv;scAt(cv,e)});
+document.addEventListener("pointermove",e=>{if(scDrag&&scDrag.isConnected)scAt(scDrag,e)});
+const scEnd=()=>{if(!scDrag)return;scDrag=null;if(pending&&!busy()){pending=false;render()}};document.addEventListener("pointerup",scEnd);document.addEventListener("pointercancel",scEnd);
+
+/* ---------- 4. "you're both here" + heartbeats ---------- */
+let beatSeen=null,beatLast=0;
+function duoOn(){const o=partner();return !!(o&&mode==="shared"&&$("lock").hidden&&!document.hidden&&presence(o).on)}
+let duoHint=false;
+function duoUpd(){const el=$("duo");if(!el)return;const on=duoOn();if(el.hidden===on){el.hidden=!on;if(on){$("duoN").textContent=nick(partner());if(!duoHint){duoHint=true;toast("💞 "+nick(partner())+" is here too. Tap the heart at the top to send a heartbeat")}}}document.documentElement.classList.toggle("duo-on",on)}
+function beatFx(e){const d=document.createElement("div");d.className="beatfx";d.setAttribute("aria-hidden","true");d.textContent=e;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
+function checkBeat(x){const t=+(x&&x.t)||0;if(beatSeen==null){beatSeen=t;return}if(t<=beatSeen)return;beatSeen=t;if(Date.now()-t>20000)return;
+ beatFx("💓");buzz([90,110,90,110]);sfx("bubble");toast(nick(partner())+" sent you a heartbeat 💓")}
+$("duoB").addEventListener("click",()=>{if(Date.now()-beatLast<900)return;beatLast=Date.now();const n=(+(Z(ME(),"hbt")||{}).n||0)+1;zSet("hbt",{t:Date.now(),n});buzz(30);beatFx("💗")});
+setInterval(duoUpd,10000);document.addEventListener("visibilitychange",duoUpd);
+
+/* ---------- 5. story builder: one line each ---------- */
+const SBS=["Once upon a time, in a Valorant lobby far, far away…","It was 3am when the fridge started talking…","Nobody expected the jellyfish to run for president…","On our first date on the moon…","The day we swapped bodies, the first thing I did was…"];
+function sbCur(){const o=partner(),l=[Z(ME(),"sbs"),o?Z(o,"sbs"):null].filter(x=>x&&+x.s).sort((a,b)=>b.s-a.s);return l.length?+l[0].s:0}
+function sbLines(){const out=[];both().forEach(p=>Object.entries(L("sb",p)).forEach(([k,x])=>{if(x&&isStr(x.text))out.push({...x,k,who:p,s:+x.s||0})}));return out.sort((a,b)=>(+a.t||0)-(+b.t||0))}
+function vSb(){const id=ME(),o=partner();if(!o)return "";const s=sbCur(),all=sbLines(),cur=all.filter(x=>x.s===s),last=cur[cur.length-1],myTurn=!last||last.who!==id;
+ const past=[...new Set(all.filter(x=>x.s!==s).map(x=>x.s))].sort((a,b)=>b-a).slice(0,3);
+ const txt=l=>l.map(x=>`<span class="${x.who===id?"sbme":"sbth"}">${esc(x.text)}</span>`).join(" ");
+ return `<article class="ch"><header><span class="num">Story builder</span><h2>One line each</h2></header>
+  <p class="intro">Take turns adding a sentence. See where it goes. <span class="sbme">Your lines</span> · <span class="sbth">${esc(nick(o))}'s lines</span></p>
+  ${cur.length?`<div class="sbx hand">${txt(cur)}</div>`:`<div class="chips">${SBS.map(t=>`<button class="chip" data-act="sbpre" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>`}
+  ${myTurn?`<div class="row"><input class="in" id="sbIn" maxlength="200" placeholder="${cur.length?"Add the next line…":"Start the story…"}" style="flex:1;min-width:180px" enterkeyhint="send"><button class="btn" data-act="sbadd">Add</button></div>`:`<p class="muted" style="text-align:center">Waiting for ${esc(nick(o))} to add the next line ✍️</p>`}
+  ${cur.length>=2?`<div class="row" style="justify-content:center"><button class="chip" data-act="sbend">The end ✨ Start a new story</button></div>`:""}
+  ${past.length?`<h3 class="grp">Past stories</h3>${past.map(p=>`<details class="sbp"><summary>${esc(all.find(x=>x.s===p).text.slice(0,50))}…</summary><div class="sbx hand">${txt(all.filter(x=>x.s===p))}</div></details>`).join("")}`:""}</article>`}
+
+/* ---------- 6. photo stickers & frames ---------- */
+const STK=["💗","✨","🌸","🎀","⭐","🔥","😘","🎯","👑","🌙","🦋","💌","🥰","🍓","🌈","😂","🎮","🧸"];
+const FRAMES=[["none","None"],["heart","Hearts"],["gold","Gold"],["neon","Neon"],["film","Film"]];
+const pstKey=(w,pid)=>(String(w).slice(0,12)+pid).replace(/[^A-Za-z0-9_-]/g,"").slice(0,64);
+function pstOf(w,pid){const k=pstKey(w,pid),l=both().map(p=>L("pst",p)[k]).filter(x=>x&&typeof x==="object");return l.sort((a,b)=>(+b.t||0)-(+a.t||0))[0]||null}
+function decoHtml(d,edit){if(!d)return "";return (Array.isArray(d.s)?d.s:[]).slice(0,20).filter(x=>x&&STK.includes(x.e)&&+x.x>=0&&+x.x<=100&&+x.y>=0&&+x.y<=100).map((x,i)=>`<span class="stk" style="left:${+x.x}%;top:${+x.y}%" ${edit?`data-di="${i}"`:""}>${x.e}</span>`).join("")}
+const frameCls=d=>d&&FRAMES.some(f=>f[0]===d.f)&&d.f!=="none"?"f-"+d.f:"";
+let deco=null;
+function decoOpen(w,pid){const p=(S.photos[w]||[]).find(x=>x.id===pid);if(!p||!okImg(p.img))return;const d=pstOf(w,pid);deco={w,pid,img:p.img,s:(d&&Array.isArray(d.s)?d.s:[]).filter(x=>x&&STK.includes(x.e)).slice(0,20).map(x=>({e:x.e,x:+x.x,y:+x.y})),f:d&&d.f||"none",sel:"💗"};decoPaint()}
+function decoPaint(){if(!deco)return;const lb=$("lb");lb.innerHTML=`<div class="deco"><h2 style="margin:0 0 8px;text-align:center">Decorate ✨</h2><p class="muted" style="text-align:center;margin:0 0 8px;font-size:14px">Pick a sticker, then tap the photo. Tap a sticker on the photo to remove it.</p>
+ <div class="phw ${frameCls(deco)}" id="decoPh"><img src="${deco.img}" alt="">${decoHtml(deco,true)}</div>
+ <div class="stkp">${STK.map(e=>`<button class="${deco.sel===e?"on":""}" data-lb="dstk" data-e="${e}">${e}</button>`).join("")}</div>
+ <div class="chips" style="justify-content:center">${FRAMES.map(([k,l])=>`<button class="chip ${deco.f===k?"on":""}" data-lb="dfr" data-k="${k}">${l}</button>`).join("")}</div>
+ <div class="row" style="justify-content:center"><button class="btn" data-lb="dsave">Save</button><button class="chip" data-lb="dclr">Remove all</button><button class="btn ghost" data-lb="close">Cancel</button></div></div>`;lb.hidden=false}
+$("lb").addEventListener("click",e=>{const b=e.target.closest("[data-lb]"),k=b&&b.dataset.lb;if(k==="deco"){decoOpen(b.dataset.w,b.dataset.id);return}if(!deco||!$("decoPh"))return;
+ if(k==="dstk"){deco.sel=b.dataset.e;decoPaint();return}if(k==="dfr"){deco.f=b.dataset.k;decoPaint();return}if(k==="dclr"){deco.s=[];decoPaint();return}
+ if(k==="dsave"){const key=pstKey(deco.w,deco.pid);setDoc("pst",key,{s:deco.s.map(x=>({e:x.e,x:Math.round(x.x*10)/10,y:Math.round(x.y*10)/10})),f:deco.f,t:Date.now()});const w=deco.w,pid=deco.pid;deco=null;toast("Saved ✨");openPhoto(w,pid);return}
+ if(k==="close"){deco=null;return}
+ const st=e.target.closest("[data-di]");if(st){deco.s.splice(+st.dataset.di,1);decoPaint();return}
+ const ph=e.target.closest("#decoPh");if(ph){if(deco.s.length>=20){toast("That's 20 stickers, the most one photo can hold.");return}const r=ph.getBoundingClientRect();deco.s.push({e:deco.sel,x:Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y:Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))});buzz(10);decoPaint()}});
+
+/* ---------- 7. fortune cookie of the day ---------- */
+const FORT=["Someone is thinking about you more than you know.","A small message today will make a big smile.","The best chapter hasn't been written yet.","You are someone's favourite notification.","Good things come to those who text back.","An old memory will make you laugh today.","Your next match will be a clutch.","Today is a good day for a voice note.","Someone misses your laugh.","Be brave: say the thing you've been holding back.","A surprise is closer than you think.","You make ordinary days feel special.","The stars say: call tonight.","Patience now, fireworks later.","A hug is coming your way (eventually).","You are more loved than you realise.","Your heart already knows the answer.","A new inside joke will be born this week.","Kindness you give today comes back double.","Something you lost will come back to you.","Today, choose the softer word.","Your smile is someone's favourite view.","Plans made together come true faster.","Say thank you for something small today.","The best things in life are worth the wait.","A song will remind you of someone today.","Expect a compliment you'll remember.","Love is the one game where both can win.","Someone is proud of you.","You are the plot twist someone needed.","Lucky number: the days you've known each other.","Tonight's sky is better shared.","An apology accepted is a door reopened.","Your effort is noticed, even when it's quiet.","Adventure is calling; bring your favourite person.","Today's mood: main character energy.","Every day is a new round. Play it well.","A good conversation is coming.","Two hearts, one team.","The universe ships you two."];
+let fcJust=0;
+const fcIdx=p=>{let h=0;for(const c of String(p||""))h=(h*31+c.charCodeAt(0))%997;return (dnum()*13+h)%FORT.length};
+const fcCracked=p=>{const z=p?Z(p,"fc"):null;return !!(z&&z.d===dstr())};
+function vFcHome(){const id=ME(),o=partner(),c=fcCracked(id);
+ return `<article class="ch fcc"><header><span class="num">Fortune cookie</span><h2>Today's fortune</h2></header>
+  ${c?`<div class="fslip hand ${Date.now()-fcJust<2500?"just":""}">${esc(FORT[fcIdx(id)])}</div>`:`<button class="fcookie" data-act="fccrack" aria-label="Crack open your fortune cookie">🥠</button><p class="muted" style="text-align:center;margin:0">Tap to crack it open</p>`}
+  ${o?`<p class="muted" style="text-align:center;margin:10px 0 0">${fcCracked(o)?esc(nick(o))+"'s fortune: <i>“"+esc(FORT[fcIdx(o)])+"”</i>":esc(nick(o))+" hasn't opened theirs yet"}</p>`:""}</article>`}
+
+/* ---------- 8. seasonal looks + anniversaries ---------- */
+const FXC={"":["♥","✦","♥","♡","✦","♥"],snow:["❄","❅","❄","❆","❄","❅"],love:["💗","♥","💕","♥","💗","💖"],spooky:["🎃","👻","🦇","🎃","🕸️","👻"]};
+function seasonKey(){if(!prefOn("xseason",true))return "";const d=new Date(),m=d.getMonth(),n=d.getDate();return m===11?"snow":m===1&&n<=14?"love":m===9&&n>=24?"spooky":""}
+function applySeason(){const k=seasonKey(),r=document.documentElement;if(k)r.dataset.season=k;else delete r.dataset.season;const c=FXC[k]||FXC[""];document.querySelectorAll(".fx i").forEach((el,i)=>{if(el.textContent!==c[i%c.length])el.textContent=c[i%c.length]})}
+applySeason();setInterval(applySeason,3600e3);
+function annivToday(){const t=dstr(),out=[];[["met","since the day you met"],["again","since you started talking again"]].forEach(([k,l])=>{const d=sharedDate(k);if(d&&d.slice(5)===t.slice(5)&&d<t)out.push({l,y:+t.slice(0,4)-+d.slice(0,4)})});
+ const bt=typeof backTogether==="function"?backTogether():null;if(bt&&bt.slice(5)===t.slice(5)&&bt<t)out.push({l:"since you got back together",y:+t.slice(0,4)-+bt.slice(0,4)});return out}
+function vAnnivHome(){const a=annivToday();if(!a.length)return "";return `<article class="ch anv"><div class="bdhero"><span class="bdi">🎉</span><h2>Happy anniversary!</h2></div>${a.map(x=>`<p class="love hand" style="text-align:center;margin:4px 0">${plural(x.y,"year")} ${esc(x.l)} 💞</p>`).join("")}<span id="annivMark" hidden></span></article>`}
+function confetti(){const w=document.createElement("div");w.className="confwrap";w.setAttribute("aria-hidden","true");w.innerHTML=Array.from({length:36},(_,i)=>`<span class="conf" style="left:${(i*37)%100}%;animation-delay:${(i%12)*.12}s;animation-iteration-count:1;background:${["#e8596a","#f5b942","#7fc8f8","#b8a4e6","#5bb36a"][i%5]}"></span>`).join("");document.body.appendChild(w);setTimeout(()=>w.remove(),5200)}
+function annivFx(){const k="xanv:"+dstr();if(lsGet(k))return;lsSet(k,"1");confetti();sfx("cele");buzz([30,60,30])}
+
 /* ---------- coupons, wishlist, future board ---------- */
 const COUP=["🤗 Free hug","🎬 You pick the movie","🏆 One argument win","🍕 I'm buying food","💆 A back massage","🎮 You pick my agent all night","📞 A two-hour call, no rushing","🍫 Your favourite snack, delivered"];
 function vCoupons(){const id=ME(),o=partner(),mine=Object.entries(L("cp",id)).filter(([k,x])=>x&&isStr(x.text)),th=o?Object.entries(L("cp",o)).filter(([k,x])=>x&&isStr(x.text)):[];
@@ -3378,7 +3580,7 @@ function watch(id){
  db.collection("p/"+id+"/w").onSnapshot(wkSnap("wk"),fail);
  db.collection("p/"+id+"/hz").onSnapshot(s=>{S.hz=S.hz||{};const d=s.docs.find(x=>x.id==="pic");const x=d&&d.data();if(x&&okImg(x.img))S.hz[id]=x;else delete S.hz[id];soon()},fail);
  db.collection("p/"+id+"/f").onSnapshot(wkSnap("fb"),fail);
- db.collection("p/"+id+"/z").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")o[d.id]=x});const live=JSON.stringify(o.live||null)!==JSON.stringify(((S.z||{})[id]||{}).live||null);const pzc=JSON.stringify(o.pz||null)!==JSON.stringify(((S.z||{})[id]||{}).pz||null);S.z[id]=o;if(id!==me&&o.pk)checkPing();if(id!==me&&o.need)checkNeed();if(["today","play","close"].includes(route)||live&&route==="play"||pzc||!settled())soon();else afterRender()},fail);
+ db.collection("p/"+id+"/z").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")o[d.id]=x});const live=JSON.stringify(o.live||null)!==JSON.stringify(((S.z||{})[id]||{}).live||null);const pzc=JSON.stringify(o.pz||null)!==JSON.stringify(((S.z||{})[id]||{}).pz||null);S.z[id]=o;if(id!==me){checkBeat(o.hbt);duoUpd()}if(id!==me&&o.pk)checkPing();if(id!==me&&o.need)checkNeed();if(["today","play","close","games"].includes(route)||live&&route==="play"||pzc||!settled())soon();else afterRender()},fail);
  LISTS.forEach(c=>db.collection("p/"+id+"/"+c).limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(okId(d.id)&&x&&typeof x==="object")o[d.id]=x});S[c][id]=o;if(c==="l"&&id===me&&sealOn()&&!s.metadata.fromCache)migrateLetters(id);soon()},fail));
  if(id===me&&sealOn())db.collection("s/"+id+"/l").limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&isStr(x.text))o[d.id]=x.text});SEAL[id]=o;soon()},fail);
  db.collection("p/"+id+"/x").limit(1000).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data(),q=JMAP[d.id]||d.id;if(QT[q]&&x&&isStr(x.a)&&(!o[q]||(+x.e||0)>(+o[q].e||0)))o[q]=x});S.ans[id]=o;soon()},fail);
@@ -3405,7 +3607,7 @@ async function boot(){
  }
  await loadLock();
  lstate=lockHash?"enter":"create";showLock();
- {const q=preQ.splice(0);for(const k of q)await press(k)}
+ {const q=preQ.splice(0);if(q.length){pin="";dots()}for(const k of q)await press(k)}
  loadGuide();
  go();
 }
