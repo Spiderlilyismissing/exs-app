@@ -529,6 +529,17 @@ button.tlo:hover{border-color:var(--acc)}.tlo.lie{border-color:var(--acc);backgr
 .mchd{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}.mcg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.mcg>b{text-align:center;font-size:12px;color:var(--soft)}
 .mcd{position:relative;border:1px solid var(--line);border-radius:10px;min-height:46px;padding:3px 4px;font-size:12px}.mcd.today{border-color:var(--accent,#e8596a);border-width:2px}.mcd.fut{opacity:.45}.mcd em{position:absolute;right:3px;top:2px;font-style:normal;font-size:12px}
 .mcb{position:absolute;left:4px;right:4px;bottom:4px;display:flex;gap:3px}.mcb u{flex:1;height:8px;border-radius:4px;background:transparent;text-decoration:none}
+.rxb{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.rx{border:1px solid var(--line);background:transparent;border-radius:999px;padding:2px 8px;font-size:14px;cursor:pointer;line-height:1.5}.rx.on{background:rgba(232,89,106,.15);border-color:var(--acc)}.rx small{margin-left:3px;font-size:11px;font-weight:800;color:var(--soft)}
+.sticky .rxb{justify-content:center}.jar{text-align:center;padding:14px;border:1px dashed var(--line);border-radius:16px;margin-bottom:12px}.jarq{font-family:"Playfair Display",serif;font-size:clamp(20px,5vw,26px);margin:0 0 6px}.jar small{color:var(--soft);display:block}.jar .rxb{justify-content:center}
+.hb{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}.hb>div:first-child{flex:1;min-width:110px}.hb small{display:block;color:var(--soft);font-size:12px}.hbd{display:flex;gap:3px}.hbd i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line)}.hbd i.on{background:var(--acc);border-color:var(--acc)}
+.frg{display:grid;grid-template-columns:40px repeat(7,1fr);gap:2px;margin-top:8px}.frg>b{font-size:11px;text-align:center;color:var(--soft)}.frg .frh{text-align:right;padding-right:4px;line-height:20px}.frc{height:20px;border:1px solid var(--line);border-radius:4px;background:transparent;padding:0;cursor:pointer}
+.frc.m{background:#b8a4e6}.frc.t{background:#f3b8c4}.frc.b{background:#e8596a}.frk{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin:0 2px 0 8px}.frk.m{background:#b8a4e6}.frk.t{background:#f3b8c4}.frk.b{background:#e8596a}.frsug{margin:4px 0;font-size:15px}
+.wd2{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.wd2 small{display:block;text-align:center;color:var(--soft);margin-bottom:4px}.wdr{display:flex;gap:4px;margin-bottom:4px}.wdr span{width:40px;height:40px;border:2px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.wdg.mini .wdr span{width:20px;height:20px;font-size:11px;border-width:1px}.wdr span.g{background:#5bb36a;border-color:#5bb36a;color:#fff}.wdr span.y{background:#e2b93b;border-color:#e2b93b;color:#fff}.wdr span.x{background:#9a90a6;border-color:#9a90a6;color:#fff}
+.wdk{margin-top:10px}.wdk div{display:flex;gap:3px;justify-content:center;margin-bottom:3px}.wdk span{min-width:24px;padding:4px 0;text-align:center;border-radius:4px;font-size:12px;font-weight:800;background:var(--line)}.wdk .k3{background:#5bb36a;color:#fff}.wdk .k2{background:#e2b93b;color:#fff}.wdk .k1{background:#9a90a6;color:#fff;opacity:.6}
+.kq{padding:10px 0;border-top:1px solid var(--line)}.kq span{display:block;margin-top:4px;font-weight:700}.kq .ok{color:#3c8f4b}.kq .no{color:#c9283f}
+.xcode{font-family:ui-monospace,monospace;word-break:break-all}.xl{position:relative;padding:10px 0;border-top:1px solid var(--line)}.xl small{display:block;color:var(--soft)}.xl p{margin:6px 0}.xl img{max-width:100%;border-radius:10px;margin-top:6px}.xl .x{position:absolute;right:0;top:8px}
+.pz{background:linear-gradient(180deg,rgba(150,190,240,.18),transparent)}.pzt{font-family:"Playfair Display",serif;font-size:clamp(44px,14vw,72px);text-align:center;margin:6px 0}
 .mcsw{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .jp2 .them{margin-top:10px}.dbadge{margin:14px 0 0;padding:8px 12px;border-radius:12px;background:rgba(245,185,66,.18);font-size:14px}
 .ijl{margin:14px 0 0}.ijl>div{padding:10px 0;border-top:1px solid var(--line)}.ijl dt{font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:8px}.ijl dd{margin:4px 0 0}.ijl small{display:block;color:var(--soft);margin-top:4px}
@@ -717,13 +728,13 @@ function pts(id){
  let p=0;for(const d of Object.values(S.days[id]||{})){
   p+=Object.values(d.ans||{}).filter(isStr).length*10;
   if(doneArr(d.tot,5))p+=10;if(doneArr(d.wyr,3))p+=10;if(doneArr(d.hot,3))p+=10;if(isStr(d.fin))p+=10;
-  if(d.mood)p+=5;if(d.date===true)p+=20;p+=Math.min(15,Math.floor((+d.jelly||0)/2));
+  if(d.mood)p+=5;if(Array.isArray(d.gr)&&d.gr.filter(isStr).length===3)p+=5;if(Array.isArray(d.wd)&&d.wd.length)p+=5;if(d.kq&&typeof d.kq==="object")p+=Object.keys(d.kq).length*2;if(d.date===true)p+=20;p+=Math.min(15,Math.floor((+d.jelly||0)/2));
  }
  for(const r of Object.values(allAns(id)))if(r&&isStr(r.a))p+=r.d?10:5;
  for(const w of Object.values(S.wk[id]||{}))if(w&&w.h&&Object.keys(w.h).length)p+=15;
  for(const w of Object.values(S.fb[id]||{}))if(w&&w.h&&Object.keys(w.h).length)p+=10;
  p+=Object.keys(L("st",id)).length*5+Object.keys(L("l",id)).length*5+Object.keys(L("tk",id)).length*5+Object.keys(L("ck",id)).length*15+Object.keys(L("bd",id)).length*10;
- p+=Object.keys(L("gs",id)).length*2+Object.keys(L("tl",id)).length*5+Object.keys(L("tg",id)).length*2+Object.keys(L("vn",id)).length*5+Object.keys(L("song",id)).length*3+Object.keys(L("dp",id)).length*5+Object.keys(L("dm",id)).length*3+Object.keys(L("fu",id)).length*3+Object.keys(L("cp",id)).length*2+Object.keys(L("jp",id)).length*5+Object.keys(L("ij",id)).length*3;
+ p+=Object.keys(L("gs",id)).length*2+Object.keys(L("tl",id)).length*5+Object.keys(L("tg",id)).length*2+Object.keys(L("vn",id)).length*5+Object.keys(L("song",id)).length*3+Object.keys(L("dp",id)).length*5+Object.keys(L("dm",id)).length*3+Object.keys(L("fu",id)).length*3+Object.keys(L("cp",id)).length*2+Object.keys(L("jp",id)).length*5+Object.keys(L("ij",id)).length*3+Object.keys(L("rj",id)).length*3+Object.keys(L("xh",id)).length*2;
  {const c=S.players[id]?.cx;if(c&&typeof c==="object")p+=Object.keys(c).length*25}
  p+=(S.diary[id]||[]).length*5+(S.photos[id]||[]).length*5+Math.min(GTOTAL,+(S.players[id]?.guide)||0)*5;return p;
 }
@@ -758,7 +769,7 @@ function render(){
  renderBar();const v=$("view");
  if(mode==="loading"||(mode==="shared"&&!gotPlayers)){v.innerHTML=`<article class="ch"><p class="muted">Loading your world…</p></article>`;return}
  if(mode==="shared"&&me&&!S.players[me]){v.innerHTML=banner()+joinCard();return}
- const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vCdManage()+vBucket(),story:vStory,val:vVal,play:vPlay,close:()=>vClose()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:vUs,talk:()=>vTalk()+vApology(),me:vMe,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:vGuide,grow:vGrow,ranks:vRanks}[route]||vToday;
+ const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vCdManage()+vBucket(),story:vStory,val:()=>vVal()+vXh(),play:vPlay,close:()=>vClose()+vCallTime()+vReasons()+vGratitude()+vHabits()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:vUs,talk:()=>vPause()+vTalk()+vApology(),me:vMe,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:vGuide,grow:vGrow,ranks:vRanks}[route]||vToday;
  v.innerHTML=banner()+f();
  if(route==="guide")guideUpdate();
  if(route==="diary")drawMood();
@@ -778,7 +789,7 @@ function reveal(q){
 }
 function emoGrid(act,sel){return `<div class="emos">${EMO.map(e=>`<button class="emo ${sel===e[0]?"on":""}" data-act="${act}" data-m="${esc(e[0])}" aria-pressed="${sel===e[0]}">${moodPic(e[0],56)}<span>${esc(e[0])}</span></button>`).join("")}</div>`}
 
-function vToday(){return vComing()+vTank()+vPulse()+vCountdown(true)+vCdHome()+vOwHome()+vStickies()+vDrop()+vOnThisDay()+vLoveTip()+vCollection()+vCounter()+vTodayCore()+vMenu()}
+function vToday(){return vPauseHome()+vComing()+vTank()+vPulse()+vCountdown(true)+vCdHome()+vOwHome()+vStickies()+vDrop()+vOnThisDay()+vLoveTip()+vCollection()+vCounter()+vTodayCore()+vMenu()}
 function vTodayCore(){
  const id=ME(),o=partner(),q=todayQ(),mine=ansOf(id,q),c=QC[q],mood=dayOf(id).mood,tm=o?dayOf(o).mood:null;
  const left=ALLQ.filter(x=>!ansOf(id,x)).length,dcount=Object.values(allAns(id)).filter(r=>r&&r.d&&isStr(r.a)).length;
@@ -1132,7 +1143,7 @@ function saveWeek(kind,hid,v){
 }
 
 /* ---------- shared lists: story, dates, letters, talks, check-ins, bucket list ---------- */
-const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm","cd","jp","ij"];
+const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm","cd","jp","ij","rj","rjp","rx","hb","xh"];
 const L=(c,id)=>(S[c]||{})[id]||{};
 const both=()=>[ME(),partner()].filter(Boolean);
 const parseD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s||""));return m?new Date(+m[1],+m[2]-1,+m[3]):null};
@@ -1601,6 +1612,31 @@ async function act(b,ok){
  if(a==="vptick"){const k=b.dataset.k;if(!okId(k))return;if(L("vpd",ME())[k])delDoc("vpd",k);else if(!both().some(p=>L("vpd",p)[k])){setDoc("vpd",k,{t:Date.now()});buzz(10)}return}
  if(a==="vpdel"){if(okId(b.dataset.k))await delDoc("vp",b.dataset.k);return}
  if(["sndel","dmdel","cpdel","wldel","fudel"].includes(a)){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc({sndel:"sn",dmdel:"dm",cpdel:"cp",wldel:"wl",fudel:"fu"}[a],k);return}
+ if(a==="rx"){const k=b.dataset.k,e=b.dataset.e;if(!okId(k)||!RXE.includes(e))return;const cur=L("rx",ME())[k];if(cur&&cur.e===e)await delDoc("rx",k);else setDoc("rx",k,{e,t:Date.now()});return}
+ if(a==="rjadd"){const t=val("rjIn").slice(0,200);if(!t){toast("Write a reason first.");return}if(await addDoc("rj",{text:t,t:Date.now()})){toast("In the jar 🫙")}return}
+ if(a==="rjdel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("rj",k);return}
+ if(a==="rjpull"){const o=partner();if(!o)return;const all=Object.entries(L("rj",o)).filter(([k,x])=>x&&isStr(x.text));if(!all.length){toast("The jar is empty for now.");return}
+  const seen=new Set(Object.values(L("rjp",ME())).map(x=>x&&x.k)),fresh=all.filter(([k])=>!seen.has(k)),pool=fresh.length?fresh:all,pick=pool[Math.floor(Math.random()*pool.length)];
+  setDoc("rjp",dstr(),{k:pick[0],t:Date.now()});sfx("bubble");return}
+ if(a==="grsave"){const g=[1,2,3].map(i=>val("gr"+i).slice(0,140));if(g.some(x=>!x)){toast("Write all three.");return}saveDay({gr:g});toast("Saved 💛");return}
+ if(a==="hbadd"){const t=val("hbIn").slice(0,40);if(!t){toast("Name the habit first.");return}if(Object.keys(L("hb",ME())).length>=6){toast("6 habits at most. Delete one first.");return}await addDoc("hb",{name:t,t:Date.now()});return}
+ if(a==="hbtick"){const k=b.dataset.k;if(!okId(k))return;const cur={...(dayOf(ME()).hb||{})};if(cur[k])delete cur[k];else{cur[k]=1;sfx("bubble")}saveDay({hb:cur});return}
+ if(a==="hbdel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("hb",k);return}
+ if(a==="fr"){const i=+b.dataset.i;if(!(i>=0&&i<168))return;if(!frD)frD=new Set(myFr());const u=toU(i);frD.has(u)?frD.delete(u):frD.add(u);b.classList.toggle("m",frD.has(u));b.classList.toggle("b",frD.has(u)&&b.classList.contains("t"));const sv=$("frSave");if(sv)sv.hidden=false;return}
+ if(a==="frsave"){if(frD){const l=[...frD].filter(x=>x>=0&&x<168).sort((x,y)=>x-y);frD=null;savePlayer({fr:l});toast("Saved your free times")}return}
+ if(a==="frcancel"){frD=null;render();return}
+ if(a==="wdgo"){const g=val("wdIn").toUpperCase().replace(/[^A-Z]/g,"");if(g.length!==5){toast("Guess a 5-letter word.");return}const cur=dayOf(ME()).wd||[];if(wdDone(cur))return;const nx=[...cur,g];const inp=$("wdIn");if(inp)inp.blur();saveDay({wd:nx});if(!wdDone(nx))setTimeout(()=>{const n=$("wdIn");if(n)n.focus()},80);if(g===wdAns())toast("You got it! 🎉");else if(nx.length>=6)toast("Out of guesses. It was "+wdAns());return}
+ if(a==="kq"){const q=b.dataset.q,v=b.dataset.v;if(!QT[q]||!["Yes","No"].includes(v))return;const cur={...(dayOf(ME()).kq||{})};if(cur[q])return;cur[q]=v;saveDay({kq:cur});return}
+ if(a==="xhk"){xhK=b.dataset.k==="l"?"l":"x";render();return}
+ if(a==="xhadd"){const name=val("xhN").slice(0,40);if(!name){toast("Give it a name.");return}const rec={kind:xhK,name,t:Date.now()};
+  if(xhK==="x"){rec.code=val("xhC").slice(0,400);if(!rec.code){toast("Paste the crosshair code.");return}}
+  else{rec.map=val("xhM").slice(0,20);rec.agent=val("xhA").slice(0,20);rec.note=val("xhX").slice(0,400);b.disabled=true;const img=await pickPhoto($("xhP"),1000,180000);b.disabled=false;if(img===null)return;if(img)rec.img=img}
+  if(await addDoc("xh",rec))toast("Saved");return}
+ if(a==="xhcopy"){const x=(L("xh",b.dataset.w)||{})[b.dataset.k];if(!x||!isStr(x.code))return;try{await navigator.clipboard.writeText(x.code);toast("Code copied. Paste it in Valorant settings.")}catch{toast("Couldn't copy. Press and hold the code to copy it.")}return}
+ if(a==="xhdel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("xh",k);return}
+ if(a==="pzstart"){if(!partner()){toast("Your partner hasn't joined yet.");return}zSet("pz",{until:Date.now()+20*60000,t:Date.now()});toast("Pause started. Breathe 💙");return}
+ if(a==="pzend"){zSet("pz",{until:0,t:Date.now()});return}
+ if(a==="dlback"){b.disabled=true;try{dlBackup()}catch{toast("Couldn't make the backup. Try again.")}b.disabled=false;return}
  if(a==="cdadd"){const t=val("cdT").slice(0,60),d=val("cdD"),pin=!!$("cdP")?.checked;if(!t||!okDate(d)){toast("Add a name and a date.");return}
   if(pin&&cdPinned(ME()).length>=3){toast("You can pin 3 at most. Unpin one first.");return}
   if(await addDoc("cd",{title:t,d,yr:!!$("cdY")?.checked,pin,t:Date.now()}))toast(pin?"Countdown pinned to Home ⏳":"Countdown added");return}
@@ -1799,7 +1835,8 @@ if(isStandalone()&&$("aGet"))$("aGet").hidden=true;
 /* ---------- download our memories ---------- */
 function vDownload(){return `<article class="ch"><header><span class="num">Keep it forever</span><h2>Download our memories</h2></header>
  <p class="intro">Save everything to your phone or laptop: a bundle of all your photos, or a keepsake page with your story, letters and answers that you can print or save as a PDF.</p>
- <div class="row"><button class="btn" data-act="dlzip">Download photos</button><button class="btn ghost" data-act="dlkeep">Download keepsake</button></div></article>`}
+ <div class="row"><button class="btn" data-act="dlzip">Download photos</button><button class="btn ghost" data-act="dlkeep">Download keepsake</button><button class="btn ghost" data-act="dlback">Full backup file</button></div>
+ <p class="muted" style="margin-top:8px">The backup file holds everything in the app (both your sides, photos included) in one file. Keep it somewhere safe.</p></article>`}
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
 function makeZip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
@@ -1940,7 +1977,7 @@ function vTwo(){const id=ME(),o=partner();
   <div class="row"><button class="btn" data-act="tladd">Post it</button></div></article>
  ${o?`<article class="ch"><header><span class="num">From ${esc(nick(o))}</span><h2>Guess the lie</h2></header>${theirs.length?theirs.map(([k,x])=>tcard(k,x,false)).join(""):`<p class="muted">Nothing yet.</p>`}</article>`:""}
  ${mine.length?`<article class="ch"><header><span class="num">Yours</span><h2>Your rounds</h2></header>${mine.map(([k,x])=>tcard(k,x,true)).join("")}</article>`:""}`}
-function vPlay(){return vPlayLive()+vTod()+vQuiz()+vSentence()+vDraw()+vWheel()+vTwo()}
+function vPlay(){return vPlayLive()+vWord()+vKnow()+vTod()+vQuiz()+vSentence()+vDraw()+vWheel()+vTwo()}
 
 /* ---------- Closer: voice notes, playlist, distance, what's new ---------- */
 let recS=null,vnDraft=null;
@@ -2011,6 +2048,10 @@ function feed(){const o=partner();if(!o)return [];const it=[],add=(t,txt,href)=>
  Object.values(L("cd",o)).forEach(x=>x&&isStr(x.title)&&add(x.t,`started a countdown to “${x.title}”`,"dates"));
  Object.values(L("ij",o)).forEach(x=>x&&isStr(x.w)&&add(x.t,`added “${x.w}” to your inside jokes`,"close"));
  Object.values(L("jp",o)).forEach(x=>x&&add(x.t,"wrote this week's journal entry","diary"));
+ Object.values(L("rj",o)).forEach(x=>x&&add(x.t,"put a new reason in your jar 🫙","close"));
+ Object.values(L("xh",o)).forEach(x=>x&&isStr(x.name)&&add(x.t,`saved a ${x.kind==="l"?"lineup":"crosshair"}: ${x.name}`,"val"));
+ Object.values(L("rx",o)).forEach(x=>x&&isStr(x.e)&&add(x.t,"reacted "+x.e+" to something of yours","today"));
+ {const z=Z(o,"pz");if(z&&+z.until>Date.now())add(z.t,"asked for a 20-minute pause","talk")}
  Object.values(L("hn",o)).forEach(x=>x&&add(x.t,"hid a secret note in a jellyfish 👀","today"));
  ["gm","gn"].forEach(k=>{const t=+dayOf(o)[k];if(t)add(t,k==="gm"?"said good morning ☀️":"said goodnight 🌙","today")});
  Object.values(L("ap",o)).forEach(x=>x&&add(x.t,"sent you an apology","talk"));
@@ -2191,7 +2232,7 @@ function vCal(){const t=todayD();if(!calM)calM=[t.getFullYear(),t.getMonth()];co
 function stCard(e,id){const im=stImgs(e),kd=KINDS.find(x=>x[0]===e.kind)||KINDS[0];
  return `<li class="k-${kd[0]}"><small>${esc(daysLabel(stDays(e)))} · ${KICON[kd[0]]} ${esc(kd[1])} · ${esc(nick(e.who))}</small><b>${esc(e.title)}</b>${isStr(e.text)&&e.text?`<span>${esc(e.text)}</span>`:""}${songsFor(e.k).map(sg=>`<span class="stsong">🎵 ${esc(sg.title)}${isStr(sg.artist)&&sg.artist?" · "+esc(sg.artist):""}</span>`).join("")}
   ${im.length?`<div class="sgal ${im.length===1?"one":""}">${im.map((s,i)=>`<img src="${s}" alt="" loading="lazy" data-act="stimg" data-w="${esc(e.who)}" data-k="${esc(e.k)}" data-i="${i}">`).join("")}</div>`:""}
-  ${e.who===id?`<div class="row" style="margin-top:6px"><button class="chip" data-act="stdel" data-k="${esc(e.k)}">${delArm===e.k?"Tap again to delete":"Delete"}</button></div>`:""}</li>`}
+  ${rxBar("st",e.k)}${e.who===id?`<div class="row" style="margin-top:6px"><button class="chip" data-act="stdel" data-k="${esc(e.k)}">${delArm===e.k?"Tap again to delete":"Delete"}</button></div>`:""}</li>`}
 function vTimeline(){const id=ME(),items=storyAll().filter(e=>stKind==="all"||(e.kind||"m")===stKind);let out="",yr=null,mo=null,open=false;
  items.forEach(e=>{const y=e.d.slice(0,4),mn=e.d.slice(0,7);if(y!==yr){if(open)out+="</ol>";out+=`<div class="tlyear"><span>${y}</span></div>`;yr=y;mo=null;open=false}
   if(mn!==mo){if(open)out+="</ol>";out+=`<h3 class="tlmon">${esc(parseD(mn+"-01").toLocaleDateString(undefined,{month:"long"}))}</h3><ol class="tl">`;mo=mn;open=true}out+=stCard(e,id)});if(open)out+="</ol>";
@@ -2271,7 +2312,7 @@ function vDrop(){const id=ME(),o=partner();if(!o)return "";const t=dstr(),mine=L
   <p class="intro">Post one photo a day. You only see ${esc(nick(o))}'s once you've posted yours. 5 points.</p>
   <div class="drop"><div class="dpf">${ok(mine)?`<img src="${mine.img}" alt="Your photo today">`:`<label class="dpadd">📸<span>Post yours</span><input type="file" id="dpIn" accept="image/*" hidden></label>`}<small>You</small></div>
   <div class="dpf">${ok(th)?(ok(mine)?`<img src="${th.img}" alt="${esc(nick(o))}'s photo today">`:`<div class="dplock">🔒<span>${esc(nick(o))} posted. Post yours to see it</span></div>`):`<div class="dplock wait">⏳<span>Waiting for ${esc(nick(o))}</span></div>`}<small>${esc(nick(o))}</small></div></div>
-  ${ok(mine)?`<div class="row" style="justify-content:center"><label class="chip" style="display:inline-flex;align-items:center">Replace mine<input type="file" id="dpIn" accept="image/*" hidden></label></div>`:""}
+  ${ok(mine)&&ok(th)?`<div style="text-align:center">${rxBar("dp",t.replace(/-/g,""))}</div>`:""}${ok(mine)?`<div class="row" style="justify-content:center"><label class="chip" style="display:inline-flex;align-items:center">Replace mine<input type="file" id="dpIn" accept="image/*" hidden></label></div>`:""}
   ${past.length?`<h3 class="grp">Earlier drops</h3><div class="dppast">${past.map(([d,a,b])=>`<div><span><img src="${a.img}" alt=""><img src="${b.img}" alt=""></span><small>${esc(shortD(d))}</small></div>`).join("")}</div>`:""}</article>`}
 
 /* ---------- sticky notes ---------- */
@@ -2280,7 +2321,7 @@ function vStickies(){const id=ME(),o=partner();if(!o)return "";const ns=[];both(
  const seen=x=>x.who===id?!!L("sns",o)[x.k]:!!L("sns",id)[x.k];
  return `<article class="ch"><header><span class="num">Sticky notes</span><h2>Little notes</h2></header>
   <div class="row" style="margin-top:0"><input class="in" id="snIn" maxlength="120" placeholder="Leave ${esc(nick(o))} a little note" style="flex:1;min-width:180px"><button class="btn" data-act="snadd">Stick it</button></div>
-  ${ns.length?`<div class="board">${ns.slice(0,8).map((x,i)=>`<div class="sticky ${seen(x)?"seen":""}" style="background:${SNC[(+x.c||0)%SNC.length]};transform:rotate(${(i%2?1.5:-1.5)+(i%3-1)}deg)"><p>${esc(x.text)}</p><small>${x.who===id?"You":esc(nick(x.who))} · ${esc(agoStr(+x.t))}</small>
+  ${ns.length?`<div class="board">${ns.slice(0,8).map((x,i)=>`<div class="sticky ${seen(x)?"seen":""}" style="background:${SNC[(+x.c||0)%SNC.length]};transform:rotate(${(i%2?1.5:-1.5)+(i%3-1)}deg)"><p>${esc(x.text)}</p><small>${x.who===id?"You":esc(nick(x.who))} · ${esc(agoStr(+x.t))}</small>${rxBar("sn",x.k)}
    ${x.who===id?`<small>${seen(x)?"Seen ✓":"Not seen yet"}</small><button class="x" data-act="sndel" data-k="${esc(x.k)}" aria-label="Delete note">${delArm===x.k?"Sure?":"✕"}</button>`:seen(x)?"":`<button class="chip" data-act="snseen" data-k="${esc(x.k)}">Seen 💗</button>`}</div>`).join("")}</div>`:`<p class="muted">No notes yet.</p>`}</article>`}
 
 /* ---------- countdown to the next visit ---------- */
@@ -2393,13 +2434,13 @@ const jpWeekLabel=w=>{const d=new Date((w*7-3)*864e5);return "Week of "+new Date
 function vJournal(){const id=ME(),o=partner(),w=jpWeek(),k=jpKey(w),mine=L("jp",id)[k],th=o?L("jp",o)[k]:null;
  const keys=new Set();both().forEach(p=>Object.keys(L("jp",p)).forEach(x=>{if(/^w\d+$/.test(x)&&x!==k)keys.add(x)}));
  const past=[...keys].sort((a,b)=>+b.slice(1)-+a.slice(1)).slice(0,12);
- const ent=(p,x)=>x&&isStr(x.text)?`<div class="them"><b>${esc(nick(p))}</b><span>${esc(x.text)}</span></div>`:`<p class="muted">${esc(nick(p))} didn't write this one.</p>`;
+ const ent=(p,x,k)=>x&&isStr(x.text)?`<div class="them"><b>${esc(nick(p))}</b><span>${esc(x.text)}</span>${rxBar("jp",p.slice(0,12)+k)}</div>`:`<p class="muted">${esc(nick(p))} didn't write this one.</p>`;
  return `<article class="ch"><header><span class="num">Weekly journal · ${esc(jpWeekLabel(w))}</span></header>
   <h2 style="font-size:clamp(22px,4.5vw,32px);margin:8px 0 14px">${esc(jpQ(w))}</h2>
   <textarea id="jpX" maxlength="3000" placeholder="Write a paragraph or two">${esc(mine&&isStr(mine.text)?mine.text:"")}</textarea>
   <div class="row"><button class="btn" data-act="jpsave">${mine?"Update entry":"Save entry"}</button><span class="muted">${mine?"+5 pts earned":"Worth 5 pts"} · a new prompt every Monday</span></div>
-  ${o?(mine?(th&&isStr(th.text)?`<div class="them"><b>${esc(nick(o))} wrote</b><span>${esc(th.text)}</span></div>`:`<p class="muted">Waiting for ${esc(nick(o))} to write theirs…</p>`):(th?`<p class="muted">${esc(nick(o))} already wrote theirs. Write yours to read it.</p>`:"")):""}</article>
- ${past.length?`<article class="ch"><header><span class="num">Past weeks</span><h2>Side by side</h2></header>${past.map(x=>{const n=+x.slice(1);return `<details class="fcn" style="margin-top:12px"><summary>${esc(jpWeekLabel(n))}: ${esc(jpQ(n))}</summary><div class="jp2">${both().map(p=>ent(p,L("jp",p)[x])).join("")}</div></details>`}).join("")}</article>`:""}`}
+  ${o?(mine?(th&&isStr(th.text)?`<div class="them"><b>${esc(nick(o))} wrote</b><span>${esc(th.text)}</span>${rxBar("jp",o.slice(0,12)+k)}</div>`:`<p class="muted">Waiting for ${esc(nick(o))} to write theirs…</p>`):(th?`<p class="muted">${esc(nick(o))} already wrote theirs. Write yours to read it.</p>`:"")):""}</article>
+ ${past.length?`<article class="ch"><header><span class="num">Past weeks</span><h2>Side by side</h2></header>${past.map(x=>{const n=+x.slice(1);return `<details class="fcn" style="margin-top:12px"><summary>${esc(jpWeekLabel(n))}: ${esc(jpQ(n))}</summary><div class="jp2">${both().map(p=>ent(p,L("jp",p)[x],x)).join("")}</div></details>`}).join("")}</article>`:""}`}
 
 /* ---------- inside jokes ---------- */
 function vJokes(){const id=ME(),items=[];both().forEach(p=>Object.entries(L("ij",p)).forEach(([k,x])=>{if(x&&isStr(x.w)&&isStr(x.m))items.push({...x,k,who:p})}));
@@ -2410,6 +2451,128 @@ function vJokes(){const id=ME(),items=[];both().forEach(p=>Object.entries(L("ij"
   <label class="lbl">What it means<textarea id="ijM" maxlength="300" style="min-height:70px" placeholder="What it means and how it started"></textarea></label>
   <div class="row"><button class="btn" data-act="ijadd">Add to dictionary</button></div>
   ${items.length?`<dl class="ijl">${items.map(x=>`<div><dt>${esc(x.w)}${x.who===id?`<button class="x" data-act="ijdel" data-k="${esc(x.k)}" aria-label="Delete">${delArm===x.k?"Sure?":"✕"}</button>`:""}</dt><dd>${esc(x.m)}<small>${isStr(x.since)?"Since: "+esc(x.since)+" · ":""}added by ${esc(nick(x.who))}</small></dd></div>`).join("")}</dl>`:""}</article>`}
+
+/* ---------- reactions ---------- */
+const RXE=["❤️","😂","🥺","🔥"];
+function rxBar(type,k){if(!partner()||!isStr(k))return "";const key=(type+"_"+k).slice(0,64);if(!okId(key))return "";const id=ME(),mine=L("rx",id)[key],c={};
+ both().forEach(p=>{const r=L("rx",p)[key];if(r&&RXE.includes(r.e))c[r.e]=(c[r.e]||0)+1});
+ return `<div class="rxb">${RXE.map(e=>`<button class="rx ${mine&&mine.e===e?"on":""}" data-act="rx" data-k="${esc(key)}" data-e="${e}" aria-label="React ${e}">${e}${c[e]?`<small>${c[e]}</small>`:""}</button>`).join("")}</div>`}
+
+/* ---------- reasons jar ---------- */
+function vReasons(){const id=ME(),o=partner();if(!o)return "";const mine=Object.entries(L("rj",id)).filter(([k,x])=>x&&isStr(x.text)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0));
+ const theirs=Object.entries(L("rj",o)).filter(([k,x])=>x&&isStr(x.text)),pull=L("rjp",id)[dstr()],px=pull?L("rj",o)[pull.k]:null;
+ const pulledByThem=new Set(Object.values(L("rjp",o)).map(x=>x&&x.k));
+ return `<article class="ch"><header><span class="num">Reasons jar 🫙</span><h2>Why I like you</h2></header>
+  <p class="intro">Fill ${esc(nick(o))}'s jar with reasons you like them. Once a day you can each pull one out of yours.</p>
+  <div class="jar">${pull&&px&&isStr(px.text)?`<p class="jarq">“${esc(px.text)}”</p><small>From ${esc(nick(o))} · come back tomorrow for another</small>${rxBar("rj",pull.k)}`:theirs.length?`<p class="muted">${plural(theirs.length,"reason")} from ${esc(nick(o))} in your jar.</p><button class="btn" data-act="rjpull">Pull today's reason</button>`:`<p class="muted">Your jar is empty. ${esc(nick(o))} hasn't added a reason yet.</p>`}</div>
+  <div class="row"><input class="in" id="rjIn" maxlength="200" placeholder="A reason I like ${esc(nick(o))}…" style="flex:1;min-width:200px"><button class="btn" data-act="rjadd">Add to their jar</button></div>
+  ${mine.length?`<details class="fcn" style="margin-top:12px"><summary>Reasons you've added (${mine.length} · ${mine.filter(([k])=>pulledByThem.has(k)).length} pulled)</summary>${mine.map(([k,x])=>`<div class="dmr"><span class="res">${pulledByThem.has(k)?"✓":"🫙"}</span><div><b style="font-weight:600">${esc(x.text)}</b>${pulledByThem.has(k)?rxBar("rj",k):""}</div><button class="x" data-act="rjdel" data-k="${esc(k)}" aria-label="Delete">${delArm===k?"Sure?":"✕"}</button></div>`).join("")}</details>`:""}</article>`}
+
+/* ---------- gratitude three ---------- */
+function vGratitude(){const id=ME(),o=partner();if(!o)return "";const mine=dayOf(id).gr,g=Array.isArray(mine)?mine:[];const past=[];
+ for(let i=0;i<14;i++){const d=dstr(i);both().forEach(p=>{const x=((S.days[p]||{})[d]||{}).gr;if(Array.isArray(x)&&x.filter(isStr).length)past.push({d,p,x})})}
+ return `<article class="ch"><header><span class="num">Gratitude three</span><h2>Three things I appreciated about you today</h2></header>
+  ${[1,2,3].map(i=>`<input class="in" id="gr${i}" maxlength="140" placeholder="${i}." value="${esc(isStr(g[i-1])?g[i-1]:"")}" style="margin-top:8px">`).join("")}
+  <div class="row"><button class="btn" data-act="grsave">${g.length?"Update":"Save"}</button><span class="muted">${g.length?"+5 pts earned today":"Worth 5 pts a day"}</span></div>
+  ${past.length?`<details class="fcn" style="margin-top:12px" ${past.some(x=>x.p===o&&x.d===dstr())?"open":""}><summary>The last two weeks</summary>${past.map(x=>`<div class="them" style="margin-top:10px"><b>${esc(x.p===id?"You":nick(x.p))} · ${esc(fmtD(x.d))}</b><span>${x.x.filter(isStr).map(t=>"• "+esc(t)).join("<br>")}</span>${rxBar("gr",x.p.slice(0,12)+x.d.replace(/-/g,""))}</div>`).join("")}</details>`:""}</article>`}
+
+/* ---------- habit buddies ---------- */
+function vHabits(){const id=ME(),o=partner(),days=[6,5,4,3,2,1,0].map(i=>dstr(i));
+ const block=p=>{const hs=Object.entries(L("hb",p)).filter(([k,x])=>x&&isStr(x.name)).sort((a,b)=>(+a[1].t||0)-(+b[1].t||0));
+  if(!hs.length)return `<p class="muted">${p===id?"No habits yet. Add one below.":esc(nick(p))+" hasn't added any habits yet."}</p>`;
+  return hs.map(([k,x])=>{const on=d=>!!(((S.days[p]||{})[d]||{}).hb||{})[k],n=days.filter(on).length,today=on(dstr());
+   return `<div class="hb"><div><b>${esc(x.name)}</b><small>${n}/7 this week</small></div><div class="hbd">${days.map(d=>`<i class="${on(d)?"on":""}" title="${esc(fmtD(d))}"></i>`).join("")}</div>
+   ${p===id?`<button class="chip ${today?"on":""}" data-act="hbtick" data-k="${esc(k)}">${today?"Done ✓":"Tick"}</button><button class="x" data-act="hbdel" data-k="${esc(k)}" aria-label="Delete habit">${delArm===k?"Sure?":"✕"}</button>`:""}</div>`}).join("")};
+ return `<article class="ch"><header><span class="num">Habit buddies</span><h2>Keeping each other on track</h2></header>
+  <h3 class="grp">You</h3>${block(id)}
+  <div class="row"><input class="in" id="hbIn" maxlength="40" placeholder="e.g. Gym, drink water, sleep before 12" style="flex:1;min-width:180px"><button class="btn" data-act="hbadd">Add habit</button></div>
+  ${o?`<h3 class="grp" style="margin-top:18px">${esc(nick(o))}</h3>${block(o)}<div class="row"><button class="btn ghost" data-act="ping">Send a cheer jelly 🪼</button></div>`:""}</article>`}
+
+/* ---------- best time to call ---------- */
+let frD=null;
+const FRH=[6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],FRD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const myOff=()=>Math.round(-new Date().getTimezoneOffset()/60);
+const toU=li=>(((li-myOff())%168)+168)%168,toL=u=>(((u+myOff())%168)+168)%168;
+const myFr=()=>{const f=S.players[ME()]?.fr;return Array.isArray(f)?f.filter(x=>Number.isInteger(x)&&x>=0&&x<168):[]};
+function vCallTime(){const o=partner();if(!o)return "";const mine=new Set(frD?[...frD]:myFr()),tf=S.players[o]?.fr,theirs=new Set(Array.isArray(tf)?tf:[]),y=S.players[o]||{};
+ const hl=h=>(h%24===0?"00":pad(h%24))+":00";
+ let grid=`<b></b>${FRD.map(d=>`<b>${d}</b>`).join("")}`;
+ FRH.forEach(h=>{grid+=`<b class="frh">${hl(h)}</b>`;for(let d=0;d<7;d++){const li=(d*24+h)%168,u=toU(li),m=mine.has(u),t=theirs.has(u);grid+=`<button class="frc ${m?"m":""} ${t?"t":""} ${m&&t?"b":""}" data-act="fr" data-i="${li}" aria-label="${FRD[d]} ${hl(h)}"></button>`}});
+ const now=new Date(),nl=((now.getDay()+6)%7)*24+now.getHours();let next=null,len=0;
+ for(let i=0;i<168;i++){const li=(nl+i)%168,u=toU(li);if(mine.has(u)&&theirs.has(u)){if(next==null)next=li;len++}else if(next!=null)break}
+ const theirOff=isStr(y.tz)?tzOff(y.tz):0;
+ const sug=next==null?(theirs.size?"No overlap yet. Try adding a few more free hours.":`Waiting for ${esc(nick(o))} to mark their free times.`)
+  :`📞 Next time you're both free: <b>${FRD[Math.floor(next/24)%7]} ${hl(next%24)}</b> your time${theirOff?` (${hl(((next%24)+theirOff+24)%24)} for ${esc(nick(o))})`:""} · ${plural(len,"hour")} together`;
+ return `<article class="ch"><header><span class="num">Best time to call</span><h2>When are we both free?</h2></header>
+  <p class="intro">Tap the hours you're usually free (in your own time). <span class="frk m"></span> you <span class="frk t"></span> ${esc(nick(o))} <span class="frk b"></span> both.</p>
+  <p class="frsug">${sug}</p><div class="frg">${grid}</div>
+  <div class="row" id="frSave" ${frD?"":"hidden"}><button class="btn" data-act="frsave">Save my free times</button><button class="chip" data-act="frcancel">Cancel</button></div></article>`}
+
+/* ---------- daily word duel ---------- */
+const WDW="SPIKE SMOKE FLASH VIPER REYNA HAVEN SPLIT LOTUS PEARL ABYSS CLOVE GEKKO ROUND PLANT RIFLE GHOST JUDGE BUCKY AGENT TRADE ENTRY FORCE ARMOR CLUTCH DEFUSE HEART SMILE CHARM DREAM HAPPY SWEET HONEY BRAVE CRUSH TRUST PEACE LIGHT NIGHT STARS OCEAN BEACH SUNNY RAINY CLOUD STORM MUSIC PIANO DANCE PARTY LAUGH CANDY PIZZA PASTA TOAST BERRY LEMON MANGO PEACH GRAPE MOVIE STORY PHOTO WATCH PHONE TEXTS EMOJI SLEEP DRINK WATER COFFEE GAMES LOBBY QUEUE TEAMS RANKS SKILL AIMED SCOPE SHOTS HEALS WALLS TRAPS BLADE KNIFE GUARD SHIFT SPARK FLAME FROST GLOW JELLY CORAL WAVES SHORE TIDES PLANS TRAIN PLANE TRAVEL VISIT HOUSE CABIN TOWNS ROADS MILES APART CLOSE SHARE GIFTS NOTES WORDS POEMS SONGS VOICE CALLS HUGGY KISSY FLIRT BLUSH SHINE GLEAM MAGIC LUCKY ANGEL HALOS WINGS ROSES TULIP DAISY LILAC BLOOM PETAL".split(" ").filter(w=>w.length===5);
+const wdAns=(d=dnum())=>WDW[(d*7+3)%WDW.length];
+const wdDone=g=>Array.isArray(g)&&(g.includes(wdAns())||g.length>=6);
+function wdScore(g,ans){const r=Array(5).fill("x"),a=ans.split(""),gg=g.split("");gg.forEach((c,i)=>{if(a[i]===c){r[i]="g";a[i]=null}});gg.forEach((c,i)=>{if(r[i]!=="g"){const j=a.indexOf(c);if(j>=0){r[i]="y";a[j]=null}}});return r}
+function wdRows(g,ans,hide){let out="";for(let i=0;i<6;i++){const w=g[i];const sc=w?wdScore(w,ans):null;out+=`<div class="wdr">${[0,1,2,3,4].map(j=>`<span class="${sc?sc[j]:""}">${w&&!hide?esc(w[j]):""}</span>`).join("")}</div>`}return out}
+function vWord(){const id=ME(),o=partner(),ans=wdAns(),g=(dayOf(id).wd||[]).filter(x=>/^[A-Z]{5}$/.test(x)),done=wdDone(g),tg=o?(dayOf(o).wd||[]).filter(x=>/^[A-Z]{5}$/.test(x)):[];
+ const res=gs=>gs.includes(ans)?gs.indexOf(ans)+1:7;let me_=0,th_=0;
+ if(o){const ds=new Set([...Object.keys(S.days[id]||{}),...Object.keys(S.days[o]||{})]);ds.forEach(d=>{const p=parseD(d);if(!p||d===dstr())return;const n=Math.floor(Date.UTC(p.getFullYear(),p.getMonth(),p.getDate())/864e5),A=((S.days[id]||{})[d]||{}).wd,B=((S.days[o]||{})[d]||{}).wd;
+  if(Array.isArray(A)&&Array.isArray(B)&&A.length&&B.length){const a=wdAns(n),x=res(A.slice(0,6)),y=res(B.slice(0,6));if(x<y)me_++;else if(y<x)th_++}})}
+ const used={};g.forEach(w=>wdScore(w,ans).forEach((s,j)=>{const c=w[j],r={g:3,y:2,x:1}[s];if((used[c]||0)<r)used[c]=r}));
+ const keys="QWERTYUIOP ASDFGHJKL ZXCVBNM".split(" ").map(r=>`<div>${r.split("").map(c=>`<span class="k${used[c]||0}">${c}</span>`).join("")}</div>`).join("");
+ return `<article class="ch"><header><span class="num">Daily word duel</span><h2>Same word, who gets it first?</h2></header>
+  <p class="intro">Guess today's 5-letter word in 6 tries. 🟩 right spot, 🟨 in the word. Some are Valorant words. Fewer guesses wins the day.</p>
+  ${o?`<p class="muted" style="margin:0 0 10px">Head to head: <b>${esc(nick(id))} ${me_}</b> · <b>${esc(nick(o))} ${th_}</b></p>`:""}
+  <div class="wd2"><div><small>You</small><div class="wdg">${wdRows(g,ans,false)}</div></div>${o?`<div><small>${esc(nick(o))}${wdDone(tg)?(tg.includes(ans)?` · got it in ${tg.indexOf(ans)+1}`:" · missed it"):tg.length?` · ${tg.length} guesses`:""}</small><div class="wdg mini">${wdRows(tg,ans,!done)}</div></div>`:""}</div>
+  ${done?`<p class="love hand" style="margin:12px 0 0">${g.includes(ans)?`Got it in ${g.indexOf(ans)+1}! 🎉`:"Not this time."} The word was <b>${ans}</b>. New word tomorrow.</p>`
+   :`<div class="row"><input class="in" id="wdIn" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="Your guess" style="max-width:180px;text-transform:uppercase;letter-spacing:4px"><button class="btn" data-act="wdgo">Guess</button></div><div class="wdk">${keys}</div>`}</article>`}
+
+/* ---------- who knows me better ---------- */
+function knowPool(p){return CARDS.filter(q=>{const r=ansOf(p,q);const v=ynOf(r);return v==="Yes"||v==="No"})}
+function knowToday(guesser){const tgt=guesser===ME()?partner():ME();if(!tgt)return [];const pool=knowPool(tgt);if(pool.length<3)return [];const salt=guesser===ME()?17:29;return [...new Set(daily(pool,3,salt).map(i=>pool[i]))]}
+function knowScore(p,days=7){const o=p===ME()?partner():ME();if(!o)return 0;let n=0;for(let i=0;i<days;i++){const kq=((S.days[p]||{})[dstr(i)]||{}).kq||{};Object.entries(kq).forEach(([q,v])=>{if(ynOf(ansOf(o,q))===v)n++})}return n}
+function vKnow(){const id=ME(),o=partner();if(!o)return "";const qs=knowToday(id),kq=dayOf(id).kq||{};
+ return `<article class="ch"><header><span class="num">Who knows me better</span><h2>Guess how ${esc(nick(o))} answered</h2></header>
+  <p class="intro">Three of ${esc(nick(o))}'s yes-or-no flashcard answers a day. Guess what they said. Scores reset every week.</p>
+  <p class="muted" style="margin:0 0 6px">Last 7 days: <b>${esc(nick(id))} ${knowScore(id)}</b> · <b>${esc(nick(o))} ${knowScore(o)}</b> right</p>
+  ${qs.length?qs.map(q=>{const g=kq[q],real=ynOf(ansOf(o,q));return `<div class="kq"><b>${esc(QT[q])}</b>${g?`<span class="${g===real?"ok":"no"}">You guessed ${g} · ${esc(nick(o))} said ${esc(real)} ${g===real?"✓":"✗"}</span>`:`<div class="row" style="margin-top:6px"><button class="chip" data-act="kq" data-q="${q}" data-v="Yes">Yes</button><button class="chip" data-act="kq" data-q="${q}" data-v="No">No</button></div>`}</div>`}).join("")
+  :`<p class="muted">${esc(nick(o))} needs to answer a few more yes-or-no flashcards first (in Get to know).</p>`}</article>`}
+
+/* ---------- crosshairs & lineups ---------- */
+let xhK="x";
+function vXh(){const id=ME(),items=[];both().forEach(p=>Object.entries(L("xh",p)).forEach(([k,x])=>{if(x&&isStr(x.name))items.push({...x,k,who:p})}));items.sort((a,b)=>(+b.t||0)-(+a.t||0));
+ const xs=items.filter(x=>x.kind!=="l"),ls=items.filter(x=>x.kind==="l");
+ const del=x=>x.who===id?`<button class="x" data-act="xhdel" data-k="${esc(x.k)}" aria-label="Delete">${delArm===x.k?"Sure?":"✕"}</button>`:"";
+ return `<article class="ch"><header><span class="num">Crosshairs & lineups</span><h2>Our setups</h2></header>
+  <div class="chips" style="margin-bottom:10px"><button class="chip ${xhK==="x"?"on":""}" data-act="xhk" data-k="x">Crosshair</button><button class="chip ${xhK==="l"?"on":""}" data-act="xhk" data-k="l">Lineup</button></div>
+  <label class="lbl">Name<input class="in" id="xhN" maxlength="40" placeholder="${xhK==="x"?"e.g. My tiny green dot":"e.g. Sova recon, A main"}"></label>
+  ${xhK==="x"?`<label class="lbl">Crosshair code<input class="in" id="xhC" maxlength="400" placeholder="0;P;c;5;h;0;..."></label>`
+   :`<div class="form2"><label>Map<input class="in" id="xhM" list="dlMaps" maxlength="20"></label><label>Agent<input class="in" id="xhA" list="dlAg" maxlength="20"></label></div>
+   <label class="lbl">How to do it<textarea id="xhX" maxlength="400" style="min-height:70px" placeholder="Where to stand, where to aim, which throw"></textarea></label>
+   <label class="chip" style="display:inline-flex;align-items:center;margin-top:8px">Add a screenshot<input type="file" id="xhP" accept="image/*" hidden></label>`}
+  <div class="row"><button class="btn" data-act="xhadd">Save</button></div>
+  ${xs.length?`<h3 class="grp" style="margin-top:16px">Crosshairs</h3>${xs.map(x=>`<div class="dmr"><span class="res">⌖</span><div><b>${esc(x.name)}</b><small class="xcode">${esc(x.code||"")}</small><small>${esc(nick(x.who))}</small></div><button class="chip" data-act="xhcopy" data-w="${esc(x.who)}" data-k="${esc(x.k)}">Copy</button>${del(x)}</div>`).join("")}`:""}
+  ${ls.length?`<h3 class="grp" style="margin-top:16px">Lineups</h3>${ls.map(x=>`<div class="xl"><b>${esc(x.name)}</b><small>${esc([x.map,x.agent].filter(isStr).join(" · "))}${x.map||x.agent?" · ":""}${esc(nick(x.who))}</small>${isStr(x.note)?`<p>${esc(x.note)}</p>`:""}${okImg(x.img)?`<img src="${x.img}" alt="" loading="lazy">`:""}${del(x)}</div>`).join("")}`:""}</article>`}
+
+/* ---------- pause button ---------- */
+function pzActive(){let best=null;both().forEach(p=>{const z=Z(p,"pz");if(z&&+z.until>Date.now()&&(!best||+z.until>best.until))best={until:+z.until,by:p}});return best}
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+pad(s%60)};
+function vPause(){const o=partner();if(!o)return "";const a=pzActive(),id=ME();
+ if(a)return `<article class="ch pz"><header><span class="num">Pause</span><h2>Cool-down 💙</h2></header>
+  <p class="pzt" data-until="${a.until}">${mmss(a.until-Date.now())}</p>
+  <p class="intro" style="text-align:center">${a.by===id?"You":esc(nick(o))} asked for a break. Step away, breathe, drink some water. Nobody's leaving. Come back to it when the timer ends.</p>
+  ${a.by===id?`<div class="row" style="justify-content:center"><button class="chip" data-act="pzend">I'm ready to talk now</button></div>`:""}</article>`;
+ return `<article class="ch"><header><span class="num">Pause button</span><h2>Getting heated?</h2></header>
+  <p class="intro">Ask for a 20-minute cool-down. ${esc(nick(o))} sees the timer, and you both come back to it when it ends.</p>
+  <div class="row"><button class="btn ghost" data-act="pzstart">Pause for 20 minutes</button></div></article>`}
+function vPauseHome(){const a=pzActive();if(!a)return "";return `<article class="ch pz"><a href="#talk" style="color:inherit;text-decoration:none;display:block;text-align:center">💙 ${a.by===ME()?"You're":esc(nick(a.by))+" is"} taking a short pause · <b data-until="${a.until}">${mmss(a.until-Date.now())}</b> left</a></article>`}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="wdIn"){e.preventDefault();const b=document.querySelector("[data-act=wdgo]");if(b)act(b)}});
+setInterval(()=>{const els=document.querySelectorAll("[data-until]");if(!els.length)return;let ended=false;els.forEach(e=>{const ms=+e.dataset.until-Date.now();if(ms<=0)ended=true;e.textContent=mmss(ms)});if(ended)soon()},1000);
+
+/* ---------- full backup ---------- */
+function dlBackup(){const lists={};LISTS.forEach(c=>lists[c]=S[c]||{});
+ const data={app:"Exs Who Can't Stay Exs",version:1,exported:new Date().toISOString(),players:S.players,days:S.days,diary:S.diary,photos:S.photos,answers:S.ans,jar:S.jar,weekly:S.wk,feedback:S.fb,lists,extra:S.z||{},hush:S.hz||{},sealedLettersYouCanRead:SEAL,myPrivateClosureLetters:PRIV.cl};
+ saveBlob(new Blob([JSON.stringify(data)],{type:"application/json"}),"exs-backup-"+dstr()+".json");toast("Backup downloaded")}
 
 /* ---------- coupons, wishlist, future board ---------- */
 const COUP=["🤗 Free hug","🎬 You pick the movie","🏆 One argument win","🍕 I'm buying food","💆 A back massage","🎮 You pick my agent all night","📞 A two-hour call, no rushing","🍫 Your favourite snack, delivered"];
@@ -2589,7 +2752,7 @@ function watch(id){
  db.collection("p/"+id+"/w").onSnapshot(wkSnap("wk"),fail);
  db.collection("p/"+id+"/hz").onSnapshot(s=>{S.hz=S.hz||{};const d=s.docs.find(x=>x.id==="pic");const x=d&&d.data();if(x&&okImg(x.img))S.hz[id]=x;else delete S.hz[id];soon()},fail);
  db.collection("p/"+id+"/f").onSnapshot(wkSnap("fb"),fail);
- db.collection("p/"+id+"/z").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")o[d.id]=x});const live=JSON.stringify(o.live||null)!==JSON.stringify(((S.z||{})[id]||{}).live||null);S.z[id]=o;if(id!==me&&o.pk)checkPing();if(id!==me&&o.need)checkNeed();if(["today","play","close"].includes(route)||live&&route==="play"||!settled())soon();else afterRender()},fail);
+ db.collection("p/"+id+"/z").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")o[d.id]=x});const live=JSON.stringify(o.live||null)!==JSON.stringify(((S.z||{})[id]||{}).live||null);const pzc=JSON.stringify(o.pz||null)!==JSON.stringify(((S.z||{})[id]||{}).pz||null);S.z[id]=o;if(id!==me&&o.pk)checkPing();if(id!==me&&o.need)checkNeed();if(["today","play","close"].includes(route)||live&&route==="play"||pzc||!settled())soon();else afterRender()},fail);
  LISTS.forEach(c=>db.collection("p/"+id+"/"+c).limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(okId(d.id)&&x&&typeof x==="object")o[d.id]=x});S[c][id]=o;if(c==="l"&&id===me&&sealOn()&&!s.metadata.fromCache)migrateLetters(id);soon()},fail));
  if(id===me&&sealOn())db.collection("s/"+id+"/l").limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&isStr(x.text))o[d.id]=x.text});SEAL[id]=o;soon()},fail);
  db.collection("p/"+id+"/x").limit(1000).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data(),q=JMAP[d.id]||d.id;if(QT[q]&&x&&isStr(x.a)&&(!o[q]||(+x.e||0)>(+o[q].e||0)))o[q]=x});S.ans[id]=o;soon()},fail);
