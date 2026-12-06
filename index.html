@@ -164,7 +164,7 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
 </header>
 
 <div class="prog">
-  <div class="wrap"><button class="navb" id="navBack" aria-label="Go back" disabled>&#8249;</button><button class="navb" id="navFwd" aria-label="Go forward" disabled>&#8250;</button><span id="rk">Strangers Again</span><div class="bar"><i id="pb"></i></div><span id="ps">0 pts</span><div class="mewrap"><button class="mebtn" id="meBtn" aria-haspopup="true" aria-expanded="false" aria-label="Your profile"><span id="meAv" class="meav"></span><span id="meNm"></span></button><div class="memenu" id="meMenu" hidden><div id="meForm"></div><div class="row mefoot"><a class="chip" href="#me">All settings</a><button class="lockbtn" id="lockNow" aria-label="Lock the app">🔒 Lock</button></div></div></div></div>
+  <div class="wrap"><button class="navb" id="navBack" aria-label="Go back" disabled>&#8249;</button><button class="navb" id="navFwd" aria-label="Go forward" disabled>&#8250;</button><span id="rk">Strangers Again</span><div class="bar"><i id="pb"></i></div><span id="ps">0 pts</span><a class="srb" href="#search" aria-label="Search everything">🔍</a><div class="mewrap"><button class="mebtn" id="meBtn" aria-haspopup="true" aria-expanded="false" aria-label="Your profile"><span id="meAv" class="meav"></span><span id="meNm"></span></button><div class="memenu" id="meMenu" hidden><div id="meForm"></div><div class="row mefoot"><a class="chip" href="#me">All settings</a><button class="lockbtn" id="lockNow" aria-label="Lock the app">🔒 Lock</button></div></div></div></div>
   <nav class="tabs" id="tabs"></nav>
 </div>
 
@@ -552,6 +552,14 @@ button,a,label,input,select,textarea,summary{touch-action:manipulation}
 .bqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.bqc{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px;cursor:pointer;font:inherit}
 .bqc span{font-size:24px}.bqc b{display:block;margin-top:4px}.bqc small{display:block;color:var(--soft);font-size:12px;line-height:1.35;margin-top:2px}.bqc em{display:block;font-style:normal;font-weight:800;font-size:12px;margin-top:8px;color:var(--acc)}
 .bq .fb{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(201,40,63,.07);line-height:1.5}.drill{border:2px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+.hme{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line)}.hme .chip{min-width:36px;justify-content:center}
+.srb{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px}
+.srr{display:block;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.srr small{display:block;color:var(--soft);font-size:12px}.srr mark{background:rgba(245,185,66,.45);color:inherit;border-radius:3px;padding:0 1px}
+.fc.swy{box-shadow:0 0 0 4px rgba(91,179,106,.5)}.fc.swn{box-shadow:0 0 0 4px rgba(201,40,63,.45)}#fc{touch-action:pan-y;user-select:none}
+.tbdg{padding:8px 0;border-top:1px solid var(--line)}.tbdg>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tbdg span{display:inline-flex;flex-direction:column;align-items:center;width:74px;font-size:24px;filter:grayscale(1);opacity:.35;text-align:center}.tbdg span.on{filter:none;opacity:1}.tbdg small{font-size:10px;line-height:1.2;color:var(--soft);margin-top:2px}
+.rpt{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}.rpt th,.rpt td{padding:6px 4px;border-top:1px solid var(--line);text-align:center}.rpt th:first-child,.rpt td:first-child{text-align:left}.rpt td:not(:first-child){font-weight:800}
+.in.mini{display:inline-block;width:auto;min-height:32px;padding:2px 6px;margin:2px 2px}
+@media (max-width:520px){.srb{width:32px;height:32px}}
 .mcsw{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .jp2 .them{margin-top:10px}.dbadge{margin:14px 0 0;padding:8px 12px;border-radius:12px;background:rgba(245,185,66,.18);font-size:14px}
 .ijl{margin:14px 0 0}.ijl>div{padding:10px 0;border-top:1px solid var(--line)}.ijl dt{font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:8px}.ijl dd{margin:4px 0 0}.ijl small{display:block;color:var(--soft);margin-top:4px}
@@ -751,17 +759,64 @@ const BQ=[
   ["She says she feels like a burden. You say:",["\"You kind of are sometimes\"","\"You're never a burden. I want to be there for you\"","\"Don't be dramatic\""],1,"Say it clearly. People who feel like burdens stop sharing."]]}
 ];
 const DRILLS=["Send her a specific compliment about something other than her looks.","Ask her one question about her day and follow up on the answer.","Remember something she mentioned last week and bring it up.","Send a good-morning text before she does.","Tell her one thing you appreciate about her and why.","Plan your next call or date with a time, not \"later\".","Do one small thing for her without being asked.","Send her a song that reminds you of her, with a sentence why.","Ask her: \"Is there anything I could do better this week?\" Just listen.","Put your phone down for a whole call and give her your full attention.","Tell her about something that happened to you today, not just \"fine\".","Apologise properly for anything small you've brushed off recently.","Hype her up about a goal she's working on.","Ask what her plans are tomorrow and wish her luck on anything big.","Write her a short note she can read when she's having a bad day.","Do a duo game where you only hype her up, no flaming.","Ask about someone important in her life by name.","Tell her one thing you're looking forward to doing together.","Check in on her mood and actually ask why, not just \"you good?\".","Say goodnight properly instead of just disappearing.","Share a photo of something you saw that made you think of her.","Ask her love language question: \"What made you feel most loved this week?\"","Keep one promise today, exactly on time.","Tell her a memory of the two of you that you love.","Send a voice note instead of a text.","Ask her opinion on a decision you're making.","Thank her for something she did that you never mentioned.","Plan a tiny surprise for this week and put it in your calendar.","Reply to her messages properly today, no one-word answers.","Tell her you're proud of her, and for what."];
+/* ---------- girlfriend track ---------- */
+const GCH=[
+ {t:"Texting & Tone",i:"Short messages can sound colder than you mean them.",n:[["Rule 1","\"ok.\" with a full stop reads like a threat. Add a word, or an emoji, or both."],["Rule 2","If something's wrong, say it. Testing him to see if he notices rarely ends well."],["Rule 3","Hype his small wins. Guys rarely hear \"I'm proud of you\"."]],love:"Being clear and warm at the same time is a superpower."},
+ {t:"Saying What You Need",i:"He genuinely can't read your mind, even when it feels obvious.",n:[["Rule 1","\"I'd love it if you called tonight\" works better than waiting to see if he does."],["Rule 2","Ask for reassurance directly instead of picking a fight to get it."],["Rule 3","Say thank you when he gets it right, so he knows what works."]],love:"Asking plainly isn't needy. It's how you get what you need without resentment."},
+ {t:"Fighting Fair",i:"The same rules apply to both of you.",n:[["Rule 1","No silent treatment as punishment. Space with a reason and a time is fine."],["Rule 2","Talk about this fight, not every fight since you met."],["Rule 3","If he apologises properly, let it land. Don't make him earn it forever."]],love:"Letting a fixed thing stay fixed is a gift to both of you."},
+ {t:"His World",i:"Showing interest in what he loves is love in his language too.",n:[["Rule 1","Ask about his games, his friends, his stress. Then remember the answers."],["Rule 2","Give him space for his things without making him feel guilty."],["Rule 3","Respect him in front of other people, always."]],love:"Feeling respected is to a lot of guys what feeling cherished is to a lot of girls."},
+ {t:"Second Chances",i:"If you're trying again, you're both rebuilding.",n:[["Rule 1","Name your part in what went wrong too, not just his."],["Rule 2","If he's changed something, notice it out loud. It keeps him going."],["Rule 3","Don't use the breakup as a weapon in new fights."]],love:"Trying again works when both people grow, not just one."}];
+const GBQ=[
+ {k:"g-talk",e:"💬",t:"Clear communication",d:"Saying what you need without games.",q:[
+  ["He didn't notice you were upset. Best move:",["Go quiet until he figures it out","Tell him: \"I'm a bit upset about earlier, can we talk?\"","Post a sad song on your story"],1,"Hints get missed. Saying it kindly gets you the conversation you actually want."],
+  ["You want more calls. You say:",["\"You never call me\"","\"I really love our calls, can we do one most nights?\"","Nothing, he should know"],1,"Asking for what you want, framed positively, gets a yes far more often than a complaint."],
+  ["He gives a short reply and you feel ignored. First step:",["Assume he's losing interest","Ask, or check if he's just busy","Reply even shorter"],1,"Busy usually isn't distance. Check before you assume."],
+  ["You need reassurance. Healthiest way to get it:",["Start an argument so he proves he cares","Ask: \"Can you tell me you're still in this? I'm feeling a bit wobbly\"","Test him with a jealous comment"],1,"Asking directly gets reassurance without the damage of a fight."],
+  ["He opens up about something hard. You:",["Turn it into a joke","Listen, thank him for telling you, and keep it private","Tell your friends"],1,"Guys often share less because it's hard. Making it safe means he'll share more."],
+  ["\"I'm fine\" when you're not:",["Is always the right call","Makes it harder for him to help you","Is a good way to test him"],1,"If you want him to show up, give him the chance by saying what's going on."]]},
+ {k:"g-conflict",e:"🛠️",t:"Fair fights",d:"Disagreeing without wounds.",q:[
+  ["He apologises properly. You:",["Bring it up again next week","Accept it and let it go","Make him apologise three more times"],1,"If an apology never lands, he'll stop trying to make them."],
+  ["You're angry. Best way to start the talk:",["\"You always ruin everything\"","\"I felt hurt when… can we talk about it?\"","Ignore him for a day first"],1,"Starting soft makes it far more likely to end well."],
+  ["The silent treatment is:",["A healthy way to get space","Punishment, and it hurts trust","Fine if he deserved it"],1,"Space is okay. Say \"I need an hour, then let's talk\" instead."],
+  ["In an argument you realise you were wrong. You:",["Change the subject","Say so: \"You're right, that was on me\"","Keep going so you don't lose"],1,"Owning it ends fights faster and earns a lot of respect."],
+  ["Bringing up the breakup in a new fight:",["Is fair game","Turns every fight into the old one","Helps him remember"],1,"If you've chosen to try again, keep old wounds out of new arguments."],
+  ["The point of a fight is to:",["Win","Understand each other and fix it","Get the last word"],1,"Same rule for both of you: if one person wins, the relationship loses."]]},
+ {k:"g-care",e:"🫶",t:"Making him feel valued",d:"The things guys rarely ask for but always notice.",q:[
+  ["He tells you about a small win at work or in a game. You:",["\"Cool\"","Get excited with him and ask for details","Tell him about your bigger win"],1,"Celebrating small wins makes him want to share everything with you."],
+  ["A compliment he'll remember:",["\"You're okay I guess\"","\"I love how calm you are when I'm stressed\"","\"You look less tired today\""],1,"Specific compliments about who he is hit hardest."],
+  ["He needs a gaming night with his friends. You:",["Make him feel guilty","Tell him to have fun and enjoy your own night","Text him every five minutes"],1,"Trust and space make time together feel like a choice, not a duty."],
+  ["Respecting him in public means:",["Teasing him harshly to get a laugh","Backing him up and keeping disagreements private","Comparing him to other guys"],1,"Public respect builds deep trust."],
+  ["He's stressed but says he's fine. You:",["Push until he talks","Let him know you're there whenever he's ready, and do something kind","Ignore it"],1,"Some guys open up after you make it safe, not when pushed."],
+  ["Best way to show appreciation for effort:",["Point out what he did wrong","Say thank you, specifically, for what he did","Assume he knows"],1,"Noticed effort gets repeated."]]},
+ {k:"g-trust",e:"🔒",t:"Trust & security",d:"Making both of you feel safe.",q:[
+  ["You feel jealous of a girl he games with. Best move:",["Check his messages","Tell him how you feel calmly and talk about it","Message her"],1,"Feelings are allowed. Snooping breaks trust on both sides."],
+  ["He's slow to reply for hours. Healthy response:",["Spam him","Assume he's busy and send one message","Accuse him of ignoring you"],1,"Assume good intent first."],
+  ["What builds trust most?",["Constant checking in","Consistency between what you say and do","Shared passwords"],1,"Reliability builds trust for both people."],
+  ["He tells you something private. You:",["Share it with friends","Keep it between you","Use it in a fight later"],1,"Keeping his secrets safe is a big part of being his safe place."],
+  ["An ex reaches out to you. You:",["Hide it","Tell him and keep it respectful and short","Reply and see"],1,"Openness stops small things becoming big ones."],
+  ["Insecurity shows up. Best tool:",["Testing him","Telling him what you're feeling and what would help","Pulling away first"],1,"Saying it out loud lets him actually help."]]},
+ {k:"g-effort",e:"🌹",t:"Romance & effort",d:"Romance goes both ways.",q:[
+  ["Who should plan dates?",["Only him","Both of you take turns","Nobody, dates are cringe"],1,"Taking turns keeps it fun and fair."],
+  ["A sweet surprise for him:",["Nothing, that's his job","His favourite snack and a note before a big game","A list of things he should improve"],1,"Guys love being surprised too, they're just rarely surprised."],
+  ["Long distance and you miss him. Effort looks like:",["Waiting for him to call","Planning a call date or a duo night","Being cold so he chases you"],1,"Effort from both sides keeps distance small."],
+  ["He did something thoughtful. You:",["Say nothing","Tell him how much it meant","Ask why he doesn't do it more"],1,"Thanking him makes it a habit."],
+  ["Romance after a few months should:",["Fade, that's normal","Keep going in small ways","Only happen on anniversaries"],1,"Same as for him: the small things are what keep it alive."],
+  ["Keeping things playful means:",["Only serious talks now","Inside jokes, games and teasing that's kind","Never joking"],1,"Fun is glue. Keep laughing together."]]}];
+const GDRILLS=["Tell him one specific thing you admire about him.","Ask about his day and follow up on one detail.","Hype up a small win of his.","Send him a voice note instead of a text.","Say clearly one thing you need this week, kindly.","Thank him for something he did that you never mentioned.","Ask about one of his friends by name.","Send a good-morning text before he does.","Play a game he likes and only hype him up.","Tell him you're proud of him, and for what.","Plan your next call or date with a time.","Let one small annoyance go today without mentioning it.","Ask: \"Is there anything I could do better this week?\" Just listen.","Share a memory of the two of you that you love.","Send him a song that reminds you of him.","Reply properly to his messages today, no one-word answers.","Give him space for his thing tonight, and wish him fun.","Ask his opinion on a decision you're making.","Tell him one thing you're looking forward to doing together.","Say goodnight properly instead of disappearing.","Check in on his stress and actually ask why.","Leave him a sticky note in the app for him to find.","Compliment something about how he treats you.","Remember something he said last week and bring it up.","If you're upset today, say it straight instead of hinting.","Send a photo of something that made you think of him.","Ask what made him feel most cared for this week.","Keep a promise exactly on time today.","Write a short note he can read on a bad day.","Plan a tiny surprise for this week."];
+const trk=p=>S.players[p]?.trk==="gf"?"gf":"bf";
+
 // Spread the right answers across positions so they can't be guessed by position.
 (function(){const rot=(q,n)=>{const len=q[1].length,r=n%len;if(!r)return;const opts=q[1].map((_,i)=>q[1][(i+r)%len]);q[2]=(q[2]-r+len)%len;q[1]=opts};
- CH.slice(-7).forEach((c,ci)=>c.q.forEach((q,qi)=>rot(q,ci*2+qi*5+1)));BQ.forEach((z,zi)=>z.q.forEach((q,qi)=>rot(q,zi+qi*2)))})();
+ CH.slice(-7).forEach((c,ci)=>c.q.forEach((q,qi)=>rot(q,ci*2+qi*5+1)));BQ.forEach((z,zi)=>z.q.forEach((q,qi)=>rot(q,zi+qi*2)));GBQ.forEach((z,zi)=>z.q.forEach((q,qi)=>rot(q,zi+qi*2+1)))})();
+const ALLQZ=()=>[...BQ,...GBQ];const myQZ=p=>trk(p)==="gf"?GBQ:BQ;
 const GTOTAL2=()=>CH.reduce((a,c)=>a+c.q.length,0);
 
 /* ---------- daily drill ---------- */
-const drillToday=(d=dnum())=>DRILLS[(d*11+5)%DRILLS.length];
+const drillToday=(d=dnum(),p=ME())=>{const l=trk(p)==="gf"?GDRILLS:DRILLS;return l[(d*11+5)%l.length]};
 function drillStreak(p){const d=S.days[p]||{};let i=(d[dstr()]||{}).drill?0:1,n=0;while((d[dstr(i)]||{}).drill){n++;i++}return n}
 function vDrill(){const id=ME(),o=partner(),done=!!dayOf(id).drill,od=o&&!!dayOf(o).drill;
  return `<article class="ch drill"><header><span class="num">Today's drill · 🔥 ${plural(drillStreak(id),"day")}</span><h2>${esc(drillToday())}</h2></header>
-  <p class="intro">One real-life task a day. Small, practical, and it actually changes how she feels. 10 points.</p>
+  <p class="intro">One real-life task a day. Small, practical, and it actually changes how ${trk(id)==="gf"?"he":"she"} feels. 10 points.</p>
   <div class="row"><button class="btn ${done?"ghost":""}" data-act="drill">${done?"Done today ✓ (undo)":"I did it"}</button></div>
   ${o?`<p class="muted" style="margin-top:10px">${esc(nick(o))}: ${od?"did today's drill ✓":"hasn't done today's drill yet"} · ${plural(drillStreak(o),"day")} streak</p>${od?rxBar("dr",o.slice(0,12)+dstr().replace(/-/g,"")):""}`:""}</article>`}
 
@@ -769,7 +824,7 @@ function vDrill(){const id=ME(),o=partner(),done=!!dayOf(id).drill,od=o&&!!dayOf
 let bqCur=null;
 function bqBest(p,k){const r=L("bq",p)[k];return r&&Number.isFinite(+r.s)?r:null}
 function vBQ(){const id=ME(),o=partner();
- if(bqCur){const z=BQ.find(x=>x.k===bqCur.k);if(z){const i=bqCur.i,q=z.q[i],pick=bqCur.picks[i];
+ if(bqCur){const z=ALLQZ().find(x=>x.k===bqCur.k);if(z){const i=bqCur.i,q=z.q[i],pick=bqCur.picks[i];
   if(i>=z.q.length){const s=bqCur.picks.filter((p,j)=>p===z.q[j][2]).length;
    return `<article class="ch bq"><header><span class="num">${z.e} ${esc(z.t)} · results</span><h2>${s} of ${z.q.length}</h2></header><p class="love hand">${s===z.q.length?"Perfect. Boyfriend of the year energy.":s>=z.q.length-1?"Really solid. One to brush up on.":s>=z.q.length/2?"Getting there. Read the explanations again.":"Time to study. Retake it after reading the tips."}</p>
     <div class="row"><button class="btn" data-act="bqback">Back to quizzes</button><button class="btn ghost" data-act="bqgo" data-k="${z.k}">Retake</button></div></article>`}
@@ -777,17 +832,17 @@ function vBQ(){const id=ME(),o=partner();
    <div class="opts">${q[1].map((t,oi)=>`<button class="opt big ${pick!=null&&oi===q[2]?"right":""} ${pick===oi&&oi!==q[2]?"wrong":""}" data-act="bqpick" data-o="${oi}" ${pick!=null?"disabled":""}>${esc(t)}</button>`).join("")}</div>
    ${pick!=null?`<div class="fb">${pick===q[2]?"✅ Right.":"❌ Not quite."} ${esc(q[3])}</div><div class="row" style="justify-content:flex-end"><button class="btn" data-act="bqnext">${i+1<z.q.length?"Next question":"See results"}</button></div>`:""}
    <div class="row"><button class="chip" data-act="bqback">Quit quiz</button></div></article>`}}
- const tot=p=>BQ.reduce((a,z)=>a+(+(bqBest(p,z.k)||{}).s||0),0),max=BQ.reduce((a,z)=>a+z.q.length,0);
- return `<article class="ch"><header><span class="num">Boyfriend quizzes</span><h2>How to be a better boyfriend</h2></header>
-  <p class="intro">${BQ.length} quizzes, ${max} questions, each with the reason behind the right answer. Best scores are shared, so you can both see them.</p>
+ const QZ=myQZ(id),tot=p=>QZ.reduce((a,z)=>a+(+(bqBest(p,z.k)||{}).s||0),0),max=QZ.reduce((a,z)=>a+z.q.length,0),gf=trk(id)==="gf";
+ return `<article class="ch"><header><span class="num">${gf?"Girlfriend":"Boyfriend"} quizzes</span><h2>How to be a better ${gf?"girlfriend":"boyfriend"}</h2></header>
+  <p class="intro">${QZ.length} quizzes, ${max} questions, each with the reason behind the right answer. Best scores are shared, so you can both see them.</p>
   <p class="muted" style="margin:0 0 8px">Best total: <b>${esc(nick(id))} ${tot(id)}/${max}</b>${o?` · <b>${esc(nick(o))} ${tot(o)}/${max}</b>`:""}</p>
-  <div class="bqg">${BQ.map(z=>{const m=bqBest(id,z.k),t=o?bqBest(o,z.k):null;return `<button class="bqc" data-act="bqgo" data-k="${z.k}"><span>${z.e}</span><b>${esc(z.t)}</b><small>${esc(z.d)}</small><em>${m?"You: "+m.s+"/"+z.q.length:"Not taken"}${t?" · "+esc(nick(o))+": "+t.s+"/"+z.q.length:""}</em></button>`}).join("")}</div></article>`}
+  <div class="bqg">${QZ.map(z=>{const m=bqBest(id,z.k),t=o?bqBest(o,z.k):null;return `<button class="bqc" data-act="bqgo" data-k="${z.k}"><span>${z.e}</span><b>${esc(z.t)}</b><small>${esc(z.d)}</small><em>${m?"You: "+m.s+"/"+z.q.length:"Not taken"}${t?" · "+esc(nick(o))+": "+t.s+"/"+z.q.length:""}</em></button>`}).join("")}</div></article>`}
 
 const GTOTAL=CH.reduce((a,c)=>a+c.q.length,0);
 const YES=["Correct! She'd be proud.","Yes! Gold star for you.","Perfect. Promotion incoming.","Look at you, learning!"];
 const NO=["Wrong. Very wrong.","Oh no. Oh no no no.","Detention.","Bold choice. Also wrong."];
 const TIERS=[[0,"Strangers Again"],[80,"Awkward Exes"],[200,"Texting Again"],[400,"Talking Stage"],[700,"Situationship"],[1100,"Spark Reignited"],[1600,"Almost Official"],[2400,"Endgame"]];
-const TABS=[["today","Today"],["deep","Get to know"],["val","Valorant"],["answers","Our answers"],["games","Games"],["play","Play together"],["close","Closer"],["wish","Coupons & wishes"],["dates","Dates & bucket list"],["story","Our story"],["letters","Letters"],["us","Check-in"],["talk","Work it out"],["diary","Diary"],["album","Album"],["guide","Training"],["grow","Growth"],["ranks","Ranks"],["me","Profile"]];
+const TABS=[["today","Today"],["deep","Get to know"],["val","Valorant"],["answers","Our answers"],["games","Games"],["play","Play together"],["close","Closer"],["wish","Coupons & wishes"],["dates","Dates & bucket list"],["story","Our story"],["letters","Letters"],["us","Check-in"],["talk","Work it out"],["diary","Diary"],["album","Album"],["guide","Training"],["grow","Growth"],["ranks","Ranks"],["me","Profile"],["search","Search"]];
 const MATCH=["Opposites attract, right?","Hmm. Interesting.","Not bad at all.","Okay, that's a little cute.","Suspiciously in sync.","Same brain. Get back together."];
 
 const JAR={
@@ -928,7 +983,7 @@ function render(){
  renderBar();const v=$("view");
  if(mode==="loading"||(mode==="shared"&&!gotPlayers)){v.innerHTML=`<article class="ch"><p class="muted">Loading your world…</p></article>`;return}
  if(mode==="shared"&&me&&!S.players[me]){v.innerHTML=banner()+joinCard();return}
- const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vCdManage()+vBucket(),story:vStory,val:()=>vVal()+vXh(),play:vPlay,close:()=>vClose()+vCallTime()+vReasons()+vGratitude()+vHabits()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:vUs,talk:()=>vPause()+vTalk()+vApology(),me:vMe,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:()=>vDrill()+vBQ()+vGuide(),grow:vGrow,ranks:vRanks}[route]||vToday;
+ const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vCdManage()+vBucket(),story:vStory,val:()=>vVal()+vXh(),play:vPlay,close:()=>vClose()+vCallTime()+vReasons()+vGratitude()+vHabits()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:()=>vReport(false)+vUs(),talk:()=>vPause()+vTalk()+vApology(),me:vMe,search:vSearch,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:()=>vTrack()+vBadges()+vDrill()+vBQ()+(trk(ME())==="gf"?vGfGuide():vGuide()),grow:vGrow,ranks:vRanks}[route]||vToday;
  v.innerHTML=banner()+f();
  if(route==="guide")guideUpdate();
  if(route==="diary")drawMood();
@@ -948,7 +1003,13 @@ function reveal(q){
 }
 function emoGrid(act,sel){return `<div class="emos">${EMO.map(e=>`<button class="emo ${sel===e[0]?"on":""}" data-act="${act}" data-m="${esc(e[0])}" aria-pressed="${sel===e[0]}">${moodPic(e[0],56)}<span>${esc(e[0])}</span></button>`).join("")}</div>`}
 
-function vToday(){return vPauseHome()+vComing()+vTank()+vPulse()+vCountdown(true)+vCdHome()+vOwHome()+vStickies()+vDrop()+vOnThisDay()+vLoveTip()+vCollection()+vCounter()+vTodayCore()+vMenu()}
+const HOME=[["coming","Coming up",()=>vComing()],["tank","Jellyfish tank",()=>vTank()],["pulse","Together today",()=>vPulse()],["visit","Visit countdown",()=>vCountdown(true)],["cd","Pinned countdowns",()=>vCdHome()],["ow","Open-when reminder",()=>vOwHome()],["report","Weekly report card (Sun & Mon)",()=>vReportHome()],["sn","Sticky notes",()=>vStickies()],["dp","Daily photo drop",()=>vDrop()],["otd","On this day",()=>vOnThisDay()],["tip","Love tip",()=>vLoveTip()],["jc","Jellyfish collection",()=>vCollection()],["cnt","Counters",()=>vCounter()],["core","Question of the day & check-in",()=>vTodayCore()],["menu","Explore the app",()=>vMenu()]];
+let hmEdit=false;
+function homeCfg(){const h=S.players[ME()]?.hm||{},ks=HOME.map(x=>x[0]),o=(Array.isArray(h.o)?h.o:[]).filter(k=>ks.includes(k));ks.forEach((k,i)=>{if(!o.includes(k))o.splice(Math.min(i,o.length),0,k)});return {o,off:new Set((Array.isArray(h.off)?h.off:[]).filter(k=>ks.includes(k)))}}
+function vToday(){const c=homeCfg();return vPauseHome()+(hmEdit?vHomeEdit(c):"")+c.o.filter(k=>!c.off.has(k)).map(k=>HOME.find(x=>x[0]===k)[2]()).join("")+`<div class="row" style="justify-content:center;margin:-8px 0 24px"><button class="chip" data-act="hmedit">${hmEdit?"Done customising":"✏️ Customise Home"}</button></div>`}
+function vHomeEdit(c){return `<article class="ch"><header><span class="num">Customise Home</span><h2>Your Home, your way</h2></header><p class="intro">Turn cards off to keep Home short and quick. Use the arrows to reorder. Saves instantly.</p>
+ ${c.o.map((k,i)=>{const h=HOME.find(x=>x[0]===k);return `<div class="hme"><label class="tog" style="margin:0;flex:1"><input type="checkbox" data-act="hmtog" data-k="${k}" ${c.off.has(k)?"":"checked"}> ${esc(h[1])}</label><button class="chip" data-act="hmmv" data-k="${k}" data-n="-1" ${i===0?"disabled":""} aria-label="Move up">↑</button><button class="chip" data-act="hmmv" data-k="${k}" data-n="1" ${i===c.o.length-1?"disabled":""} aria-label="Move down">↓</button></div>`}).join("")}
+ <div class="row"><button class="btn" data-act="hmedit">Done</button><button class="chip" data-act="hmreset">Reset to default</button></div></article>`}
 function vTodayCore(){
  const id=ME(),o=partner(),q=todayQ(),mine=ansOf(id,q),c=QC[q],mood=dayOf(id).mood,tm=o?dayOf(o).mood:null;
  const left=ALLQ.filter(x=>!ansOf(id,x)).length,dcount=Object.values(allAns(id)).filter(r=>r&&r.d&&isStr(r.a)).length;
@@ -1606,7 +1667,10 @@ function vMe(){
   <label class="lbl">Light or dark<select class="in" id="thSel">${[["auto","Match my phone"],["light","Light"],["dark","Dark"]].map(([k,l])=>`<option value="${k}" ${th===k?"selected":""}>${l}</option>`).join("")}</select></label>
   <label class="tog"><input type="checkbox" id="sndChk" ${prefOn("xsound",false)?"checked":""}> Gentle sounds (a chime when you match, bubbles in the tank)</label>
   <label class="tog"><input type="checkbox" id="vibChk" ${prefOn("xvib",true)?"checked":""}> Little vibrations on answers and matches</label>
-  <div class="row"><button class="btn" data-act="setsave">Confirm settings</button></div>
+  <label class="tog"><input type="checkbox" id="qhChk" ${prefOn("xquiet",false)?"checked":""}> Quiet hours: no notifications from <select id="qhF" class="in mini">${hrOpts(+lsGet("xqf")||22)}</select> to <select id="qhT" class="in mini">${hrOpts(lsGet("xqt")==null?7:+lsGet("xqt"))}</select></label>
+  <label class="tog"><input type="checkbox" id="svChk" ${prefOn("xsaver",true)?"checked":""}> Storage saver: remove my daily photo drops after 90 days</label>
+  <p class="muted" style="margin:4px 0 0;font-size:14px">${storageLine()}</p>
+  <div class="row"><button class="btn" data-act="setsave">Save settings</button></div>
   <h3 class="grp" style="margin-top:16px">Notifications</h3><p class="muted" style="margin:0 0 8px">Get a notification when ${partner()?esc(nick(partner())):"your partner"} sends you something. They arrive while the app is open or running in the background. When it's fully closed, you'll see everything in What's new next time.</p><div class="row" style="margin-top:0"><button class="btn ghost" data-act="notif">${notifOn()?"Turn notifications off":"Turn on notifications"}</button></div>
   <div class="row"><button class="btn ghost" data-act="pin">Change PIN</button><button class="btn ghost" data-act="lockme">Lock now</button></div>
   ${window.__signOut?`<h3 class="grp" style="margin-top:24px">This device</h3><p class="muted" style="margin:0 0 8px">${isStandalone()?"You're using the installed app.":"Install the app so it opens from its own icon, full-screen."}</p><div class="row" style="margin-top:0">${isStandalone()?"":`<button class="btn" data-act="getapp">${window.__bip?"Install app":"Get the app"}</button>`}<button class="btn ghost" data-act="signout">Sign out</button></div>`:""}
@@ -1672,7 +1736,7 @@ async function act(b,ok){
  if(a==="fc"){fcAnswer(b.dataset.q,b.dataset.v==="Yes"?"Yes":"No");return}
  if(a==="fcskip"){skipped.add(b.dataset.q);const d=deckCards();if(d.every(q=>ansOf(ME(),q)||skipped.has(q)))d.forEach(q=>skipped.delete(q));render();return}
  if(a==="setsave"){const v=$("thSel")?.value;if(["auto","light","dark"].includes(v)){try{localStorage.setItem("xtheme",v)}catch{}applyTheme()}
-  setPref("xsound",!!$("sndChk")?.checked);setPref("xvib",!!$("vibChk")?.checked);if(prefOn("xsound",false))sfx("match");toast("Settings saved");render();return}
+  setPref("xsound",!!$("sndChk")?.checked);setPref("xvib",!!$("vibChk")?.checked);setPref("xquiet",!!$("qhChk")?.checked);setPref("xsaver",!!$("svChk")?.checked);{const f=+$("qhF")?.value,t=+$("qhT")?.value;if(f>=0&&f<24)lsSet("xqf",String(f));if(t>=0&&t<24)lsSet("xqt",String(t))}if(prefOn("xsound",false))sfx("match");toast("Settings saved");render();return}
  if(a==="pal"){const k=b.dataset.k;if(PALS.some(x=>x[0]===k)){try{localStorage.setItem("xpal",k)}catch{}applyTheme();render()}return}
  if(a==="track"){addHabit(b.dataset.t);return}
  if(a==="hadd"){const el=$("habIn");addHabit(el?el.value:"");if(el)el.blur();return}
@@ -1772,10 +1836,16 @@ async function act(b,ok){
  if(a==="vptick"){const k=b.dataset.k;if(!okId(k))return;if(L("vpd",ME())[k])delDoc("vpd",k);else if(!both().some(p=>L("vpd",p)[k])){setDoc("vpd",k,{t:Date.now()});buzz(10)}return}
  if(a==="vpdel"){if(okId(b.dataset.k))await delDoc("vp",b.dataset.k);return}
  if(["sndel","dmdel","cpdel","wldel","fudel"].includes(a)){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc({sndel:"sn",dmdel:"dm",cpdel:"cp",wldel:"wl",fudel:"fu"}[a],k);return}
- if(a==="drill"){saveDay({drill:!dayOf(ME()).drill});if(dayOf(ME()).drill){sfx("bubble");toast("Drill done! +10")}return}
- if(a==="bqgo"){if(BQ.some(z=>z.k===b.dataset.k)){bqCur={k:b.dataset.k,i:0,picks:[]};render();scrollTo({top:$("view").offsetTop-60})}return}
- if(a==="bqpick"){if(!bqCur)return;const z=BQ.find(x=>x.k===bqCur.k),oi=+b.dataset.o;if(!z||bqCur.picks[bqCur.i]!=null)return;bqCur.picks[bqCur.i]=oi;sfx(oi===z.q[bqCur.i][2]?"bubble":"pop");render();return}
- if(a==="bqnext"){if(!bqCur)return;const z=BQ.find(x=>x.k===bqCur.k);bqCur.i++;if(z&&bqCur.i>=z.q.length){const s=bqCur.picks.filter((p,j)=>p===z.q[j][2]).length,old=L("bq",ME())[z.k];if(!old||s>=+old.s)setDoc("bq",z.k,{s,n:z.q.length,t:Date.now()});touch()}render();return}
+ if(a==="hmedit"){hmEdit=!hmEdit;render();if(hmEdit)scrollTo({top:0});return}
+ if(a==="hmtog"){const c=homeCfg(),k=b.dataset.k;if(!HOME.some(x=>x[0]===k))return;b.checked?c.off.delete(k):c.off.add(k);savePlayer({hm:{o:c.o,off:[...c.off]}});return}
+ if(a==="hmmv"){const c=homeCfg(),k=b.dataset.k,i=c.o.indexOf(k),j=i+(+b.dataset.n);if(i<0||j<0||j>=c.o.length)return;[c.o[i],c.o[j]]=[c.o[j],c.o[i]];savePlayer({hm:{o:c.o,off:[...c.off]}});return}
+ if(a==="hmreset"){savePlayer({hm:null});return}
+ if(a==="trk"){const v=b.dataset.k==="gf"?"gf":"bf";bqCur=null;savePlayer({trk:v});return}
+ if(a==="srgo"){const q=b.dataset.q;srQ=q;render();return}
+ if(a==="drill"){saveDay({drill:!dayOf(ME()).drill});setTimeout(checkBadges,300);if(dayOf(ME()).drill){sfx("bubble");toast("Drill done! +10")}return}
+ if(a==="bqgo"){if(ALLQZ().some(z=>z.k===b.dataset.k)){bqCur={k:b.dataset.k,i:0,picks:[]};render();scrollTo({top:$("view").offsetTop-60})}return}
+ if(a==="bqpick"){if(!bqCur)return;const z=ALLQZ().find(x=>x.k===bqCur.k),oi=+b.dataset.o;if(!z||bqCur.picks[bqCur.i]!=null)return;bqCur.picks[bqCur.i]=oi;sfx(oi===z.q[bqCur.i][2]?"bubble":"pop");render();return}
+ if(a==="bqnext"){if(!bqCur)return;setTimeout(checkBadges,300);const z=ALLQZ().find(x=>x.k===bqCur.k);bqCur.i++;if(z&&bqCur.i>=z.q.length){const s=bqCur.picks.filter((p,j)=>p===z.q[j][2]).length,old=L("bq",ME())[z.k];if(!old||s>=+old.s)setDoc("bq",z.k,{s,n:z.q.length,t:Date.now()});touch()}render();return}
  if(a==="bqback"){bqCur=null;render();return}
  if(a==="qsave"){const n=val("qN").slice(0,24);if(!n){toast("Pick a name first.");return}const pB=val("qB"),pL=val("qL");savePlayer({nick:n,bday:okDate(pB)?pB:null,love:LOVE.includes(pL)?pL:null,agent:val("qA").slice(0,30),song:val("qS").slice(0,60),about:val("qX").slice(0,300)});meMenu(false);toast("Profile saved ✓");return}
  if(a==="qclose"){meMenu(false);return}
@@ -1881,7 +1951,7 @@ function navBtns(){const i=tabIdx(route),pv=TABS[i-1],nx=TABS[i+1],bk=$("navBack
 $("navBack").addEventListener("click",()=>{const i=tabIdx(route);if(i>0)location.hash=TABS[i-1][0]});
 $("navFwd").addEventListener("click",()=>{const i=tabIdx(route);if(i<TABS.length-1)location.hash=TABS[i+1][0]});
 function go(){const h=(location.hash||"").slice(1);const r=TABS.some(t=>t[0]===h)?h:"today";
- const prev=route;if(jg)stopJelly(null);if(r!==route){const v=$("view"),dir=tabIdx(r)>=tabIdx(prev)?"slide-n":"slide-b";v.classList.remove("slide-n","slide-b");void v.offsetWidth;v.classList.add(dir);route=r;delArm=null;const top=$("view").offsetTop-110;if(window.scrollY>top)window.scrollTo({top:Math.max(0,top)})}route=r;navBtns();render()}
+ const prev=route;if(jg)stopJelly(null);if(r!==route){const v=$("view"),dir=tabIdx(r)>=tabIdx(prev)?"slide-n":"slide-b";v.classList.remove("slide-n","slide-b");void v.offsetWidth;v.classList.add(dir);route=r;delArm=null;{const ae=document.activeElement;if(ae&&ae!==document.body&&$("view").contains(ae))ae.blur();pending=false}const top=$("view").offsetTop-110;if(window.scrollY>top)window.scrollTo({top:Math.max(0,top)})}route=r;navBtns();render()}
 window.addEventListener("hashchange",go);
 /* ---------- lock ---------- */
 let pin="",lstate="wait",firstPin="",fails=0,coolUntil=0,hiddenAt=0;
@@ -2250,7 +2320,7 @@ async function notifToggle(){if(notifOn()){setPref("xnotif",false);toast("Notifi
  let p=Notification.permission;if(p!=="granted"){try{p=await Notification.requestPermission()}catch{}}
  if(p!=="granted"){toast("Notifications are blocked. Allow them in your browser or phone settings.");return}
  setPref("xnotif",true);toast("Notifications on");showNote("Notifications are on 💞","You'll hear from "+(partner()?nick(partner()):"your partner")+" here.","close");render()}
-async function showNote(title,body,href){const opts={body,icon:"icon-192.png",badge:"icon-192.png",tag:"exs",renotify:true,data:{url:location.href.split("#")[0]+"#"+(href||"today")}};
+async function showNote(title,body,href){if(inQuiet())return;const opts={body,icon:"icon-192.png",badge:"icon-192.png",tag:"exs",renotify:true,data:{url:location.href.split("#")[0]+"#"+(href||"today")}};
  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,opts);return}}catch{}
  try{new Notification(title,opts)}catch{}}
 function notifyCheck(){const o=partner();if(!o)return;const items=feed();if(!items.length)return;const k="xnotified:"+ME(),last=+lsGet(k)||0,top=items[0].t;
@@ -2355,7 +2425,7 @@ document.addEventListener("keydown",e=>{const w=$("wrapped");if(!w||w.hidden)ret
 /* runs after each render */
 let tzDone=false,inAfter=false;
 function afterRender(){if(mode==="loading"||inAfter)return;inAfter=true;try{afterRender2()}finally{inAfter=false}}
-function afterRender2(){if($("drCv"))drPaint();{const vp=$("vrPrev");if(vp&&vrec&&vp.srcObject!==vrec.st)vp.srcObject=vrec.st}
+function afterRender2(){if($("drCv"))drPaint();if(!saverRan&&mode==="shared"&&gotPlayers&&db&&me){saverRan=1;setTimeout(runSaver,8000)}{const vp=$("vrPrev");if(vp&&vrec&&vp.srcObject!==vrec.st)vp.srcObject=vrec.st}
  if(route!==lastRoute){if(route==="close"){feedPrev=feedSeen();lsSet("xfeed:"+ME(),String(Date.now()))}else feedPrev=null;lastRoute=route}
  if(mode==="shared"&&me&&S.players[me]){if(!tzDone){tzDone=true;const tz=myTz();if(tz&&S.players[me].tz!==tz)setTimeout(()=>savePlayer({tz}),0)}if(Date.now()-lastBeat>25000&&$("lock").hidden)beat()}
  checkCountdown();
@@ -2760,6 +2830,91 @@ $("lockNow").addEventListener("click",()=>meMenu(false));
 document.addEventListener("click",e=>{const m=$("meMenu");if(m&&!m.hidden&&!e.target.closest(".mewrap"))meMenu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")meMenu(false)});
 addEventListener("hashchange",()=>meMenu(false));
+
+/* ---------- training track, badges, girlfriend guide ---------- */
+function vTrack(){const g=trk(ME())==="gf";return `<div class="chips trk" style="justify-content:center;margin:0 auto 18px"><button class="chip ${g?"":"on"}" data-act="trk" data-k="bf">Boyfriend training</button><button class="chip ${g?"on":""}" data-act="trk" data-k="gf">Girlfriend training</button></div>`}
+function bestDrill(p){const ds=Object.keys(S.days[p]||{}).filter(d=>(S.days[p][d]||{}).drill===true).sort();let best=0,run=0,prev=null;ds.forEach(d=>{const x=parseD(d);if(!x)return;run=prev&&dayDiff(prev,x)===1?run+1:1;best=Math.max(best,run);prev=x});return best}
+const drillCount=p=>Object.values(S.days[p]||{}).filter(d=>d&&d.drill===true).length;
+const TBADGES=[["first","🌱","First drill",p=>drillCount(p)>=1],["d7","🔥","7-day drill streak",p=>bestDrill(p)>=7],["d30","🏆","30-day drill streak",p=>bestDrill(p)>=30],["dr25","💪","25 drills done",p=>drillCount(p)>=25],
+ ["q1","🎓","First quiz",p=>Object.keys(L("bq",p)).length>=1],["qp","💯","A perfect quiz",p=>Object.values(L("bq",p)).some(r=>r&&+r.s>=+r.n&&+r.n>0)],["qall","👑","Every quiz perfect",p=>myQZ(p).every(z=>{const r=L("bq",p)[z.k];return r&&+r.s>=z.q.length})],
+ ["grad","📜","Finished the training guide",p=>(+(S.players[p]||{}).guide||0)>=GTOTAL]];
+function vBadges(){const o=partner(),row=p=>`<div class="tbdg"><b>${esc(nick(p))}</b><div>${TBADGES.map(([k,e,l,f])=>{const ok=f(p);return `<span class="${ok?"on":""}" title="${esc(l)}${ok?"":" (locked)"}">${e}<small>${esc(l)}</small></span>`}).join("")}</div></div>`;
+ return `<article class="ch"><header><span class="num">Badges</span><h2>${TBADGES.filter(x=>x[3](ME())).length} of ${TBADGES.length} earned</h2></header>${row(ME())}${o?row(o):""}</article>`}
+function checkBadges(){let seen;try{seen=new Set(JSON.parse(localStorage.getItem("xbadges:"+ME())||"[]"))}catch{seen=new Set()}const got=TBADGES.filter(b=>b[3](ME())).map(b=>b[0]),nw=got.filter(k=>!seen.has(k));
+ try{localStorage.setItem("xbadges:"+ME(),JSON.stringify(got))}catch{}if(nw.length&&seen.size+nw.length>0){const b=TBADGES.find(x=>x[0]===nw[0]);toast("🏅 New badge: "+b[1]+" "+b[2]);sfx("cele")}}
+function vGfGuide(){return `<article class="ch" style="text-align:center"><header style="justify-content:center"><span class="num">Training</span><h2>The Boyfriend Care Guide</h2></header><p class="intro">The other side of the training: being a great girlfriend. Read the rules, then take the quizzes above and do the daily drill.</p></article>`+
+ GCH.map((c,i)=>`<article class="ch"><header><span class="num">Chapter ${i+1}</span><h2>${esc(c.t)}</h2></header><p class="intro">${esc(c.i)}</p><div class="notes">${c.n.map(n=>`<div class="note"><b>${n[0]}</b><span>${esc(n[1])}</span></div>`).join("")}</div><p class="love hand">${esc(c.love)}</p></article>`).join("")}
+
+/* ---------- weekly report card ---------- */
+function repWeek(){const now=new Date(),dow=(now.getDay()+6)%7,last=dow===0;const start=new Date(now);start.setDate(now.getDate()-dow-(last?7:0));const days=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(ymd(d))}return {days:days.filter(d=>d<=dstr()),last}}
+function repStats(p,days){const D=S.days[p]||{},o=p===ME()?partner():ME(),day=d=>D[d]||{};
+ const mv=days.map(d=>moodOn(p,d)).filter(Boolean).map(x=>x.v),avg=mv.length?mv.reduce((a,b)=>a+b,0)/mv.length:null;
+ let wins=0;if(o){days.forEach(d=>{const A=day(d).wd,B=((S.days[o]||{})[d]||{}).wd;const p0=parseD(d),n=Math.floor(Date.UTC(p0.getFullYear(),p0.getMonth(),p0.getDate())/864e5),ans=wdAns(n),r=g=>Array.isArray(g)&&g.includes(ans)?g.indexOf(ans)+1:7;if(Array.isArray(A)&&A.length&&Array.isArray(B)&&B.length&&r(A)<r(B))wins++})}
+ return {active:days.filter(d=>D[d]).length,q:days.filter(d=>qDays(p).has(d)).length,drill:days.filter(d=>day(d).drill===true).length,gr:days.filter(d=>Array.isArray(day(d).gr)&&day(d).gr.length).length,
+  hb:days.reduce((a,d)=>a+Object.keys(day(d).hb||{}).length,0),quiz:Object.values(L("bq",p)).filter(r=>r&&ymd(new Date(+r.t||0))>=days[0]).length,wins,
+  mood:avg==null?"–":avg>=1.25?"😄":avg>=.5?"🙂":avg>-.5?"😐":avg>-1.25?"😕":"😢"}}
+function vReport(home){const {days,last}=repWeek(),id=ME(),o=partner();if(!days.length)return "";const a=repStats(id,days),b=o?repStats(o,days):null;
+ const both=o?days.filter(d=>(S.days[id]||{})[d]&&(S.days[o]||{})[d]).length:0;
+ const rows=[["Days in the app","active"],["Daily questions","q"],["Drills done","drill"],["Gratitude days","gr"],["Habit ticks","hb"],["Quizzes taken","quiz"],["Word duels won","wins"],["Mood","mood"]];
+ return `<article class="ch rep"><header><span class="num">${last?"Last week's":"This week's"} report card</span><h2>${o?`${plural(both,"day")} you both showed up`:"Your week"}</h2></header>
+  <table class="rpt"><thead><tr><th></th><th>${esc(nick(id))}</th>${o?`<th>${esc(nick(o))}</th>`:""}</tr></thead><tbody>${rows.map(([l,k])=>`<tr><td>${l}</td><td>${a[k]}</td>${o?`<td>${b[k]}</td>`:""}</tr>`).join("")}</tbody></table>
+  <p class="love hand" style="margin:12px 0 0">${both>=6?"Almost every day together. That's the stuff.":both>=3?"Solid week. Keep showing up.":"New week, new chance. Small things every day add up."}</p>${home?`<div class="row"><a class="chip" href="#us">More in Check-in</a></div>`:""}</article>`}
+function vReportHome(){const dow=new Date().getDay();return dow===0||dow===1?vReport(true):""}
+
+/* ---------- search ---------- */
+let srQ="";
+function srCorpus(){const id=ME(),o=partner(),out=[],add=(type,txt,href,t,who)=>{if(isStr(txt))out.push({type,txt:String(txt),href,t:+t||0,who})};
+ both().forEach(p=>{
+  Object.entries(L("st",p)).forEach(([k,x])=>x&&add("Story",[x.title,x.text].filter(isStr).join(" — "),"story",x.c,p));
+  Object.values(L("ij",p)).forEach(x=>x&&add("Inside joke",[x.w,x.m,x.since].filter(isStr).join(" — "),"close",x.t,p));
+  Object.values(L("sn",p)).forEach(x=>x&&add("Sticky note",x.text,"today",x.t,p));
+  Object.values(L("bk",p)).forEach(x=>x&&add("Bucket list",x.text,"dates",x.t,p));
+  Object.values(L("cd",p)).forEach(x=>x&&add("Countdown",x.title,"dates",x.t,p));
+  Object.values(L("song",p)).forEach(x=>x&&add("Song",[x.title,x.artist,x.why].filter(isStr).join(" — "),"close",x.t,p));
+  Object.values(L("fu",p)).forEach(x=>x&&add("Future board",x.text,"wish",x.t,p));
+  Object.values(L("cp",p)).forEach(x=>x&&add("Coupon",x.text,"wish",x.t,p));
+  Object.values(L("wl",p)).forEach(x=>x&&add("Wishlist",x.text,"wish",x.t,p));
+  Object.values(L("tk",p)).forEach(x=>x&&add("Work it out",[x.feel,x.need].filter(isStr).join(" — "),"talk",x.t,p));
+  Object.values(L("xh",p)).forEach(x=>x&&add(x.kind==="l"?"Lineup":"Crosshair",[x.name,x.map,x.agent,x.note,x.code].filter(isStr).join(" — "),"val",x.t,p));
+  Object.values(L("dm",p)).forEach(x=>x&&add("Duo game",[x.map,x.sc,x.note].filter(isStr).join(" · "),"val",x.t,p));
+  (S.diary[p]||[]).forEach(x=>add("Diary",x.text,"diary",x.t,p));(S.photos[p]||[]).forEach(x=>add("Photo caption",x.cap,"album",x.t,p));
+  Object.entries(S.days[p]||{}).forEach(([d,x])=>{if(x&&Array.isArray(x.gr))add("Gratitude",x.gr.filter(isStr).join(" · "),"close",parseD(d)?.getTime(),p)});
+  Object.entries(L("jp",p)).forEach(([k,x])=>{if(!x)return;if(p===id||L("jp",id)[k]||k!==jpKey())add("Journal",x.text,"diary",x.t,p)});
+ });
+ Object.values(L("rj",id)).forEach(x=>x&&add("Reason (yours)",x.text,"close",x.t,id));
+ if(o){const pulled=new Set(Object.values(L("rjp",id)).map(x=>x&&x.k));Object.entries(L("rj",o)).forEach(([k,x])=>{if(x&&pulled.has(k))add("Reason",x.text,"close",x.t,o)})}
+ Object.entries(L("l",id)).forEach(([k,x])=>x&&add("Letter (sent)",[x.title,letterText(id,k,x)].filter(isStr).join(" — "),"letters",x.t,id));
+ if(o)Object.entries(L("l",o)).forEach(([k,x])=>{if(x&&L("lo",id)[k])add("Letter",[x.title,letterText(o,k,x)].filter(isStr).join(" — "),"letters",x.t,o)});
+ Object.entries(allAns(id)).forEach(([q,r])=>{if(r&&isStr(r.a)&&QT[q])add("Your answer",QT[q]+" — "+r.a,"answers",r.e||r.t,id)});
+ if(o)Object.entries(allAns(o)).forEach(([q,r])=>{if(r&&isStr(r.a)&&QT[q]&&ansOf(id,q))add("Their answer",QT[q]+" — "+r.a,"answers",r.e||r.t,o)});
+ return out}
+function srResults(q){q=(q||"").trim().toLowerCase();if(q.length<2)return `<p class="muted">Type at least 2 letters. Searches your story, letters, journal, diary, answers, jokes, notes, songs and more.</p>`;
+ const hits=srCorpus().filter(x=>x.txt.toLowerCase().includes(q)).sort((a,b)=>b.t-a.t),shown=hits.slice(0,60);
+ if(!hits.length)return `<p class="muted">Nothing found for “${esc(q)}”.</p>`;
+ return `<p class="muted">${plural(hits.length,"result")}${hits.length>60?" (showing 60)":""}</p>`+shown.map(x=>{const t=x.txt,i=t.toLowerCase().indexOf(q),a=Math.max(0,i-50),sn=(a?"…":"")+t.slice(a,i+q.length+90)+(i+q.length+90<t.length?"…":""),j=sn.toLowerCase().indexOf(q);
+  return `<a class="srr" href="#${x.href}"><small>${esc(x.type)} · ${esc(nick(x.who))}${x.t?" · "+esc(fmtT(x.t).split(",")[0]):""}</small><span>${esc(sn.slice(0,j))}<mark>${esc(sn.slice(j,j+q.length))}</mark>${esc(sn.slice(j+q.length))}</span></a>`}).join("")}
+function vSearch(){return `<article class="ch"><header><span class="num">Search</span><h2>Find anything</h2></header>
+ <input class="in" id="srIn" type="search" placeholder="Search everything…" value="${esc(srQ)}" autocomplete="off" enterkeyhint="search">
+ <div class="chips" style="margin:10px 0 0">${["love","sorry","Valorant","miss","birthday"].map(w=>`<button class="chip" data-act="srgo" data-q="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+ <div id="srRes" style="margin-top:12px">${srResults(srQ)}</div></article>`}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="srIn"){srQ=e.target.value;const r=$("srRes");if(r)r.innerHTML=srResults(srQ)}});
+addEventListener("hashchange",()=>{if(location.hash==="#search")setTimeout(()=>{const i=$("srIn");if(i&&!i.value)i.focus()},120)});
+
+/* ---------- swipe flashcards ---------- */
+{let sw=null;
+ document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest("#fc");if(!c||e.target.closest("button,a,input,textarea"))return;sw={c,x:e.clientX,y:e.clientY,id:e.pointerId,dx:0}});
+ document.addEventListener("pointermove",e=>{if(!sw||e.pointerId!==sw.id)return;sw.dx=e.clientX-sw.x;if(Math.abs(sw.dx)>8&&Math.abs(sw.dx)>Math.abs(e.clientY-sw.y)){sw.c.style.transition="none";sw.c.style.transform=`translateX(${sw.dx}px) rotate(${sw.dx/25}deg)`;sw.c.classList.toggle("swy",sw.dx>60);sw.c.classList.toggle("swn",sw.dx<-60)}});
+ const end=e=>{if(!sw||e.pointerId!==sw.id)return;const {c,dx}=sw;sw=null;c.style.transition="transform .2s ease";c.classList.remove("swy","swn");
+  if(Math.abs(dx)>80){const btn=document.querySelector(`.fcbtn.${dx>0?"yes":"no"}`);c.style.transform=`translateX(${dx>0?500:-500}px) rotate(${dx>0?20:-20}deg)`;setTimeout(()=>{if(btn)act(btn,false)},150)}else c.style.transform=""};
+ document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end)}
+
+/* ---------- quiet hours, storage saver ---------- */
+const hrOpts=sel=>Array.from({length:24},(_,h)=>`<option value="${h}" ${h===sel?"selected":""}>${pad(h)}:00</option>`).join("");
+function inQuiet(){if(!prefOn("xquiet",false))return false;const f=+(lsGet("xqf")??22),t=+(lsGet("xqt")??7),h=new Date().getHours();return f===t?false:f<t?h>=f&&h<t:h>=f||h<t}
+let saverRan=0;
+function runSaver(){if(!prefOn("xsaver",true)||!db||!me)return;const cut=dstr(90),old=Object.keys(L("dp",ME())).filter(k=>okDate(k)&&k<cut);old.forEach(k=>delDoc("dp",k))}
+function storageLine(){const id=ME();let n=0;try{LISTS.forEach(c=>n+=JSON.stringify(L(c,id)).length);n+=JSON.stringify(S.days[id]||{}).length+JSON.stringify(S.diary[id]||[]).length+JSON.stringify(S.photos[id]||[]).length+JSON.stringify(S.ans[id]||{}).length}catch{}
+ const mb=n/1048576;return `You're using about ${mb<.1?"0.1":mb.toFixed(1)} MB of space. Your free plan has 1 GB shared between you, so there's plenty of room.`}
 
 /* ---------- coupons, wishlist, future board ---------- */
 const COUP=["🤗 Free hug","🎬 You pick the movie","🏆 One argument win","🍕 I'm buying food","💆 A back massage","🎮 You pick my agent all night","📞 A two-hour call, no rushing","🍫 Your favourite snack, delivered"];
