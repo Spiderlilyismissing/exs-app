@@ -164,7 +164,7 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
 </header>
 
 <div class="prog">
-  <div class="wrap"><button class="navb" id="navBack" aria-label="Go back" disabled>&#8249;</button><button class="navb" id="navFwd" aria-label="Go forward" disabled>&#8250;</button><span id="rk">Strangers Again</span><div class="bar"><i id="pb"></i></div><span id="ps">0 pts</span><button class="lockbtn" id="lockNow" aria-label="Lock the app">Lock</button></div>
+  <div class="wrap"><button class="navb" id="navBack" aria-label="Go back" disabled>&#8249;</button><button class="navb" id="navFwd" aria-label="Go forward" disabled>&#8250;</button><span id="rk">Strangers Again</span><div class="bar"><i id="pb"></i></div><span id="ps">0 pts</span><div class="mewrap"><button class="mebtn" id="meBtn" aria-haspopup="true" aria-expanded="false" aria-label="Your profile"><span id="meAv" class="meav"></span><span id="meNm"></span></button><div class="memenu" id="meMenu" hidden><div id="meForm"></div><div class="row mefoot"><a class="chip" href="#me">All settings</a><button class="lockbtn" id="lockNow" aria-label="Lock the app">🔒 Lock</button></div></div></div></div>
   <nav class="tabs" id="tabs"></nav>
 </div>
 
@@ -540,6 +540,18 @@ button.tlo:hover{border-color:var(--acc)}.tlo.lie{border-color:var(--acc);backgr
 .kq{padding:10px 0;border-top:1px solid var(--line)}.kq span{display:block;margin-top:4px;font-weight:700}.kq .ok{color:#3c8f4b}.kq .no{color:#c9283f}
 .xcode{font-family:ui-monospace,monospace;word-break:break-all}.xl{position:relative;padding:10px 0;border-top:1px solid var(--line)}.xl small{display:block;color:var(--soft)}.xl p{margin:6px 0}.xl img{max-width:100%;border-radius:10px;margin-top:6px}.xl .x{position:absolute;right:0;top:8px}
 .pz{background:linear-gradient(180deg,rgba(150,190,240,.18),transparent)}.pzt{font-family:"Playfair Display",serif;font-size:clamp(44px,14vw,72px);text-align:center;margin:6px 0}
+button,a,label,input,select,textarea,summary{touch-action:manipulation}
+.btn,.chip,.opt,.rx,.frc,.bqc,.mebtn{transition:transform .08s ease}.btn:active,.chip:active,.opt:active,.rx:active,.bqc:active,.mebtn:active{transform:scale(.95)}
+.mewrap{position:relative;flex:none}.mebtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:2px 10px 2px 2px;min-height:36px;font-weight:800;font-size:13px;cursor:pointer;max-width:130px}
+.meav{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;flex:none}.meav img{width:100%;height:100%;object-fit:cover}
+#meNm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.memenu{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:14px;z-index:20;font-weight:400;animation:mein .12s ease-out}
+@keyframes mein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mefoot{justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.mefoot a{text-decoration:none}.mehd b{display:block;font-family:"Playfair Display",serif;font-size:22px}.mehd small{display:block;color:var(--soft);font-size:12px;margin-bottom:4px}
+@media (max-width:520px){#meNm{display:none}.mebtn{padding:2px}}
+.bqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.bqc{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px;cursor:pointer;font:inherit}
+.bqc span{font-size:24px}.bqc b{display:block;margin-top:4px}.bqc small{display:block;color:var(--soft);font-size:12px;line-height:1.35;margin-top:2px}.bqc em{display:block;font-style:normal;font-weight:800;font-size:12px;margin-top:8px;color:var(--acc)}
+.bq .fb{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(201,40,63,.07);line-height:1.5}.drill{border:2px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 .mcsw{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .jp2 .them{margin-top:10px}.dbadge{margin:14px 0 0;padding:8px 12px;border-radius:12px;background:rgba(245,185,66,.18);font-size:14px}
 .ijl{margin:14px 0 0}.ijl>div{padding:10px 0;border-top:1px solid var(--line)}.ijl dt{font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:8px}.ijl dd{margin:4px 0 0}.ijl small{display:block;color:var(--soft);margin-top:4px}
@@ -625,6 +637,152 @@ const CH=[
  {"t": "Your Needs, Her Needs", "i": "Needs you never say out loud turn into resentment.", "n": [["Rule 1", "Nobody can read your mind. If you need something, ask for it plainly."], ["Rule 2", "Her needs aren't \"too much\" just because they're different from yours."], ["Rule 3", "Compromise means you both give a bit. Not one person giving everything."]], "love": "Two people saying what they need is how a relationship stops guessing.", "q": [["You need more time with your friends. You:", ["Just start going out and see if she notices", "Tell her what you need and plan it together", "Pick a fight so you have a reason to leave"], 1], ["She says she needs more reassurance. You think:", ["\"That's needy\"", "\"What would help you feel more secure?\"", "\"I already said I like you once\""], 1], ["A good compromise looks like:", ["You always get your way", "She always gets her way", "You both get something that matters to you"], 2]], "spot": ["I expect her to know what I need without saying it", "I call her needs \"too much\"", "I say yes, then resent it", "I don't know what makes me feel loved", "I've never asked what she needs from me"]},
  {"t": "Before Your Next Relationship", "i": "Whether it's her again or someone new, go in ready, not just lonely.", "n": [["Rule 1", "Don't start something new to escape feeling bad. Heal first, then choose."], ["Rule 2", "If the same fight keeps happening with different people, the common factor is you."], ["Rule 3", "Be the partner you'd want to date. Then go find, or win back, the one you want."]], "love": "Your next relationship gets the version of you that you build now.", "q": [["The healthiest reason to start a relationship is:", ["You're bored and lonely", "You've done the work and you really want to be with this person", "To make your ex jealous"], 1], ["Every relationship you've had ends the same way. That means:", ["Bad luck", "There's a pattern of yours worth working on", "Everyone else is the problem"], 1], ["You'll know you've really changed when:", ["You say you have", "Your actions stay different, even when you're stressed", "She forgives you"], 1]], "spot": ["I jump into relationships to avoid being alone", "The same problems follow me into every relationship", "I haven't really thought about what went wrong", "I don't have habits that keep me steady on my own", "I wait for someone else to make me happy"]}
 ];
+/* ---------- intensive training chapters (Part 3) ---------- */
+CH.push(
+ {part:"Part 3 · Intensive training",pi:"The advanced course. Real situations, harder questions, no joke answers. Finish these and you'll be a genuinely good partner, not just a funny one.",
+  t:"Emotional Support",i:"When she's struggling, your job isn't to fix it. It's to make sure she isn't alone in it.",
+  n:[["Rule 1","Ask before you advise: \"Do you want help fixing it, or do you need me to just listen?\""],["Rule 2","Name what she's feeling back to her. \"That sounds exhausting\" lands better than \"it'll be fine\"."],["Rule 3","Follow up the next day. Remembering is the support."]],
+  love:"\"I'm here, take your time\" is one of the strongest sentences in any language.",
+  q:[["She's had an awful day and starts telling you about it. Best first move:",["Give her three solutions straight away","Ask if she wants advice or just wants to vent","Tell her about your bad day too"],1],
+     ["She says \"I just feel like nothing's going right.\" You reply:",["\"At least you have your health\"","\"That sounds really heavy. What's been the worst part?\"","\"Everyone feels like that sometimes\""],1],
+     ["She's crying and you don't know what to say. You:",["Change the subject to cheer her up","Stay with her, say you're here, and let silence be okay","Leave her alone to calm down"],1],
+     ["The day after she was upset, you should:",["Not mention it so it doesn't come up again","Check in: \"How are you feeling today after yesterday?\"","Wait for her to bring it up"],1],
+     ["She's stressed about exams for weeks. Most helpful thing:",["Telling her to relax","Small practical help: food, a study call, a reminder to rest","Avoiding her until exams finish"],1]],
+  spot:["I jump to solutions before she's finished talking","I get uncomfortable when she cries and change the subject","I forget to check in after a hard day","I compare her problems to mine"]},
+ {t:"Long-Distance Mastery",i:"Distance doesn't break couples. Drifting does. Here's how not to drift.",
+  n:[["Rule 1","Have a rhythm: a regular call, a good-morning text, a weekly game. Routine is closeness."],["Rule 2","Share the boring stuff. Photos of lunch count as intimacy at a distance."],["Rule 3","Always have the next visit, or the next plan, on the calendar."]],
+  love:"At a distance, consistency is the hug you can't give.",
+  q:[["You're busy all day and can't call. Best move:",["Say nothing, she'll understand","Send a quick \"crazy day, thinking of you, call tonight?\"","Wait until tomorrow and explain then"],1],
+     ["What keeps long-distance couples closest?",["Big surprise gifts","Small, regular check-ins and shared routines","Talking for hours once a month"],1],
+     ["She seems quiet on calls lately. You:",["Assume she's bored of you","Gently ask how she's really doing and if anything's on her mind","Make the calls shorter"],1],
+     ["Planning your next visit:",["\"We'll see when we can\"","Pick a rough date together and start a countdown","Wait for her to organise it"],1],
+     ["A good long-distance date night is:",["Not possible","Watching the same movie on a call, or a duo game night","Texting \"gn\" earlier than usual"],1]],
+  spot:["I go quiet when I'm busy without saying so","I leave planning the next visit to her","I only share big news, never the small stuff","Our calls feel like a chore lately"]},
+ {t:"Trust & Jealousy",i:"Trust is built in small, boring moments and lost in one careless one.",
+  n:[["Rule 1","Be predictable: say where you'll be, be there, say when plans change."],["Rule 2","Jealousy is a feeling to talk about, not a reason to check her phone."],["Rule 3","If something would upset her when she found out, tell her first."]],
+  love:"She should feel calm when she thinks about what you're doing, not anxious.",
+  q:[["You feel jealous about a guy she games with. Healthy move:",["Go through her messages","Tell her calmly how you feel and ask to talk about it","Start flirting with someone to make it even"],1],
+     ["Plans change and you'll be home late. You:",["Say nothing, it's no big deal","Text her a quick heads-up","Explain tomorrow if she asks"],1],
+     ["An old ex messages you. Best way to handle it:",["Hide it so she doesn't worry","Be open about it and keep it respectful and short","Reply and see where it goes"],1],
+     ["She feels insecure after a past betrayal. You:",["Tell her to get over it","Be patient, consistent and reassure her through actions","Get defensive every time it comes up"],1],
+     ["What builds trust fastest?",["Grand promises","Doing exactly what you said you'd do, again and again","Saying \"trust me\" a lot"],1]],
+  spot:["I get defensive when she asks simple questions","I keep small things hidden to avoid a conversation","I let jealousy come out as sarcasm or silence","My plans change without telling her"]},
+ {t:"Fighting Fair: Advanced",i:"You've learned not to yell. Now learn how to actually solve things.",
+  n:[["Rule 1","One topic per argument. Bringing up last year's stuff turns one fight into ten."],["Rule 2","Take a break if it's heating up, but say when you'll come back to it."],["Rule 3","End every fight with a plan, not just \"okay\"."]],
+  love:"The goal isn't to win. It's for both of you to feel heard.",
+  q:[["Mid-argument, you bring up something from months ago. This is called:",["Being thorough","Kitchen-sinking, and it makes fights unwinnable","Good memory"],1],
+     ["The argument is getting heated. Best move:",["Push through until someone wins","\"I need 20 minutes to calm down, then I want to finish this\"","Hang up without saying anything"],1],
+     ["She says \"you never listen.\" Strongest reply:",["\"That's not true, I listened last week\"","\"It sounds like you're not feeling heard. What did I miss?\"","\"Well you never…\""],1],
+     ["How should a fight end?",["Whoever gives up first loses","With an agreed small change and some reassurance","By pretending it didn't happen"],1],
+     ["You realise mid-fight you were wrong. You:",["Keep going so you don't look weak","Say so straight away: \"You're right, I got that wrong\"","Quietly change the subject"],1]],
+  spot:["I bring up old fights during new ones","I need to win more than I need to understand","I storm off without saying when I'll be back","Our fights end without a plan"]},
+ {t:"Showing Up",i:"Reliability is the least exciting, most attractive trait there is.",
+  n:[["Rule 1","If you said you'd call at 8, call at 8. Not 8:40."],["Rule 2","Remember the dates that matter to her, not just the anniversary."],["Rule 3","Don't make promises when you're excited. Make them when you're sure."]],
+  love:"Being someone she can count on is the most romantic thing you'll ever do.",
+  q:[["You promised a call at 8 but your game runs long. You:",["Finish the game, call at 8:45","Message before 8: \"finishing this round, calling in 10\"","Call tomorrow instead"],1],
+     ["She has a big interview tomorrow. You:",["Forget about it","Wish her luck the morning of and ask how it went after","Ask about it next week"],1],
+     ["Which matters more long-term?",["One amazing birthday surprise","Being dependable on ordinary days","Expensive gifts"],1],
+     ["You can't keep a promise you made. You:",["Hope she forgets","Tell her early, apologise and offer an alternative","Make an excuse after it's already missed"],1],
+     ["Best way to remember what matters to her:",["Rely on memory","Put important dates and things she mentions in your calendar or notes","Ask her to remind you"],1]],
+  spot:["I'm often late to calls or plans","I forget things she told me were important","I make promises I can't keep","I cancel last minute"]},
+ {t:"Effort & Dates",i:"Effort isn't money. It's thought.",
+  n:[["Rule 1","Plan the whole date: time, place, a backup. \"Wanna do something?\" isn't a plan."],["Rule 2","Notice what she likes, and use it later. Thoughtful beats expensive."],["Rule 3","Keep surprising her after the honeymoon phase. That's when it counts."]],
+  love:"She'll remember how much thought went in long after she forgets what it cost.",
+  q:[["Asking her out properly sounds like:",["\"wyd\"","\"Can I take you for sushi Friday at 7? I booked the place you mentioned\"","\"We should hang sometime\""],1],
+     ["The best gift is usually:",["The most expensive one","Something tied to a thing she said or loves","A gift card"],1],
+     ["You've been together a while and dates have stopped. You:",["Assume that's normal","Plan a small date this week, even a call date","Wait for her to suggest one"],1],
+     ["Low on money, want to make an effort:",["Skip it","A picnic, a handwritten note or a playlist made just for her","Say you'll do something when you're rich"],1],
+     ["She mentions a café she wants to try. A great boyfriend:",["Forgets","Saves it and takes her there as a surprise","Says \"cool\""],1]],
+  spot:["My idea of a date is \"wanna chill?\"","I stopped planning things once we got comfortable","I think effort means spending money","I wait for her to plan everything"]},
+ {t:"Rebuilding After a Breakup",i:"Getting back together is easy. Staying together means fixing what broke.",
+  n:[["Rule 1","Name what went wrong last time, out loud, together. Unspoken problems come back."],["Rule 2","Rebuilding trust takes time. Don't rush her, and don't keep score."],["Rule 3","Change has to be visible. Promises are words; habits are proof."]],
+  love:"Choosing each other again is brave. Doing it differently is what makes it last.",
+  q:[["You're getting back together. First important step:",["Pretend the breakup never happened","Talk honestly about what went wrong and what will be different","Move fast so you don't lose her again"],1],
+     ["She's still a bit guarded. You:",["Get frustrated that she doesn't trust you yet","Be patient and consistent, and let trust rebuild with time","Demand she gets over it"],1],
+     ["How does she know you've really changed?",["You tell her often","She sees new habits over weeks and months","You buy her something big"],1],
+     ["An old issue starts happening again. You:",["Ignore it","Bring it up early and gently, before it grows","Wait and see if it breaks up again"],1],
+     ["What makes a second chance last?",["Hoping things are different","Both people actively working on the specific things that broke","Never arguing"],1]],
+  spot:["I want to skip the hard conversation about what went wrong","I get impatient when she's still guarded","I promised change but haven't shown it yet","I avoid bringing up old patterns when I see them"]}
+);
+
+/* ---------- boyfriend quizzes ---------- */
+const BQ=[
+ {k:"talk",e:"💬",t:"Communication",d:"Saying what you mean, and hearing what she means.",q:[
+  ["She texts \"it's fine\" after you cancelled plans. What's most likely going on?",["Everything really is fine","She's disappointed and wants you to notice","She's busy"],1,"\"It's fine\" after a letdown usually means \"it's not, but I don't want to fight\". Acknowledge it: \"I know it's not really fine, I'm sorry I cancelled.\""],
+  ["Best way to bring up something that bothers you:",["Drop hints and hope she notices","\"Hey, can we talk about something small that's been on my mind?\"","Post a vague story about it"],1,"Calm and direct beats hints. Small issues stay small when you raise them early."],
+  ["She's telling you a long story. Active listening looks like:",["Scrolling your phone and saying \"mm\"","Asking questions and reacting to the details","Waiting for your turn to talk"],1,"Questions and specific reactions prove you're actually listening."],
+  ["You're upset but not ready to talk. You say:",["Nothing, and go quiet for a day","\"I'm a bit upset and need an hour, then I want to talk\"","\"I'm fine\""],1,"Space is healthy when it comes with a reason and a time. Silence without one feels like punishment."],
+  ["She asks for reassurance. The best response is:",["\"You're being insecure\"","Reassure her clearly and specifically","\"I already told you yesterday\""],1,"Reassurance costs you nothing and means everything. Being specific makes it believable."],
+  ["Which sentence starts a fight?",["\"I felt left out when plans changed\"","\"You always do this\"","\"Can we figure this out together?\""],1,"\"Always\" and \"never\" put people on the defence. Talk about the feeling and the moment instead."]]},
+ {k:"conflict",e:"🛠️",t:"Handling conflict",d:"Disagreeing without damaging what you have.",q:[
+  ["The goal of an argument is:",["Proving you're right","Understanding each other and finding a fix","Making her apologise first"],1,"If one of you wins, the relationship loses."],
+  ["You said something hurtful in anger. Afterwards:",["Explain you didn't mean it so it doesn't count","Apologise for the words specifically, without excuses","Wait for it to blow over"],1,"\"I'm sorry I said X, it wasn't fair\" repairs. \"I was angry\" excuses."],
+  ["She's upset about something you think is small. You:",["Tell her it's not a big deal","Take it seriously because it matters to her","Laugh it off"],1,"Small to you can be big to her. Respecting that is the point."],
+  ["Is it okay to go to bed angry?",["Never, fight until 4am","Sometimes, if you agree to finish it tomorrow and say goodnight kindly","Yes, and never mention it again"],1,"Tired brains fight badly. Pausing kindly with a plan to return is fine."],
+  ["You keep having the same fight. Smart move:",["Keep having it","Talk about the pattern itself when you're both calm","Avoid the topic forever"],1,"Repeating fights are about an underlying need. Find it while calm."],
+  ["She criticises something you did. Best first reaction:",["Defend yourself immediately","Listen fully, then respond","Point out something she did"],1,"Defensiveness shuts things down. Hear her out first."]]},
+ {k:"love",e:"💝",t:"Love languages",d:"Loving her in the way she actually feels it.",q:[
+  ["Her love language is quality time. Which helps most?",["An expensive gift","Two hours of undistracted attention, phone down","A long text"],1,"Quality time means presence. Distracted time doesn't count."],
+  ["Words of affirmation means:",["Saying \"love you\" once a year","Regular, specific compliments and encouragement","Writing essays only on birthdays"],1,"Little and often. \"I'm proud of you for…\" is powerful."],
+  ["Acts of service looks like:",["Promising to help someday","Doing something useful without being asked","Telling her what she should do"],1,"Unprompted help is the key: it shows you were thinking about her."],
+  ["How do you find out her love language?",["Guess","Ask her, and notice how she shows love to you","Use yours, it's the same"],1,"People often give love the way they want to receive it. Watch and ask."],
+  ["Long distance and her language is physical touch. You:",["Give up on it","Send a hoodie that smells like you, plan the next visit, be warm in voice","Ignore it until you're together"],1,"Bridge the gap creatively and keep the next hug on the calendar."],
+  ["Receiving gifts as a love language is about:",["Price","The thought and meaning behind it","Quantity"],1,"A small gift that shows you listened beats an expensive random one."]]},
+ {k:"trust",e:"🔒",t:"Trust & security",d:"Making her feel safe with you.",q:[
+  ["Healthy relationships have:",["No privacy","Trust plus respect for each other's privacy","Shared passwords as proof of love"],1,"Trust doesn't need surveillance."],
+  ["She's anxious when you don't reply for hours. Kind move:",["Tell her to stop being clingy","Send a quick heads-up when you'll be off your phone","Reply less to train her"],1,"A ten-second heads-up removes hours of worry."],
+  ["You did something you know would upset her. You:",["Hope she never finds out","Tell her yourself and own it","Wait to see if she asks"],1,"Finding out from someone else breaks far more trust than hearing it from you."],
+  ["Consistency means:",["Being sweet only when you want something","Treating her well on good and bad days","Being romantic on special days only"],1,"Security comes from knowing how you'll show up."],
+  ["She shares something vulnerable. You:",["Joke about it later in front of friends","Keep it private and treat it with care","Bring it up in a fight"],1,"Using vulnerability against someone destroys trust fast."],
+  ["Best response to \"do you still like me?\":",["\"Obviously, stop asking\"","\"Yes, and here's what I love about you lately…\"","\"Why would you ask that?\""],1,"Answer the worry with warmth and specifics."]]},
+ {k:"effort",e:"🌹",t:"Effort & romance",d:"Keeping the spark when things get comfortable.",q:[
+  ["Romance after the first few months should:",["Stop, that's normal","Keep going in small ways","Only happen on anniversaries"],1,"The small things are what keep it alive."],
+  ["A good morning text is:",["Clingy","A tiny daily signal that she's on your mind","Only for the first month"],1,"Simple, consistent, and it starts her day with you."],
+  ["Best compliment:",["\"You look nice\"","\"That colour makes your eyes look unreal\"","\"You look better than usual\""],1,"Specific compliments show you actually looked."],
+  ["Surprise idea under 50 rand:",["Nothing is possible","Her favourite snack with a handwritten note","A random meme"],1,"Thoughtful and cheap beats generic and expensive."],
+  ["She's had a long week. Romantic move:",["Plan something big she has to get ready for","Plan something easy and cosy around what she needs","Nothing, she's tired"],1,"Romance is reading what she needs right now."],
+  ["You notice she's been talking about a song a lot. You:",["Ignore it","Add it to your playlist and send it with a note","Tell her you've heard it enough"],1,"Using what you noticed is the heart of romance."]]},
+ {k:"support",e:"🫶",t:"Being there",d:"Supporting her goals, bad days and big moments.",q:[
+  ["She gets good news. You:",["Say \"nice\"","Celebrate it properly and ask her to tell you everything","Talk about your own news"],1,"How you respond to good news matters as much as how you respond to bad news."],
+  ["She wants to try something new and scary. You:",["List everything that could go wrong","Encourage her and ask how you can help","Tell her it's not for her"],1,"Be her biggest fan, not her biggest doubter."],
+  ["She's in a bad mood that isn't about you. You:",["Take it personally","Give her patience and ask what would help","Match her mood"],1,"Not everything is about you, and that's okay."],
+  ["Her friend is going through something and she's stressed. You:",["Complain she's spending less time with you","Support her supporting her friend","Tell her it's not her problem"],1,"Being a good partner includes supporting the people she loves."],
+  ["She's working toward a goal. Best way to support:",["Remind her when she slips","Ask about her progress and celebrate small wins","Stay out of it"],1,"Interest and encouragement keep people going."],
+  ["She says she feels like a burden. You say:",["\"You kind of are sometimes\"","\"You're never a burden. I want to be there for you\"","\"Don't be dramatic\""],1,"Say it clearly. People who feel like burdens stop sharing."]]}
+];
+const DRILLS=["Send her a specific compliment about something other than her looks.","Ask her one question about her day and follow up on the answer.","Remember something she mentioned last week and bring it up.","Send a good-morning text before she does.","Tell her one thing you appreciate about her and why.","Plan your next call or date with a time, not \"later\".","Do one small thing for her without being asked.","Send her a song that reminds you of her, with a sentence why.","Ask her: \"Is there anything I could do better this week?\" Just listen.","Put your phone down for a whole call and give her your full attention.","Tell her about something that happened to you today, not just \"fine\".","Apologise properly for anything small you've brushed off recently.","Hype her up about a goal she's working on.","Ask what her plans are tomorrow and wish her luck on anything big.","Write her a short note she can read when she's having a bad day.","Do a duo game where you only hype her up, no flaming.","Ask about someone important in her life by name.","Tell her one thing you're looking forward to doing together.","Check in on her mood and actually ask why, not just \"you good?\".","Say goodnight properly instead of just disappearing.","Share a photo of something you saw that made you think of her.","Ask her love language question: \"What made you feel most loved this week?\"","Keep one promise today, exactly on time.","Tell her a memory of the two of you that you love.","Send a voice note instead of a text.","Ask her opinion on a decision you're making.","Thank her for something she did that you never mentioned.","Plan a tiny surprise for this week and put it in your calendar.","Reply to her messages properly today, no one-word answers.","Tell her you're proud of her, and for what."];
+// Spread the right answers across positions so they can't be guessed by position.
+(function(){const rot=(q,n)=>{const len=q[1].length,r=n%len;if(!r)return;const opts=q[1].map((_,i)=>q[1][(i+r)%len]);q[2]=(q[2]-r+len)%len;q[1]=opts};
+ CH.slice(-7).forEach((c,ci)=>c.q.forEach((q,qi)=>rot(q,ci*2+qi*5+1)));BQ.forEach((z,zi)=>z.q.forEach((q,qi)=>rot(q,zi+qi*2)))})();
+const GTOTAL2=()=>CH.reduce((a,c)=>a+c.q.length,0);
+
+/* ---------- daily drill ---------- */
+const drillToday=(d=dnum())=>DRILLS[(d*11+5)%DRILLS.length];
+function drillStreak(p){const d=S.days[p]||{};let i=(d[dstr()]||{}).drill?0:1,n=0;while((d[dstr(i)]||{}).drill){n++;i++}return n}
+function vDrill(){const id=ME(),o=partner(),done=!!dayOf(id).drill,od=o&&!!dayOf(o).drill;
+ return `<article class="ch drill"><header><span class="num">Today's drill · 🔥 ${plural(drillStreak(id),"day")}</span><h2>${esc(drillToday())}</h2></header>
+  <p class="intro">One real-life task a day. Small, practical, and it actually changes how she feels. 10 points.</p>
+  <div class="row"><button class="btn ${done?"ghost":""}" data-act="drill">${done?"Done today ✓ (undo)":"I did it"}</button></div>
+  ${o?`<p class="muted" style="margin-top:10px">${esc(nick(o))}: ${od?"did today's drill ✓":"hasn't done today's drill yet"} · ${plural(drillStreak(o),"day")} streak</p>${od?rxBar("dr",o.slice(0,12)+dstr().replace(/-/g,"")):""}`:""}</article>`}
+
+/* ---------- boyfriend quizzes ---------- */
+let bqCur=null;
+function bqBest(p,k){const r=L("bq",p)[k];return r&&Number.isFinite(+r.s)?r:null}
+function vBQ(){const id=ME(),o=partner();
+ if(bqCur){const z=BQ.find(x=>x.k===bqCur.k);if(z){const i=bqCur.i,q=z.q[i],pick=bqCur.picks[i];
+  if(i>=z.q.length){const s=bqCur.picks.filter((p,j)=>p===z.q[j][2]).length;
+   return `<article class="ch bq"><header><span class="num">${z.e} ${esc(z.t)} · results</span><h2>${s} of ${z.q.length}</h2></header><p class="love hand">${s===z.q.length?"Perfect. Boyfriend of the year energy.":s>=z.q.length-1?"Really solid. One to brush up on.":s>=z.q.length/2?"Getting there. Read the explanations again.":"Time to study. Retake it after reading the tips."}</p>
+    <div class="row"><button class="btn" data-act="bqback">Back to quizzes</button><button class="btn ghost" data-act="bqgo" data-k="${z.k}">Retake</button></div></article>`}
+  return `<article class="ch bq"><header><span class="num">${z.e} ${esc(z.t)} · question ${i+1} of ${z.q.length}</span></header><h2 style="font-size:clamp(20px,4.5vw,28px);margin:8px 0 14px">${esc(q[0])}</h2>
+   <div class="opts">${q[1].map((t,oi)=>`<button class="opt big ${pick!=null&&oi===q[2]?"right":""} ${pick===oi&&oi!==q[2]?"wrong":""}" data-act="bqpick" data-o="${oi}" ${pick!=null?"disabled":""}>${esc(t)}</button>`).join("")}</div>
+   ${pick!=null?`<div class="fb">${pick===q[2]?"✅ Right.":"❌ Not quite."} ${esc(q[3])}</div><div class="row" style="justify-content:flex-end"><button class="btn" data-act="bqnext">${i+1<z.q.length?"Next question":"See results"}</button></div>`:""}
+   <div class="row"><button class="chip" data-act="bqback">Quit quiz</button></div></article>`}}
+ const tot=p=>BQ.reduce((a,z)=>a+(+(bqBest(p,z.k)||{}).s||0),0),max=BQ.reduce((a,z)=>a+z.q.length,0);
+ return `<article class="ch"><header><span class="num">Boyfriend quizzes</span><h2>How to be a better boyfriend</h2></header>
+  <p class="intro">${BQ.length} quizzes, ${max} questions, each with the reason behind the right answer. Best scores are shared, so you can both see them.</p>
+  <p class="muted" style="margin:0 0 8px">Best total: <b>${esc(nick(id))} ${tot(id)}/${max}</b>${o?` · <b>${esc(nick(o))} ${tot(o)}/${max}</b>`:""}</p>
+  <div class="bqg">${BQ.map(z=>{const m=bqBest(id,z.k),t=o?bqBest(o,z.k):null;return `<button class="bqc" data-act="bqgo" data-k="${z.k}"><span>${z.e}</span><b>${esc(z.t)}</b><small>${esc(z.d)}</small><em>${m?"You: "+m.s+"/"+z.q.length:"Not taken"}${t?" · "+esc(nick(o))+": "+t.s+"/"+z.q.length:""}</em></button>`}).join("")}</div></article>`}
+
 const GTOTAL=CH.reduce((a,c)=>a+c.q.length,0);
 const YES=["Correct! She'd be proud.","Yes! Gold star for you.","Perfect. Promotion incoming.","Look at you, learning!"];
 const NO=["Wrong. Very wrong.","Oh no. Oh no no no.","Detention.","Bold choice. Also wrong."];
@@ -728,13 +886,13 @@ function pts(id){
  let p=0;for(const d of Object.values(S.days[id]||{})){
   p+=Object.values(d.ans||{}).filter(isStr).length*10;
   if(doneArr(d.tot,5))p+=10;if(doneArr(d.wyr,3))p+=10;if(doneArr(d.hot,3))p+=10;if(isStr(d.fin))p+=10;
-  if(d.mood)p+=5;if(Array.isArray(d.gr)&&d.gr.filter(isStr).length===3)p+=5;if(Array.isArray(d.wd)&&d.wd.length)p+=5;if(d.kq&&typeof d.kq==="object")p+=Object.keys(d.kq).length*2;if(d.date===true)p+=20;p+=Math.min(15,Math.floor((+d.jelly||0)/2));
+  if(d.mood)p+=5;if(d.drill===true)p+=10;if(Array.isArray(d.gr)&&d.gr.filter(isStr).length===3)p+=5;if(Array.isArray(d.wd)&&d.wd.length)p+=5;if(d.kq&&typeof d.kq==="object")p+=Object.keys(d.kq).length*2;if(d.date===true)p+=20;p+=Math.min(15,Math.floor((+d.jelly||0)/2));
  }
  for(const r of Object.values(allAns(id)))if(r&&isStr(r.a))p+=r.d?10:5;
  for(const w of Object.values(S.wk[id]||{}))if(w&&w.h&&Object.keys(w.h).length)p+=15;
  for(const w of Object.values(S.fb[id]||{}))if(w&&w.h&&Object.keys(w.h).length)p+=10;
  p+=Object.keys(L("st",id)).length*5+Object.keys(L("l",id)).length*5+Object.keys(L("tk",id)).length*5+Object.keys(L("ck",id)).length*15+Object.keys(L("bd",id)).length*10;
- p+=Object.keys(L("gs",id)).length*2+Object.keys(L("tl",id)).length*5+Object.keys(L("tg",id)).length*2+Object.keys(L("vn",id)).length*5+Object.keys(L("song",id)).length*3+Object.keys(L("dp",id)).length*5+Object.keys(L("dm",id)).length*3+Object.keys(L("fu",id)).length*3+Object.keys(L("cp",id)).length*2+Object.keys(L("jp",id)).length*5+Object.keys(L("ij",id)).length*3+Object.keys(L("rj",id)).length*3+Object.keys(L("xh",id)).length*2;
+ p+=Object.keys(L("gs",id)).length*2+Object.keys(L("tl",id)).length*5+Object.keys(L("tg",id)).length*2+Object.keys(L("vn",id)).length*5+Object.keys(L("song",id)).length*3+Object.keys(L("dp",id)).length*5+Object.keys(L("dm",id)).length*3+Object.keys(L("fu",id)).length*3+Object.keys(L("cp",id)).length*2+Object.keys(L("jp",id)).length*5+Object.keys(L("ij",id)).length*3+Object.keys(L("rj",id)).length*3+Object.keys(L("xh",id)).length*2+Object.values(L("bq",id)).reduce((a,r)=>a+(r&&Number.isFinite(+r.s)?+r.s*2:0),0);
  {const c=S.players[id]?.cx;if(c&&typeof c==="object")p+=Object.keys(c).length*25}
  p+=(S.diary[id]||[]).length*5+(S.photos[id]||[]).length*5+Math.min(GTOTAL,+(S.players[id]?.guide)||0)*5;return p;
 }
@@ -750,6 +908,7 @@ document.addEventListener("focusout",()=>setTimeout(()=>{if(pending&&!busy()){pe
 function renderBar(){
  const o=partner(),p=pts(ME())+(o?pts(o):0),t=tierInfo(p);
  $("rk").textContent=t.name;$("ps").textContent=p+" pts";$("pb").style.width=Math.min(100,(p-t.lo)/(t.hi-t.lo)*100)+"%";
+ meCorner();
  $("tabs").innerHTML=TABS.map(([k,l])=>`<a href="#${k}" class="${k===route?"on":""}">${l}</a>`).join("");
  $("tabs").querySelector(".on")?.scrollIntoView({block:"nearest",inline:"nearest"});
 }
@@ -769,7 +928,7 @@ function render(){
  renderBar();const v=$("view");
  if(mode==="loading"||(mode==="shared"&&!gotPlayers)){v.innerHTML=`<article class="ch"><p class="muted">Loading your world…</p></article>`;return}
  if(mode==="shared"&&me&&!S.players[me]){v.innerHTML=banner()+joinCard();return}
- const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vCdManage()+vBucket(),story:vStory,val:()=>vVal()+vXh(),play:vPlay,close:()=>vClose()+vCallTime()+vReasons()+vGratitude()+vHabits()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:vUs,talk:()=>vPause()+vTalk()+vApology(),me:vMe,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:vGuide,grow:vGrow,ranks:vRanks}[route]||vToday;
+ const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vCdManage()+vBucket(),story:vStory,val:()=>vVal()+vXh(),play:vPlay,close:()=>vClose()+vCallTime()+vReasons()+vGratitude()+vHabits()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:vUs,talk:()=>vPause()+vTalk()+vApology(),me:vMe,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:()=>vDrill()+vBQ()+vGuide(),grow:vGrow,ranks:vRanks}[route]||vToday;
  v.innerHTML=banner()+f();
  if(route==="guide")guideUpdate();
  if(route==="diary")drawMood();
@@ -1066,8 +1225,8 @@ $("lb").addEventListener("click",async e=>{
 /* ---------- training guide ---------- */
 function vGuide(){
  return `<article class="ch" style="text-align:center"><header style="justify-content:center"><span class="num">Training</span><h2>The Girlfriend Training Guide</h2></header>
-  <p class="intro">Part 1 is the fun stuff. Part 2 is the real work: owning your part, spotting your own red flags and getting ready for your next relationship, whether that's with her again or someone new. Every correct answer is worth 5 points.</p><p><b id="gl">Training 0 / ${CH.length}</b> · <b id="gs">Score 0</b></p></article>`+
- CH.map((c,ci)=>`${ci===0?`<h2 class="part">Part 1 · The basics</h2>`:""}${c.part?`<h2 class="part">${esc(c.part)}</h2><p class="intro" style="text-align:center;max-width:36em;margin:-6px auto 22px">Funny rules still apply, but these chapters are serious. Each one ends with a checklist. Tick what sounds like you, then track it in Growth.</p>`:""}<article class="ch"><header><span class="num">Chapter ${ci+1}</span><h2>${c.t}</h2></header><p class="intro">${c.i}</p>
+  <p class="intro">Part 1 is the fun stuff. Part 2 is the real work: owning your part, spotting your own red flags and getting ready for your next relationship. Part 3 is intensive training: emotional support, long distance, trust, fighting fair, reliability, effort and rebuilding after a breakup. Every correct answer is worth 5 points.</p><p><b id="gl">Training 0 / ${CH.length}</b> · <b id="gs">Score 0</b></p></article>`+
+ CH.map((c,ci)=>`${ci===0?`<h2 class="part">Part 1 · The basics</h2>`:""}${c.part?`<h2 class="part">${esc(c.part)}</h2><p class="intro" style="text-align:center;max-width:36em;margin:-6px auto 22px">${esc(c.pi||"Funny rules still apply, but these chapters are serious. Each one ends with a checklist. Tick what sounds like you, then track it in Growth.")}</p>`:""}<article class="ch"><header><span class="num">Chapter ${ci+1}</span><h2>${c.t}</h2></header><p class="intro">${c.i}</p>
   <div class="notes">${c.n.map(n=>`<div class="note"><b>${n[0]}</b><span>${esc(n[1])}</span></div>`).join("")}</div><p class="love hand">${c.love}</p>
   ${quizCard(c,ci)}${c.spot?spotList(c,ci):""}</article>`).join("")+
  `<section class="cert-sec" style="padding-top:8px"><div class="cert locked" id="cert"><small>Department of Girlfriend Affairs</small><h2>Certificate of Completion</h2><p style="margin:0">This certifies that</p>
@@ -1143,7 +1302,7 @@ function saveWeek(kind,hid,v){
 }
 
 /* ---------- shared lists: story, dates, letters, talks, check-ins, bucket list ---------- */
-const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm","cd","jp","ij","rj","rjp","rx","hb","xh"];
+const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm","cd","jp","ij","rj","rjp","rx","hb","xh","bq"];
 const L=(c,id)=>(S[c]||{})[id]||{};
 const both=()=>[ME(),partner()].filter(Boolean);
 const parseD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s||""));return m?new Date(+m[1],+m[2]-1,+m[3]):null};
@@ -1155,9 +1314,8 @@ const plural=(n,w)=>n+" "+w+(n===1?"":"s");
 function touch(){if(!dayOf(ME()).u)saveDay({v:1})}
 async function addDoc(c,rec){
  const id=ME();ensure(id);let did="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- if(db&&me){const w=db.doc("p/"+me+"/"+c+"/"+did).set(rec);
-  if(navigator.onLine===false)w.catch(e=>toast(errMsg(e))); // queued until the connection is back
-  else{try{await w}catch(e){toast(errMsg(e));return null}}}
+ if(db&&me){const path="p/"+me+"/"+c+"/"+did; // shows straight away, saves in the background
+  write(path,()=>db.doc(path).set(rec)).catch(()=>{if(S[c][id][did]===rec){delete S[c][id][did];render()}})}
  S[c][id][did]=rec;touch();render();return did;
 }
 function setDoc(c,did,rec){
@@ -1165,8 +1323,8 @@ function setDoc(c,did,rec){
  if(db&&me){const path="p/"+me+"/"+c+"/"+did;return write(path,()=>db.doc(path).set(rec)).catch(()=>{})}
 }
 async function delDoc(c,did){
- const id=ME();if(db&&me){try{await db.doc("p/"+me+"/"+c+"/"+did).delete()}catch(e){toast(errMsg(e));return}}
- delete (S[c][id]||{})[did];render();
+ const id=ME(),old=(S[c][id]||{})[did];delete (S[c][id]||{})[did];render();
+ if(db&&me){const path="p/"+me+"/"+c+"/"+did;write(path,()=>db.doc(path).delete()).catch(()=>{if(old){S[c][id][did]=old;render()}})}
 }
 const val=i=>(($(i)?.value)||"").trim();
 const okId=s=>typeof s==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(s);
@@ -1318,11 +1476,13 @@ const letterText=(owner,k,x)=>isStr(x.text)?x.text:((SEAL[owner]||{})[k]);
 async function sendLetter(rec,kind){
  if(!sealOn())return addDoc("l",rec);
  const {text,...meta}=rec;const did="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- try{await db.doc("s/"+me+"/l/"+did).set({text,openAt:sealAt(rec.open,kind),t:rec.t})}
- catch(e){if(e&&e.code==="invalid_argument")return addDoc("l",rec); // database rules not updated yet: send it the old way
-  toast(errMsg(e));return null}
- try{await db.doc("p/"+me+"/l/"+did).set({...meta,sealed:1})}catch(e){toast(errMsg(e));return null}
- const id=ME();ensure(id);(SEAL[id]=SEAL[id]||{})[did]=text;S.l[id][did]={...meta,sealed:1};touch();render();return did;
+ const id=ME();ensure(id);(SEAL[id]=SEAL[id]||{})[did]=text;S.l[id][did]={...meta,sealed:1};touch();render(); // shows straight away
+ const undo=()=>{delete S.l[id][did];render()};
+ db.doc("s/"+me+"/l/"+did).set({text,openAt:sealAt(rec.open,kind),t:rec.t})
+  .then(()=>db.doc("p/"+me+"/l/"+did).set({...meta,sealed:1}).catch(e=>{undo();toast(errMsg(e))}),
+   e=>{undo();if(e&&e.code==="invalid_argument")addDoc("l",rec); // database rules not updated yet: send it the old way
+    else toast(errMsg(e))});
+ return did;
 }
 function fetchSeal(o,k){
  const key=o+"/"+k;if(!sealOn()||sealBusy[key])return;sealBusy[key]=1;
@@ -1492,7 +1652,7 @@ function vRanks(){
 }
 
 /* ---------- interactions ---------- */
-const CONF={ddel:["Delete this diary entry?","Delete"],hdel:["Stop tracking this habit?","Remove"],evdel:["Delete this date?","Delete"],stdel:["Delete this moment from your story?","Delete"],bkdel:["Delete this from your bucket list?","Delete"],tdel:["Delete this conversation?","Delete"],ldel:["Unsend this letter? They won't be able to read it any more.","Unsend"],clsend:["Send this closure letter now? They'll be able to read it straight away.","Send it"],cldel:["Delete this private letter? It can't be recovered.","Delete"],wipe:["Delete all your activity? Answers, games, moods, diary, photos, story, letters, check-ins and growth will be gone for good. Your profile stays.","Delete everything"],gredo:["Retake the training? Your quiz answers will be cleared.","Retake"],setsave:["Save these settings?","Save"],signout:["Sign out on this device?","Sign out"],psave:["Save your profile?","Save"]};
+const CONF={ddel:["Delete this diary entry?","Delete"],hdel:["Stop tracking this habit?","Remove"],evdel:["Delete this date?","Delete"],stdel:["Delete this moment from your story?","Delete"],bkdel:["Delete this from your bucket list?","Delete"],tdel:["Delete this conversation?","Delete"],ldel:["Unsend this letter? They won't be able to read it any more.","Unsend"],clsend:["Send this closure letter now? They'll be able to read it straight away.","Send it"],cldel:["Delete this private letter? It can't be recovered.","Delete"],wipe:["Delete all your activity? Answers, games, moods, diary, photos, story, letters, check-ins and growth will be gone for good. Your profile stays.","Delete everything"],gredo:["Retake the training? Your quiz answers will be cleared.","Retake"],signout:["Sign out on this device?","Sign out"],};
 let askFn=null;
 function ask(msg,label,fn){$("mt").textContent=msg;$("mYes").textContent=label||"Confirm";askFn=fn;$("modal").hidden=false;$("mYes").focus()}
 const closeAsk=()=>{$("modal").hidden=true;askFn=null};
@@ -1612,6 +1772,13 @@ async function act(b,ok){
  if(a==="vptick"){const k=b.dataset.k;if(!okId(k))return;if(L("vpd",ME())[k])delDoc("vpd",k);else if(!both().some(p=>L("vpd",p)[k])){setDoc("vpd",k,{t:Date.now()});buzz(10)}return}
  if(a==="vpdel"){if(okId(b.dataset.k))await delDoc("vp",b.dataset.k);return}
  if(["sndel","dmdel","cpdel","wldel","fudel"].includes(a)){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc({sndel:"sn",dmdel:"dm",cpdel:"cp",wldel:"wl",fudel:"fu"}[a],k);return}
+ if(a==="drill"){saveDay({drill:!dayOf(ME()).drill});if(dayOf(ME()).drill){sfx("bubble");toast("Drill done! +10")}return}
+ if(a==="bqgo"){if(BQ.some(z=>z.k===b.dataset.k)){bqCur={k:b.dataset.k,i:0,picks:[]};render();scrollTo({top:$("view").offsetTop-60})}return}
+ if(a==="bqpick"){if(!bqCur)return;const z=BQ.find(x=>x.k===bqCur.k),oi=+b.dataset.o;if(!z||bqCur.picks[bqCur.i]!=null)return;bqCur.picks[bqCur.i]=oi;sfx(oi===z.q[bqCur.i][2]?"bubble":"pop");render();return}
+ if(a==="bqnext"){if(!bqCur)return;const z=BQ.find(x=>x.k===bqCur.k);bqCur.i++;if(z&&bqCur.i>=z.q.length){const s=bqCur.picks.filter((p,j)=>p===z.q[j][2]).length,old=L("bq",ME())[z.k];if(!old||s>=+old.s)setDoc("bq",z.k,{s,n:z.q.length,t:Date.now()});touch()}render();return}
+ if(a==="bqback"){bqCur=null;render();return}
+ if(a==="qsave"){const n=val("qN").slice(0,24);if(!n){toast("Pick a name first.");return}const pB=val("qB"),pL=val("qL");savePlayer({nick:n,bday:okDate(pB)?pB:null,love:LOVE.includes(pL)?pL:null,agent:val("qA").slice(0,30),song:val("qS").slice(0,60),about:val("qX").slice(0,300)});meMenu(false);toast("Profile saved ✓");return}
+ if(a==="qclose"){meMenu(false);return}
  if(a==="rx"){const k=b.dataset.k,e=b.dataset.e;if(!okId(k)||!RXE.includes(e))return;const cur=L("rx",ME())[k];if(cur&&cur.e===e)await delDoc("rx",k);else setDoc("rx",k,{e,t:Date.now()});return}
  if(a==="rjadd"){const t=val("rjIn").slice(0,200);if(!t){toast("Write a reason first.");return}if(await addDoc("rj",{text:t,t:Date.now()})){toast("In the jar 🫙")}return}
  if(a==="rjdel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("rj",k);return}
@@ -1695,7 +1862,7 @@ async function act(b,ok){
 }
 $("view").addEventListener("change",e=>{const tg=e.target;
  if(tg.dataset&&tg.dataset.bk){const k=tg.dataset.bk;if(!okId(k))return;pickPhoto(tg).then(img=>{if(img===null)return;bkTick(k,img)});return}
- if(tg.id==="pP"){pickPhoto(tg,360,60000).then(img=>{if(img){savePlayer({photo:img});toast("Photo updated")}});return}
+ if(tg.id==="pP"||tg.id==="qP"){pickPhoto(tg,360,60000).then(img=>{if(img){savePlayer({photo:img});toast("Photo updated")}});return}
  if(tg.id==="stP"){const n=$("stPn");if(n)n.textContent=tg.files&&tg.files[0]?tg.files[0].name:"";return}
 if(e.target.id==="aviewSel"){ansView=e.target.value;e.target.blur();render();return}if(e.target.dataset&&e.target.dataset.spot){const k=e.target.dataset.spot;if(e.target.checked)spots[k]=true;else delete spots[k];saveGuide();render();return}if(e.target.id==="pfile"){const f=e.target.files&&e.target.files[0];e.target.value="";addPhoto(f)}});
 $("view").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="nickIn")$("view").querySelector("[data-act=join]")?.click();if(e.key==="Enter"&&e.target.id==="habIn")$("view").querySelector("[data-act=hadd]")?.click();if(e.key==="Enter"&&e.target.id==="renIn")$("view").querySelector("[data-act=rename]")?.click()});
@@ -2573,6 +2740,26 @@ setInterval(()=>{const els=document.querySelectorAll("[data-until]");if(!els.len
 function dlBackup(){const lists={};LISTS.forEach(c=>lists[c]=S[c]||{});
  const data={app:"Exs Who Can't Stay Exs",version:1,exported:new Date().toISOString(),players:S.players,days:S.days,diary:S.diary,photos:S.photos,answers:S.ans,jar:S.jar,weekly:S.wk,feedback:S.fb,lists,extra:S.z||{},hush:S.hz||{},sealedLettersYouCanRead:SEAL,myPrivateClosureLetters:PRIV.cl};
  saveBlob(new Blob([JSON.stringify(data)],{type:"application/json"}),"exs-backup-"+dstr()+".json");toast("Backup downloaded")}
+
+/* ---------- profile in the corner ---------- */
+function meCorner(){const x=S.players[ME()]||{},av=$("meAv"),nm=$("meNm");if(!av)return;
+ const key=(okImg(x.photo)?x.photo.length+x.photo.slice(-24):"")+"|"+nick(ME());if(meCorner.k===key)return;meCorner.k=key;
+ av.innerHTML=okImg(x.photo)?`<img src="${x.photo}" alt="">`:esc(nick(ME()).slice(0,1).toUpperCase()||"?");nm.textContent=S.players[ME()]?nick(ME()):""}
+function meMenu(open){const m=$("meMenu"),b=$("meBtn");if(!m)return;if(open==null)open=m.hidden;
+ if(open){const id=ME(),x=S.players[id]||{};
+  $("meForm").innerHTML=`<div class="mehd"><b>Your profile</b><small>Changes show for ${partner()?esc(nick(partner())):"them"} as soon as you tap Save.</small></div>
+  <label class="lbl">Name<input class="in" id="qN" maxlength="24" value="${esc(nick(id))}" autocomplete="off"></label>
+  <div class="form2"><label>Birthday<input class="in" type="date" id="qB" value="${esc(okDate(x.bday)?x.bday:"")}"></label><label>Love language<select class="in" id="qL"><option value="">Pick one</option>${LOVE.map(l=>`<option ${x.love===l?"selected":""}>${l}</option>`).join("")}</select></label></div>
+  <div class="form2"><label>Main agent<input class="in" id="qA" maxlength="30" value="${esc(isStr(x.agent)?x.agent:"")}"></label><label>Song of the moment<input class="in" id="qS" maxlength="60" value="${esc(isStr(x.song)?x.song:"")}"></label></div>
+  <label class="lbl">About me<textarea id="qX" maxlength="300" style="min-height:70px">${esc(isStr(x.about)?x.about:"")}</textarea></label>
+  <div class="row"><button class="btn" data-act="qsave">Save</button><label class="btn ghost" style="display:inline-flex;align-items:center">Photo<input type="file" id="qP" accept="image/*" hidden></label><button class="chip" data-act="qclose">Close</button></div>`}
+ m.hidden=!open;b.setAttribute("aria-expanded",String(open))}
+$("meBtn").addEventListener("click",e=>{e.stopPropagation();meMenu()});
+$("meMenu").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-act]");if(b)act(b,false);if(e.target.closest("a[href]"))meMenu(false)});
+$("lockNow").addEventListener("click",()=>meMenu(false));
+document.addEventListener("click",e=>{const m=$("meMenu");if(m&&!m.hidden&&!e.target.closest(".mewrap"))meMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")meMenu(false)});
+addEventListener("hashchange",()=>meMenu(false));
 
 /* ---------- coupons, wishlist, future board ---------- */
 const COUP=["🤗 Free hug","🎬 You pick the movie","🏆 One argument win","🍕 I'm buying food","💆 A back massage","🎮 You pick my agent all night","📞 A two-hour call, no rushing","🍫 Your favourite snack, delivered"];
