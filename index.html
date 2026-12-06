@@ -519,6 +519,20 @@ button.tlo:hover{border-color:var(--acc)}.tlo.lie{border-color:var(--acc);backgr
 .wx{position:absolute;top:6px;right:10px;background:none;border:0;color:#fff;font-size:26px;padding:6px 10px}
 .wg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.wg div{background:#fff2;border-radius:16px;padding:10px 4px;font-weight:700}.wg b{display:block;font-family:"Playfair Display",serif;font-size:34px}
 .wm{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0;font-size:20px}
+.banner.off{background:#3b3550;color:#fff}
+.cdw{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.cdt{flex:1 1 90px;max-width:180px;text-align:center;text-decoration:none;color:inherit;background:var(--paper,#fff);border:1px solid var(--line);border-radius:16px;padding:10px 8px}
+.cdt b{display:block;font-family:"Playfair Display",serif;font-size:clamp(28px,8vw,40px);line-height:1.1;color:var(--accent,#e8596a)}.cdt span{display:block;font-size:12px;color:var(--soft)}.cdt i{display:block;font-style:normal;font-weight:800;margin-top:4px;overflow-wrap:anywhere}
+.res.cdn{width:auto;min-width:34px;padding:0 6px}.dmr.past{opacity:.6}.chk{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.qstreak{margin:16px 0 0;font-size:15px}.qstreak span{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.owh a{color:inherit;text-decoration:none;display:block}
+.bk.pop{animation:bkpop 1.2s ease}@keyframes bkpop{0%{transform:scale(1)}25%{transform:scale(1.04);box-shadow:0 0 0 6px rgba(232,89,106,.25)}100%{transform:scale(1)}}
+.mchd{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}.mcg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.mcg>b{text-align:center;font-size:12px;color:var(--soft)}
+.mcd{position:relative;border:1px solid var(--line);border-radius:10px;min-height:46px;padding:3px 4px;font-size:12px}.mcd.today{border-color:var(--accent,#e8596a);border-width:2px}.mcd.fut{opacity:.45}.mcd em{position:absolute;right:3px;top:2px;font-style:normal;font-size:12px}
+.mcb{position:absolute;left:4px;right:4px;bottom:4px;display:flex;gap:3px}.mcb u{flex:1;height:8px;border-radius:4px;background:transparent;text-decoration:none}
+.mcsw{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.jp2 .them{margin-top:10px}.dbadge{margin:14px 0 0;padding:8px 12px;border-radius:12px;background:rgba(245,185,66,.18);font-size:14px}
+.ijl{margin:14px 0 0}.ijl>div{padding:10px 0;border-top:1px solid var(--line)}.ijl dt{font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:8px}.ijl dd{margin:4px 0 0}.ijl small{display:block;color:var(--soft);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.bk.pop{animation:none}}
 </style>
 <footer>Exs Who Can't Stay Exs · Private, for two · Training never really ends</footer>
 </div>
@@ -709,7 +723,7 @@ function pts(id){
  for(const w of Object.values(S.wk[id]||{}))if(w&&w.h&&Object.keys(w.h).length)p+=15;
  for(const w of Object.values(S.fb[id]||{}))if(w&&w.h&&Object.keys(w.h).length)p+=10;
  p+=Object.keys(L("st",id)).length*5+Object.keys(L("l",id)).length*5+Object.keys(L("tk",id)).length*5+Object.keys(L("ck",id)).length*15+Object.keys(L("bd",id)).length*10;
- p+=Object.keys(L("gs",id)).length*2+Object.keys(L("tl",id)).length*5+Object.keys(L("tg",id)).length*2+Object.keys(L("vn",id)).length*5+Object.keys(L("song",id)).length*3+Object.keys(L("dp",id)).length*5+Object.keys(L("dm",id)).length*3+Object.keys(L("fu",id)).length*3+Object.keys(L("cp",id)).length*2;
+ p+=Object.keys(L("gs",id)).length*2+Object.keys(L("tl",id)).length*5+Object.keys(L("tg",id)).length*2+Object.keys(L("vn",id)).length*5+Object.keys(L("song",id)).length*3+Object.keys(L("dp",id)).length*5+Object.keys(L("dm",id)).length*3+Object.keys(L("fu",id)).length*3+Object.keys(L("cp",id)).length*2+Object.keys(L("jp",id)).length*5+Object.keys(L("ij",id)).length*3;
  {const c=S.players[id]?.cx;if(c&&typeof c==="object")p+=Object.keys(c).length*25}
  p+=(S.diary[id]||[]).length*5+(S.photos[id]||[]).length*5+Math.min(GTOTAL,+(S.players[id]?.guide)||0)*5;return p;
 }
@@ -729,18 +743,22 @@ function renderBar(){
  $("tabs").querySelector(".on")?.scrollIntoView({block:"nearest",inline:"nearest"});
 }
 function banner(){
+ return (navigator.onLine===false?`<div class="banner off">You're offline. You can still look around, and anything you add will send as soon as you're back online.</div>`:"")+banner0();
+}
+function banner0(){
  if(mode==="local")return `<div class="banner">${window.__host==="none"&&!window.claude?"This copy isn't connected to its sync service yet, so nothing is saved or shared. Add your Firebase settings to config.js (see the README).":"Sharing isn't connected on this view, so nothing you do here is saved or seen by anyone else."}</div>`;
  if(!canWrite)return `<div class="banner">${window.__host==="firebase"?"Your account isn't on this app's access list yet, so you can't save. Add your email to the Firestore rules (see the README).":"You can look around but can't save yet. Ask for Contributor or Editor access in the Share menu."}</div>`;
  return loadNote?`<div class="banner">${esc(loadNote)}</div>`:"";
 }
 function soon(){if(soon.q)return;soon.q=setTimeout(()=>{soon.q=0;render()},40)}
+addEventListener("online",()=>soon());addEventListener("offline",()=>soon());
 function render(){
  clearTimeout(soon.q);soon.q=0;
  if(busy()){pending=true;return}
  renderBar();const v=$("view");
  if(mode==="loading"||(mode==="shared"&&!gotPlayers)){v.innerHTML=`<article class="ch"><p class="muted">Loading your world…</p></article>`;return}
  if(mode==="shared"&&me&&!S.players[me]){v.innerHTML=banner()+joinCard();return}
- const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vBucket(),story:vStory,val:vVal,play:vPlay,close:vClose,wish:vWish,letters:()=>vLetters()+vVideos(),us:vUs,talk:()=>vTalk()+vApology(),me:vMe,diary:vDiary,album:vAlbum,guide:vGuide,grow:vGrow,ranks:vRanks}[route]||vToday;
+ const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vCdManage()+vBucket(),story:vStory,val:vVal,play:vPlay,close:()=>vClose()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:vUs,talk:()=>vTalk()+vApology(),me:vMe,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:vGuide,grow:vGrow,ranks:vRanks}[route]||vToday;
  v.innerHTML=banner()+f();
  if(route==="guide")guideUpdate();
  if(route==="diary")drawMood();
@@ -760,7 +778,7 @@ function reveal(q){
 }
 function emoGrid(act,sel){return `<div class="emos">${EMO.map(e=>`<button class="emo ${sel===e[0]?"on":""}" data-act="${act}" data-m="${esc(e[0])}" aria-pressed="${sel===e[0]}">${moodPic(e[0],56)}<span>${esc(e[0])}</span></button>`).join("")}</div>`}
 
-function vToday(){return vComing()+vTank()+vPulse()+vCountdown(true)+vStickies()+vDrop()+vOnThisDay()+vLoveTip()+vCollection()+vCounter()+vTodayCore()+vMenu()}
+function vToday(){return vComing()+vTank()+vPulse()+vCountdown(true)+vCdHome()+vOwHome()+vStickies()+vDrop()+vOnThisDay()+vLoveTip()+vCollection()+vCounter()+vTodayCore()+vMenu()}
 function vTodayCore(){
  const id=ME(),o=partner(),q=todayQ(),mine=ansOf(id,q),c=QC[q],mood=dayOf(id).mood,tm=o?dayOf(o).mood:null;
  const left=ALLQ.filter(x=>!ansOf(id,x)).length,dcount=Object.values(allAns(id)).filter(r=>r&&r.d&&isStr(r.a)).length;
@@ -768,7 +786,7 @@ function vTodayCore(){
   <h2 style="font-size:clamp(26px,5vw,40px);margin:8px 0 16px">${esc(QT[q])}</h2>
   ${waitNote()}<textarea id="dq" maxlength="2000" placeholder="Your answer">${esc(mine?mine.a:"")}</textarea>
   <div class="row"><button class="btn" data-act="dq">${mine?"Update answer":"Save answer"}</button><span class="muted">${mine?"+10 pts earned":"Worth 10 pts"}</span></div>${reveal(q)}
-  <p class="love hand" style="margin:18px 0 0">A new question unlocks every day. You've answered ${dcount} so far.</p></article>
+  ${o?qStreakLine():""}<p class="love hand" style="margin:18px 0 0">A new question unlocks every day. You've answered ${dcount} so far.</p></article>
  <article class="ch"><header><span class="num">Check-in</span><h2>How do you feel about being exes today?</h2></header>
   <p class="intro">Pick the one that fits. It shows up on your mood graph in the Diary.</p>${emoGrid("mood",mood)}
   ${o?`<div class="them row" style="margin-top:14px">${tm&&EMO_MAP[tm]?moodPic(tm,52):""}<div><b>${esc(nick(o))} is feeling</b><span>${tm?esc(tm):"…they haven't checked in yet"}</span></div></div>`:""}</article>
@@ -1114,7 +1132,7 @@ function saveWeek(kind,hid,v){
 }
 
 /* ---------- shared lists: story, dates, letters, talks, check-ins, bucket list ---------- */
-const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm"];
+const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm","cd","jp","ij"];
 const L=(c,id)=>(S[c]||{})[id]||{};
 const both=()=>[ME(),partner()].filter(Boolean);
 const parseD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s||""));return m?new Date(+m[1],+m[2]-1,+m[3]):null};
@@ -1126,7 +1144,9 @@ const plural=(n,w)=>n+" "+w+(n===1?"":"s");
 function touch(){if(!dayOf(ME()).u)saveDay({v:1})}
 async function addDoc(c,rec){
  const id=ME();ensure(id);let did="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- if(db&&me){try{const ref=await db.collection("p/"+me+"/"+c).add(rec);did=ref.id}catch(e){toast(errMsg(e));return null}}
+ if(db&&me){const w=db.doc("p/"+me+"/"+c+"/"+did).set(rec);
+  if(navigator.onLine===false)w.catch(e=>toast(errMsg(e))); // queued until the connection is back
+  else{try{await w}catch(e){toast(errMsg(e));return null}}}
  S[c][id][did]=rec;touch();render();return did;
 }
 function setDoc(c,did,rec){
@@ -1389,7 +1409,7 @@ function vBucket(){
   <p class="intro">Add anything, big or small. Tick it off with a photo when you've done it. 10 points each.</p>
   <div class="row" style="margin-top:0"><input class="in" id="bkIn" maxlength="120" placeholder="e.g. Hit Diamond as a duo" style="flex:1;min-width:200px"><button class="btn" data-act="bkadd">Add</button></div>
   <p class="muted">${n} of ${items.length} done</p>
-  <div style="margin-top:8px">${items.length?items.map(x=>{const d=doneBy(x.k),dr=d&&d[1],myd=L("bd",id)[x.k];return `<div class="bk ${d?"done":""}"><div><b>${esc(x.text)}</b><small>Added by ${esc(nick(x.who))}${d?` · done ${esc(fmtT(+dr.t))}`:""}</small>${d&&okImg(dr.img)?`<img src="${dr.img}" alt="" loading="lazy">`:""}</div>
+  <div style="margin-top:8px">${items.length?items.map(x=>{const d=doneBy(x.k),dr=d&&d[1],myd=L("bd",id)[x.k];return `<div class="bk ${d?"done":""} ${bkPop===x.k?"pop":""}"><div><b>${esc(x.text)}</b><small>Added by ${esc(nick(x.who))}${d?` · done ${esc(fmtT(+dr.t))}`:""}</small>${d&&okImg(dr.img)?`<img src="${dr.img}" alt="" loading="lazy">`:""}</div>
    <div class="row" style="margin-top:6px">${d?(myd?`<button class="chip" data-act="bkundo" data-k="${esc(x.k)}">Undo</button>`:""):`<label class="chip" style="display:inline-flex;align-items:center">Done + photo<input type="file" accept="image/*" hidden data-bk="${esc(x.k)}"></label><button class="chip" data-act="bkdone" data-k="${esc(x.k)}">Done</button>`}${x.who===id?`<button class="chip" data-act="bkdel" data-k="${esc(x.k)}">${delArm===x.k?"Sure?":"Delete"}</button>`:""}</div></div>`}).join(""):`<p class="muted">Nothing yet. What's the first thing you want to do together?</p>`}</div></article>`;
 }
 
@@ -1509,8 +1529,8 @@ async function act(b,ok){
  if(a==="rpsave"){const k=b.dataset.k;if(!okId(k))return;const t=val("rp-"+k).slice(0,1000);if(!t){toast("Write a reply first.");return}b.blur();setDoc("rp",k,{text:t,t:Date.now()});toast("Reply saved");return}
  if(a==="tdone"){const k=b.dataset.k,x=L("tk",ME())[k];if(x){setDoc("tk",k,{...x,done:true});toast("Glad you sorted it")}return}
  if(a==="bkadd"){const t=val("bkIn").slice(0,120);if(!t){toast("Write something first.");return}await addDoc("bk",{text:t,t:Date.now()});return}
- if(a==="bkdone"){if(okId(b.dataset.k)){setDoc("bd",b.dataset.k,{t:Date.now()});touch();toast("Ticked off! +10")}return}
- if(a==="bkundo"){if(okId(b.dataset.k))delDoc("bd",b.dataset.k);return}
+ if(a==="bkdone"){if(okId(b.dataset.k))bkTick(b.dataset.k,"");return}
+ if(a==="bkundo"){const k=b.dataset.k;if(!okId(k))return;const r=L("bd",ME())[k];if(r&&okId(r.st)&&L("st",ME())[r.st])await delDoc("st",r.st);delDoc("bd",k);return}
  if(a==="psave"){const n=val("renIn").slice(0,24);if(!n){toast("Pick a name first.");return}const pB=val("pB"),pL=val("pL");savePlayer({nick:n,bday:okDate(pB)?pB:null,love:LOVE.includes(pL)?pL:null,agent:val("pA").slice(0,30),song:val("pS").slice(0,60),about:val("pX").slice(0,300)});toast("Profile saved");return}
  if(a==="pin"){changePin();return}
  if(a==="lockme"){lstate=lockHash?"enter":"create";showLock();return}
@@ -1540,7 +1560,7 @@ async function act(b,ok){
  if(a==="locoff"){savePlayer({loc:null});toast("Stopped sharing your location");return}
  if(a==="notif"){notifToggle();return}
  if(a==="wxopen"){wxOpen=!wxOpen;render();return}
- if(a==="wxset"){wxOpen=false;savePlayer({wx:{k:b.dataset.k,t:Date.now()}});return}
+ if(a==="wxset"){wxOpen=false;savePlayer({wx:{k:b.dataset.k,t:Date.now()}});if(WX.some(x=>x[0]===b.dataset.k))saveDay({wx:b.dataset.k});return}
  if(a==="needopen"){needOpen=!needOpen;render();return}
  if(a==="needset"){needOpen=false;const n=NEEDS.find(x=>x[0]===b.dataset.k);if(!n)return;zSet("need",{k:n[0],t:Date.now()});touch();toast("Sent. "+(partner()?nick(partner()):"They")+" will see it");return}
  if(a==="needclr"){zSet("need",{k:"",t:0});return}
@@ -1581,8 +1601,18 @@ async function act(b,ok){
  if(a==="vptick"){const k=b.dataset.k;if(!okId(k))return;if(L("vpd",ME())[k])delDoc("vpd",k);else if(!both().some(p=>L("vpd",p)[k])){setDoc("vpd",k,{t:Date.now()});buzz(10)}return}
  if(a==="vpdel"){if(okId(b.dataset.k))await delDoc("vp",b.dataset.k);return}
  if(["sndel","dmdel","cpdel","wldel","fudel"].includes(a)){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc({sndel:"sn",dmdel:"dm",cpdel:"cp",wldel:"wl",fudel:"fu"}[a],k);return}
+ if(a==="cdadd"){const t=val("cdT").slice(0,60),d=val("cdD"),pin=!!$("cdP")?.checked;if(!t||!okDate(d)){toast("Add a name and a date.");return}
+  if(pin&&cdPinned(ME()).length>=3){toast("You can pin 3 at most. Unpin one first.");return}
+  if(await addDoc("cd",{title:t,d,yr:!!$("cdY")?.checked,pin,t:Date.now()}))toast(pin?"Countdown pinned to Home ⏳":"Countdown added");return}
+ if(a==="cdpin"){const k=b.dataset.k,x=L("cd",ME())[k];if(!okId(k)||!x)return;if(!x.pin&&cdPinned(ME()).length>=3){toast("You can pin 3 at most. Unpin one first.");return}setDoc("cd",k,{...x,pin:!x.pin});return}
+ if(a==="cddel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("cd",k);return}
+ if(a==="jpsave"){const t=val("jpX").slice(0,3000);if(!t){toast("Write a little first.");return}const k=jpKey(),old=L("jp",ME())[k]||{};setDoc("jp",k,{text:t,t:old.t||Date.now(),e:Date.now(),w:jpWeek()});touch();toast(old.t?"Updated":"Saved. +5");return}
+ if(a==="ijadd"){const w=val("ijW").slice(0,40),m=val("ijM").slice(0,300);if(!w||!m){toast("Add the joke and what it means.");return}if(await addDoc("ij",{w,m,since:val("ijS").slice(0,60),t:Date.now()}))toast("Added to your dictionary 📖");return}
+ if(a==="ijdel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("ij",k);return}
+ if(a==="mcnav"){const [y,m]=mcM;const d=new Date(y,m+(+b.dataset.n),1);mcM=[d.getFullYear(),d.getMonth()];render();return}
+ if(a==="dmmvp"){dmMvp=b.dataset.k;document.querySelectorAll("#dmMv .chip").forEach(c=>c.classList.toggle("on",c===b));return}
  if(a==="dmres"){dmR=b.dataset.k;document.querySelectorAll("#dmRes .chip").forEach(c=>c.classList.toggle("on",c===b));return}
- if(a==="dmadd"){const r=dmR;const ok=await addDoc("dm",{res:r,map:val("dmMap").slice(0,20),sc:val("dmSc").slice(0,9),a1:val("dmA1").slice(0,20),a2:val("dmA2").slice(0,20),note:val("dmN").slice(0,140),d:dstr(),t:Date.now()});if(ok)toast(r==="W"?"GG! Logged 🏆":"Logged. Next one's ours");return}
+ if(a==="dmadd"){const r=dmR;const ok=await addDoc("dm",{res:r,map:val("dmMap").slice(0,20),sc:val("dmSc").slice(0,9),a1:val("dmA1").slice(0,20),a2:val("dmA2").slice(0,20),note:val("dmN").slice(0,140),mvp:dmMvp,d:dstr(),t:Date.now()});dmMvp="";if(ok)toast(r==="W"?"GG! Logged 🏆":"Logged. Next one's ours");return}
  if(a==="aotd"){saveDay({aotd:true});toast("Respect 🫡");return}
  if(a==="cppre"){const el=$("cpIn");if(el){el.value=b.dataset.t||"";el.focus()}return}
  if(a==="cpadd"){const t=val("cpIn").slice(0,80);if(!t){toast("Pick or write a coupon.");return}const ok=await addDoc("cp",{text:t,t:Date.now()});if(ok)toast("Coupon made 🎟️");return}
@@ -1628,7 +1658,7 @@ async function act(b,ok){
  if(a==="gredo"){qFlash=null;guideAns={};saveGuide();render();window.scrollTo({top:$("view").offsetTop-60,behavior:"smooth"});return}
 }
 $("view").addEventListener("change",e=>{const tg=e.target;
- if(tg.dataset&&tg.dataset.bk){const k=tg.dataset.bk;if(!okId(k))return;pickPhoto(tg).then(img=>{if(img===null)return;const rec={t:Date.now()};if(img)rec.img=img;setDoc("bd",k,rec);touch();toast("Ticked off! +10")});return}
+ if(tg.dataset&&tg.dataset.bk){const k=tg.dataset.bk;if(!okId(k))return;pickPhoto(tg).then(img=>{if(img===null)return;bkTick(k,img)});return}
  if(tg.id==="pP"){pickPhoto(tg,360,60000).then(img=>{if(img){savePlayer({photo:img});toast("Photo updated")}});return}
  if(tg.id==="stP"){const n=$("stPn");if(n)n.textContent=tg.files&&tg.files[0]?tg.files[0].name:"";return}
 if(e.target.id==="aviewSel"){ansView=e.target.value;e.target.blur();render();return}if(e.target.dataset&&e.target.dataset.spot){const k=e.target.dataset.spot;if(e.target.checked)spots[k]=true;else delete spots[k];saveGuide();render();return}if(e.target.id==="pfile"){const f=e.target.files&&e.target.files[0];e.target.value="";addPhoto(f)}});
@@ -1978,6 +2008,9 @@ function feed(){const o=partner();if(!o)return [];const it=[],add=(t,txt,href)=>
  Object.values(L("wl",o)).forEach(x=>x&&add(x.t,"added something to their wishlist","wish"));
  Object.values(L("fu",o)).forEach(x=>x&&add(x.t,"pinned something to your future board","wish"));
  Object.values(L("dm",o)).forEach(x=>x&&add(x.t,"logged a duo game","val"));
+ Object.values(L("cd",o)).forEach(x=>x&&isStr(x.title)&&add(x.t,`started a countdown to “${x.title}”`,"dates"));
+ Object.values(L("ij",o)).forEach(x=>x&&isStr(x.w)&&add(x.t,`added “${x.w}” to your inside jokes`,"close"));
+ Object.values(L("jp",o)).forEach(x=>x&&add(x.t,"wrote this week's journal entry","diary"));
  Object.values(L("hn",o)).forEach(x=>x&&add(x.t,"hid a secret note in a jellyfish 👀","today"));
  ["gm","gn"].forEach(k=>{const t=+dayOf(o)[k];if(t)add(t,k==="gm"?"said good morning ☀️":"said goodnight 🌙","today")});
  Object.values(L("ap",o)).forEach(x=>x&&add(x.t,"sent you an apology","talk"));
@@ -2278,7 +2311,7 @@ function vOnThisDay(){const x=onThisDay();if(!x)return "";const t=todayD(),d=par
 /* ---------- Valorant: duo log and agent of the day ---------- */
 const AGENTS=["Astra","Breach","Brimstone","Chamber","Clove","Cypher","Deadlock","Fade","Gekko","Harbor","Iso","Jett","KAY/O","Killjoy","Neon","Omen","Phoenix","Raze","Reyna","Sage","Skye","Sova","Tejo","Viper","Vyse","Waylay","Yoru"];
 const MAPS=["Abyss","Ascent","Bind","Breeze","Corrode","Fracture","Haven","Icebox","Lotus","Pearl","Split","Sunset"];
-let dmR="W";
+let dmR="W",dmMvp="";
 function aotd(p){let h=7;for(const c of p+"|"+dstr())h=(h*31+c.charCodeAt(0))>>>0;return AGENTS[h%AGENTS.length]}
 function vAgent(){const id=ME(),o=partner(),row=p=>`<div class="tile"><b style="font-size:clamp(22px,5vw,30px)">${esc(aotd(p))}</b><span>${p===id?"Yours":esc(nick(p))+"'s"}${dayOf(p).aotd?" · done ✓":""}</span></div>`;
  return `<article class="ch"><header><span class="num">Agent of the day</span><h2>Today's dare</h2></header><p class="intro">Play one game as the agent you got. New agents every day.</p>
@@ -2288,16 +2321,95 @@ function vDuo(){const id=ME(),o=partner(),g=duoGames(),w=g.filter(x=>x.res==="W"
  const mp={};g.forEach(x=>{if(isStr(x.map)&&x.map){const m=mp[x.map]=mp[x.map]||{n:0,w:0};m.n++;if(x.res==="W")m.w++}});
  const best=Object.entries(mp).sort((a,b)=>(b[1].n>=2)-(a[1].n>=2)||b[1].w/b[1].n-a[1].w/a[1].n||b[1].n-a[1].n)[0];
  const agentOf=p=>{const c={};g.forEach(x=>{const a=x.who===p?x.a1:x.a2;if(isStr(a)&&a)c[a]=(c[a]||0)+1});const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?t[0]+" ("+t[1]+")":"–"};
- const tiles=[[g.length,"games together"],[g.length?Math.round(w/Math.max(1,w+l)*100)+"%":"–","duo win rate ("+w+"W "+l+"L)"],[best?esc(best[0]):"–","best map"],[esc(agentOf(id)),"your most played"]];if(o)tiles.push([esc(agentOf(o)),esc(nick(o))+"'s most played"]);
+ const mv=p=>g.filter(x=>(x.mvp==="1"&&x.who===p)||(x.mvp==="2"&&x.who!==p)).length;let ws=0;for(const x of g){if(x.res==="W")ws++;else break}
+ const tiles=[[g.length,"games together"],[ws?ws+" 🔥":"0","win streak right now"],[g.length?Math.round(w/Math.max(1,w+l)*100)+"%":"–","duo win rate ("+w+"W "+l+"L)"],[best?esc(best[0]):"–","best map"],[esc(agentOf(id)),"your most played"]];if(o)tiles.push([esc(agentOf(o)),esc(nick(o))+"'s most played"]);tiles.push([mv(id)+(o?" · "+mv(o):""),"MVPs: you"+(o?" · "+esc(nick(o)):"")]);
+ const badge=best&&best[1].n>=3&&best[1].w/best[1].n>=.5?`<p class="dbadge">🏅 Best map together: <b>${esc(best[0])}</b> · ${best[1].w} wins from ${best[1].n} games</p>`:"";
  return `<article class="ch"><header><span class="num">Duo log</span><h2>Our games together</h2></header>
   <div class="tiles">${tiles.map(([n,l])=>`<div class="tile"><b style="font-size:clamp(20px,5vw,30px)">${n}</b><span>${l}</span></div>`).join("")}</div>
-  <h3 class="grp" style="margin-top:18px">Log a game</h3><div class="chips" id="dmRes">${[["W","Win"],["L","Loss"],["D","Draw"]].map(([k,l])=>`<button class="chip ${dmR===k?"on":""}" data-act="dmres" data-k="${k}">${l}</button>`).join("")}</div>
+  ${badge}<h3 class="grp" style="margin-top:18px">Log a game</h3><div class="chips" id="dmRes">${[["W","Win"],["L","Loss"],["D","Draw"]].map(([k,l])=>`<button class="chip ${dmR===k?"on":""}" data-act="dmres" data-k="${k}">${l}</button>`).join("")}</div>
   <div class="form2" style="margin-top:8px"><label>Map<input class="in" id="dmMap" list="dlMaps" maxlength="20"></label><label>Score<input class="in" id="dmSc" maxlength="9" placeholder="13-9"></label></div>
   <div class="form2"><label>Your agent<input class="in" id="dmA1" list="dlAg" maxlength="20"></label><label>${o?esc(nick(o))+"'s agent":"Their agent"}<input class="in" id="dmA2" list="dlAg" maxlength="20"></label></div>
+  <p class="muted" style="margin:10px 0 4px">Match MVP</p><div class="chips" id="dmMv">${[["","Nobody"],["1","Me"],["2",o?esc(nick(o)):"Them"]].map(([k,l])=>`<button class="chip ${dmMvp===k?"on":""}" data-act="dmmvp" data-k="${k}">${l}</button>`).join("")}</div>
   <label class="lbl">Best moment (optional)<input class="in" id="dmN" maxlength="140" placeholder="e.g. 1v3 clutch on B site"></label>
   <datalist id="dlMaps">${MAPS.map(m=>`<option value="${m}">`).join("")}</datalist><datalist id="dlAg">${AGENTS.map(m=>`<option value="${esc(m)}">`).join("")}</datalist>
   <div class="row"><button class="btn" data-act="dmadd">Log game</button></div>
-  ${g.length?`<div style="margin-top:14px">${g.slice(0,12).map(x=>{const a=x.who===id?[x.a1,x.a2]:[x.a2,x.a1];return `<div class="dmr"><span class="res r${x.res}">${x.res}</span><div><b>${esc(isStr(x.map)&&x.map?x.map:"Unknown map")}${isStr(x.sc)&&x.sc?" · "+esc(x.sc):""}</b><small>${esc(fmtD(x.d))} · you: ${esc(a[0]||"?")} · ${o?esc(nick(o)):"them"}: ${esc(a[1]||"?")}</small>${isStr(x.note)&&x.note?`<small>⭐ ${esc(x.note)}</small>`:""}</div>${x.who===id?`<button class="x" data-act="dmdel" data-k="${esc(x.k)}" aria-label="Delete game">${delArm===x.k?"Sure?":"✕"}</button>`:""}</div>`}).join("")}</div>`:""}</article>`}
+  ${g.length?`<div style="margin-top:14px">${g.slice(0,12).map(x=>{const a=x.who===id?[x.a1,x.a2]:[x.a2,x.a1];return `<div class="dmr"><span class="res r${x.res}">${x.res}</span><div><b>${esc(isStr(x.map)&&x.map?x.map:"Unknown map")}${isStr(x.sc)&&x.sc?" · "+esc(x.sc):""}</b><small>${esc(fmtD(x.d))} · you: ${esc(a[0]||"?")} · ${o?esc(nick(o)):"them"}: ${esc(a[1]||"?")}</small>${x.mvp==="1"||x.mvp==="2"?`<small>👑 MVP: ${esc((x.mvp==="1")===(x.who===id)?"you":(o?nick(o):"them"))}</small>`:""}${isStr(x.note)&&x.note?`<small>⭐ ${esc(x.note)}</small>`:""}</div>${x.who===id?`<button class="x" data-act="dmdel" data-k="${esc(x.k)}" aria-label="Delete game">${delArm===x.k?"Sure?":"✕"}</button>`:""}</div>`}).join("")}</div>`:""}</article>`}
+
+/* ---------- countdowns ---------- */
+const cdNext=x=>nextOccur(x.d,!!x.yr);
+const cdPinned=p=>Object.entries(L("cd",p)).filter(([k,x])=>x&&x.pin&&isStr(x.title)&&okDate(x.d));
+function cdAll(){const t=todayD(),out=[];both().forEach(p=>Object.entries(L("cd",p)).forEach(([k,x])=>{if(x&&isStr(x.title)&&okDate(x.d)){const n=cdNext(x);out.push({...x,k,who:p,n:dayDiff(t,n)})}}));return out.sort((a,b)=>(a.n<0)-(b.n<0)||(a.n<0?b.n-a.n:a.n-b.n))}
+const cdLbl=n=>n===0?"Today!":n<0?plural(-n,"day")+" ago":n===1?"Tomorrow":plural(n,"day");
+function vCdHome(){const l=cdAll().filter(x=>x.pin&&x.n>=0).slice(0,3);if(!l.length)return "";
+ return `<article class="ch"><div class="cdw">${l.map(x=>`<a class="cdt" href="#dates"><b>${x.n===0?"🎉":x.n}</b><span>${x.n===0?"Today":x.n===1?"day to go":"days to go"}</span><i>${esc(x.title)}</i></a>`).join("")}</div></article>`}
+function vCdManage(){const id=ME(),l=cdAll();
+ return `<article class="ch"><header><span class="num">Countdowns</span><h2>Counting down to…</h2></header>
+  <p class="intro">Add anything you're looking forward to. Pinned ones show on Home (you can each pin 3).</p>
+  <div class="form2"><label>What<input class="in" id="cdT" maxlength="60" placeholder="e.g. Your birthday"></label><label>Date<input class="in" type="date" id="cdD"></label></div>
+  <div class="row" style="margin-top:6px"><label class="chk"><input type="checkbox" id="cdY"> Every year</label><label class="chk"><input type="checkbox" id="cdP" checked> Pin to Home</label><button class="btn" data-act="cdadd">Add countdown</button></div>
+  ${l.length?`<div style="margin-top:12px">${l.map(x=>`<div class="dmr ${x.n<0?"past":""}"><span class="res cdn">${x.n<0?"✓":x.n===0?"🎉":x.n}</span><div><b>${esc(x.title)}${x.pin?" 📌":""}</b><small>${esc(fmtD(ymd(cdNext(x))))}${x.yr?" · every year":""} · ${cdLbl(x.n)} · added by ${esc(nick(x.who))}</small></div>${x.who===id?`<button class="chip" data-act="cdpin" data-k="${esc(x.k)}">${x.pin?"Unpin":"Pin"}</button><button class="x" data-act="cddel" data-k="${esc(x.k)}" aria-label="Delete countdown">${delArm===x.k?"Sure?":"✕"}</button>`:""}</div>`).join("")}</div>`:""}</article>`}
+
+/* ---------- question-of-the-day streak ---------- */
+function qDays(p){const s=new Set();Object.values(allAns(p)).forEach(r=>{if(r&&r.d&&isStr(r.a))s.add(r.d)});return s}
+function qStreak(){const o=partner();if(!o)return {n:0,best:0,both:false};const A=qDays(ME()),B=qDays(o),t=dstr(),bothT=A.has(t)&&B.has(t);
+ let i=bothT?0:1,n=0;while(A.has(dstr(i))&&B.has(dstr(i))){n++;i++}
+ const ds=[...A].filter(d=>B.has(d)).sort();let best=0,run=0,prev=null;ds.forEach(d=>{const x=parseD(d);run=prev&&dayDiff(prev,x)===1?run+1:1;best=Math.max(best,run);prev=x});
+ return {n,best,both:bothT,me:A.has(t),them:B.has(t)}}
+function qStreakLine(){const s=qStreak(),o=partner();
+ const hint=s.both?"You both answered today 💞":s.me?`Waiting for ${esc(nick(o))} to keep it going`:s.them?`${esc(nick(o))} answered. Your turn to keep it going`:s.n?"Answer today to keep it going":"Both answer today to start a streak";
+ return `<p class="qstreak"><b>🔥 ${plural(s.n,"day")}</b> question streak${s.best>s.n?` · best ${s.best}`:""}<span>${hint}</span></p>`}
+
+/* ---------- open-when nudge on Home ---------- */
+function vOwHome(){const o=partner();if(!o)return "";const n=Object.entries(L("l",o)).filter(([k,x])=>x&&x.kind==="w"&&!L("lo",ME())[k]).length;if(!n)return "";
+ return `<article class="ch owh"><a href="#letters">💌 <b>${plural(n,"open-when letter")}</b> from ${esc(nick(o))} ${n===1?"is":"are"} waiting. Open one when the moment fits.</a></article>`}
+
+/* ---------- bucket list tick-off ---------- */
+let bkPop=null;
+function bkText(k){for(const p of both()){const x=L("bk",p)[k];if(x&&isStr(x.text))return x.text}return ""}
+async function bkTick(k,img){const text=bkText(k);bkPop=k;setTimeout(()=>{if(bkPop===k){bkPop=null;soon()}},1400);sfx("bubble");
+ const rec={t:Date.now()};if(img)rec.img=img;
+ if(text){const st={d:dstr(),title:("Ticked off: "+text).slice(0,80),text:"Another one off our bucket list.",kind:"g",c:Date.now()};if(img)st.img=img;const sid=await addDoc("st",st);if(sid)rec.st=sid}
+ setDoc("bd",k,rec);touch();toast("Ticked off! +10 · added to your story")}
+
+/* ---------- mood calendar ---------- */
+let mcM=(()=>{const d=new Date();return [d.getFullYear(),d.getMonth()]})();
+const mcCol=v=>v==null?"":v<=-1.25?"#6f86c6":v<=-.25?"#a8b8e0":v<.75?"#e9d9a8":v<1.5?"#f3a9bb":"#e8596a";
+function vMoodCal(){const id=ME(),o=partner(),[y,m]=mcM,first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7,t=dstr();
+ const wxE=k=>(WX.find(x=>x[0]===k)||[])[1]||"";let cells="";for(let i=0;i<lead;i++)cells+=`<i></i>`;
+ for(let d=1;d<=days;d++){const ds=ymd(new Date(y,m,d)),a=moodOn(id,ds),b=o?moodOn(o,ds):null,w=wxE(((S.days[id]||{})[ds]||{}).wx);
+  const tip=[a?nick(id)+": "+a.names.join(", "):"",b?nick(o)+": "+b.names.join(", "):""].filter(Boolean).join(" · ");
+  cells+=`<div class="mcd ${ds===t?"today":""} ${ds>t?"fut":""}" title="${esc(fmtD(ds)+(tip?" · "+tip:""))}"><span>${d}</span>${w?`<em>${w}</em>`:""}<div class="mcb"><u style="background:${mcCol(a&&a.v)}"></u>${o?`<u style="background:${mcCol(b&&b.v)}"></u>`:""}</div></div>`}
+ const label=first.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ return `<article class="ch"><header><span class="num">Mood calendar</span><h2>Our month in feelings</h2></header>
+  <p class="intro">Each day shows ${o?"two bars: yours on the left, "+esc(nick(o))+"'s on the right":"your mood"}. Your mood weather shows as a little icon.</p>
+  <div class="mchd"><button class="chip" data-act="mcnav" data-n="-1" aria-label="Previous month">‹</button><b>${esc(label)}</b><button class="chip" data-act="mcnav" data-n="1" aria-label="Next month">›</button></div>
+  <div class="mcg">${["M","T","W","T","F","S","S"].map(x=>`<b>${x}</b>`).join("")}${cells}</div>
+  <div class="legend" style="margin-top:10px">${[[-2,"Low"],[-.5,"Meh"],[0,"Okay"],[1,"Good"],[2,"Great"]].map(([v,l])=>`<span><i class="mcsw" style="background:${mcCol(v)}"></i>${l}</span>`).join("")}</div></article>`}
+
+/* ---------- weekly journal ---------- */
+const JPQ=["What made you smile this week?","What's something you didn't say this week but wanted to?","When did you think about us this week?","What are you proud of this week?","What was the hardest moment of your week?","What's one thing you want more of next week?","Describe your week as a Valorant match.","What's a small thing the other person did that mattered?","What's been on your mind before you fall asleep?","Something you learned about yourself this week.","If we could spend one day together this week, what would we do?","What's one fear you're carrying right now?","A song that fits your week, and why.","What do you miss most about us?","What's something you're looking forward to?","What would you tell the version of you from a year ago?","Where do you hope we are in six months?","What made you feel loved or cared for this week?","What's something you forgave this week (yourself counts)?","What are you grateful for right now?","What's a memory of us that popped into your head?","What did you need this week that you didn't get?","What's one thing you'd change about how we talk?","Write a little letter to future us."];
+const jpWeek=()=>Math.floor((dnum()+3)/7);const jpKey=(w=jpWeek())=>"w"+w;const jpQ=w=>JPQ[w%JPQ.length];
+const jpWeekLabel=w=>{const d=new Date((w*7-3)*864e5);return "Week of "+new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()).toLocaleDateString(undefined,{day:"numeric",month:"short"})};
+function vJournal(){const id=ME(),o=partner(),w=jpWeek(),k=jpKey(w),mine=L("jp",id)[k],th=o?L("jp",o)[k]:null;
+ const keys=new Set();both().forEach(p=>Object.keys(L("jp",p)).forEach(x=>{if(/^w\d+$/.test(x)&&x!==k)keys.add(x)}));
+ const past=[...keys].sort((a,b)=>+b.slice(1)-+a.slice(1)).slice(0,12);
+ const ent=(p,x)=>x&&isStr(x.text)?`<div class="them"><b>${esc(nick(p))}</b><span>${esc(x.text)}</span></div>`:`<p class="muted">${esc(nick(p))} didn't write this one.</p>`;
+ return `<article class="ch"><header><span class="num">Weekly journal · ${esc(jpWeekLabel(w))}</span></header>
+  <h2 style="font-size:clamp(22px,4.5vw,32px);margin:8px 0 14px">${esc(jpQ(w))}</h2>
+  <textarea id="jpX" maxlength="3000" placeholder="Write a paragraph or two">${esc(mine&&isStr(mine.text)?mine.text:"")}</textarea>
+  <div class="row"><button class="btn" data-act="jpsave">${mine?"Update entry":"Save entry"}</button><span class="muted">${mine?"+5 pts earned":"Worth 5 pts"} · a new prompt every Monday</span></div>
+  ${o?(mine?(th&&isStr(th.text)?`<div class="them"><b>${esc(nick(o))} wrote</b><span>${esc(th.text)}</span></div>`:`<p class="muted">Waiting for ${esc(nick(o))} to write theirs…</p>`):(th?`<p class="muted">${esc(nick(o))} already wrote theirs. Write yours to read it.</p>`:"")):""}</article>
+ ${past.length?`<article class="ch"><header><span class="num">Past weeks</span><h2>Side by side</h2></header>${past.map(x=>{const n=+x.slice(1);return `<details class="fcn" style="margin-top:12px"><summary>${esc(jpWeekLabel(n))}: ${esc(jpQ(n))}</summary><div class="jp2">${both().map(p=>ent(p,L("jp",p)[x])).join("")}</div></details>`}).join("")}</article>`:""}`}
+
+/* ---------- inside jokes ---------- */
+function vJokes(){const id=ME(),items=[];both().forEach(p=>Object.entries(L("ij",p)).forEach(([k,x])=>{if(x&&isStr(x.w)&&isStr(x.m))items.push({...x,k,who:p})}));
+ items.sort((a,b)=>a.w.toLowerCase().localeCompare(b.w.toLowerCase()));
+ return `<article class="ch"><header><span class="num">Inside jokes · ${items.length}</span><h2>Our dictionary</h2></header>
+  <p class="intro">The words, nicknames and jokes only you two get, and where they came from.</p>
+  <div class="form2"><label>Word or joke<input class="in" id="ijW" maxlength="40" placeholder="e.g. Hush"></label><label>Since when (optional)<input class="in" id="ijS" maxlength="60" placeholder="e.g. That Lotus game"></label></div>
+  <label class="lbl">What it means<textarea id="ijM" maxlength="300" style="min-height:70px" placeholder="What it means and how it started"></textarea></label>
+  <div class="row"><button class="btn" data-act="ijadd">Add to dictionary</button></div>
+  ${items.length?`<dl class="ijl">${items.map(x=>`<div><dt>${esc(x.w)}${x.who===id?`<button class="x" data-act="ijdel" data-k="${esc(x.k)}" aria-label="Delete">${delArm===x.k?"Sure?":"✕"}</button>`:""}</dt><dd>${esc(x.m)}<small>${isStr(x.since)?"Since: "+esc(x.since)+" · ":""}added by ${esc(nick(x.who))}</small></dd></div>`).join("")}</dl>`:""}</article>`}
 
 /* ---------- coupons, wishlist, future board ---------- */
 const COUP=["🤗 Free hug","🎬 You pick the movie","🏆 One argument win","🍕 I'm buying food","💆 A back massage","🎮 You pick my agent all night","📞 A two-hour call, no rushing","🍫 Your favourite snack, delivered"];
