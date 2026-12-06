@@ -1,6 +1,6 @@
 // Lets the app open fast and work offline. The page is always fetched fresh
 // when online, so updates show up on the next open.
-const CACHE = "exs-v3";
+const CACHE = "exs-v4";
 const CORE = ["./", "index.html", "config.js", "firebase.js", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
@@ -27,4 +27,16 @@ self.addEventListener("fetch", e => {
       return r;
     })));
   }
+});
+
+// Tapping a notification opens the app (or brings it to the front) on the right page.
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "./";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+    for (const c of list) {
+      if (c.url.split("#")[0] === url.split("#")[0] && "focus" in c) { c.navigate ? c.navigate(url).catch(() => {}) : null; return c.focus(); }
+    }
+    return self.clients.openWindow ? self.clients.openWindow(url) : null;
+  }));
 });

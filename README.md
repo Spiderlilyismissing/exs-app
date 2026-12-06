@@ -1,6 +1,6 @@
 # Exs Who Can't Stay Exs
 
-A private app for two people. It has flashcard questions, closure letters, date ideas, a shared story, and a training guide. Answers sync instantly between both phones. You can install it on a phone or laptop like a normal app.
+A private app for two people. It has flashcard questions, live play-together cards, a quiz, a spin wheel, voice notes, a shared playlist, letters, date ideas, a shared story, weekly contracts and a training guide. Answers sync instantly between both phones. You can install it on a phone or laptop like a normal app.
 
 It runs for free on two services:
 - **GitHub Pages** hosts the app.
@@ -60,6 +60,8 @@ You stay signed in. The PIN keeps the app private if someone picks up your phone
 - **Privacy:**
   - Closure letters, your PIN and your guide progress can only be read by you. The database rules enforce this.
   - Time capsule letters and "Where are we?" picks are hidden by the app until it's time. Someone who can read code could still find them in the database.
+- **Notifications:** turn them on in **Profile → Settings**. They arrive while the app is open or running in the background. Notifications when the app is fully closed would need Firebase's paid Blaze plan and a server function, so this app doesn't use them. Anything you missed shows in **Closer → What's new**.
+- **Voice notes and location:** voice notes are stored in the database (up to a minute each). Location is only shared if you tap **Share rough location**, and it's rounded to about 10 km.
 - **Forgot password:** tap **Forgot password?** on the sign-in screen.
 - **Someone else signs up:** they'll see a message that they're not on the list, and they can't read or save anything.
 
