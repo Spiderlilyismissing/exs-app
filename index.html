@@ -376,10 +376,40 @@ input[type=date].in{min-height:48px}
 .cell.l1{background:color-mix(in srgb,var(--acc) 40%,var(--line))}.cell.l2{background:var(--acc)}
 .cell i{position:absolute;right:-4px;bottom:-4px;width:12px;height:12px;border-radius:50%;background:var(--s2);border:2px solid var(--card)}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 50px}
+.gmrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.gmb{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:12px 8px;text-align:center}.gmb b{display:block;font-size:16px}.gmb small{color:var(--soft);font-size:12.5px}
+.gmb.now{border-color:var(--acc)}.gmb.done{background:var(--note);border-color:transparent}
+.drop{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.dpf{background:#fff;padding:8px 8px 4px;border-radius:4px;box-shadow:0 6px 16px #0003;transform:rotate(-1.5deg);color:#2b1631;text-align:center}.dpf+.dpf{transform:rotate(1.5deg)}
+.dpf img,.dpadd,.dplock{display:flex;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}.dpf small{display:block;font-family:Caveat,cursive;font-size:20px}
+.dpadd,.dplock{flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#f6e8f0;font-size:34px;cursor:pointer;text-align:center;padding:8px}.dpadd span,.dplock span{font-size:13px;font-weight:800;color:#7a5a80}
+.dplock{background:repeating-linear-gradient(45deg,#f3dbe6,#f3dbe6 10px,#fbeef2 10px,#fbeef2 20px);cursor:default}.dplock.wait{background:#f6eef2}
+.dppast{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.dppast>div{flex:none;text-align:center}.dppast span{display:flex}.dppast img{width:58px;height:58px;object-fit:cover}.dppast img:first-child{border-radius:10px 0 0 10px}.dppast img:last-child{border-radius:0 10px 10px 0}.dppast small{color:var(--soft);font-size:12px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:14px}
+.sticky{position:relative;color:#3a2a1a;padding:14px 12px 10px;min-height:120px;box-shadow:0 8px 14px -8px #0007;border-radius:2px 2px 12px 2px}.sticky::before{content:"";position:absolute;top:-8px;left:50%;width:46px;height:16px;transform:translateX(-50%) rotate(-3deg);background:#ffffff99;box-shadow:0 1px 3px #0002}
+.sticky p{margin:0 0 6px;font-family:Caveat,cursive;font-size:22px;line-height:1.15;overflow-wrap:anywhere}.sticky small{display:block;font-size:12px;opacity:.75}.sticky .chip{margin-top:6px;background:#fff;color:#7a1f3d}.sticky.seen{opacity:.75}
+.x{border:0;background:#0000;color:var(--soft);font-size:13px;font-weight:800;padding:4px 6px}.sticky .x{position:absolute;top:2px;right:2px;color:#3a2a1a}
+.countdown{text-align:center}.cdbig b{display:block;font-family:"Playfair Display",serif;font-size:clamp(64px,18vw,110px);line-height:1;color:var(--acc)}.cdbig span{color:var(--soft);font-weight:800}
+.plans{list-style:none;padding:0;margin:0;text-align:left}.plans li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.plans li span{flex:1}.plans li.done span{text-decoration:line-through;color:var(--soft)}
+.pk{width:26px;height:26px;border-radius:8px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font-weight:900;padding:0;flex:none}.plans li.done .pk{background:var(--acc);color:#fff}
+.otd img{width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin:10px 0 6px}.otd p{white-space:pre-wrap}.otd small{display:block;color:var(--soft)}
+.dmr{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.dmr>div{flex:1}.dmr small{display:block;color:var(--soft)}
+.res{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;font-weight:900;color:#fff;background:var(--soft)}.res.rW{background:#2fa36b}.res.rL{background:#ff4655}
+.coupon{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--note);border:2px dashed var(--acc);border-radius:16px;padding:14px 16px;margin:10px 0;position:relative}
+.coupon::before,.coupon::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--card);transform:translateY(-50%)}.coupon::before{left:-11px}.coupon::after{right:-11px}
+.coupon b{display:block;font-size:18px}.coupon small{color:var(--soft);font-weight:700}.coupon em{display:block;color:var(--acc);font-style:normal;font-weight:800;font-size:13px}.coupon.used{opacity:.6;border-style:solid}
+.wl{list-style:none;padding:0;margin:10px 0 0}.wl li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.wl em{color:var(--acc);font-style:normal;font-weight:800;font-size:13px}
+.corkb{background:linear-gradient(#d9b48a,#c99c6e);border-color:#b98a5c}.corkb .num{color:#5a3a1a}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:12px}
+.pin{position:relative;background:#fffdf8;color:#2b1631;padding:10px;border-radius:3px;box-shadow:0 8px 16px -8px #0009}.pin::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:#ff4655;box-shadow:inset -2px -2px 0 #0003;transform:translateX(-50%)}
+.pin img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}.pin p{margin:6px 0 2px;font-weight:700}.pin small{color:#8a7068}.pin .x{position:absolute;top:2px;right:2px}
+.hint{text-align:center;font-weight:800;color:var(--acc);margin:10px 0 0;animation:pop .6s ease-out}
+.homehero{position:relative;border-radius:20px;background-size:cover;background-position:center;min-height:190px;display:flex;align-items:flex-end;justify-content:center;margin:-4px -4px 14px;overflow:hidden;box-shadow:0 10px 24px -12px #0008}
+.homehero::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#2b1631cc)}.homehero .home-names{position:relative;color:#fff;margin:0 0 10px;text-shadow:0 2px 10px #0008}.homehero .home-names i{color:#ffd1de}
 .seg{display:flex;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:4px;margin-top:12px}
 .seg button{flex:1;border:0;background:none;color:var(--ink);font-weight:800;border-radius:999px;padding:10px 4px;font-size:clamp(12.5px,3.6vw,15px);white-space:nowrap}.seg button.on{background:var(--acc);color:#fff;box-shadow:0 4px 12px -4px var(--acc)}
 .calhd{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:center}.calhd h2{font-size:clamp(30px,7vw,42px);font-style:italic}.calhd small{color:var(--soft);font-weight:800;letter-spacing:.2em}
-.navb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--acc);font-size:26px;line-height:1}
+.calhd .navb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--acc);font-size:26px;line-height:1;padding:0}
 .calwd,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calwd{margin:16px 0 6px}.calwd span{text-align:center;font-size:12px;font-weight:800;color:var(--soft)}
 .cday{position:relative;aspect-ratio:1;border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:0;background-size:cover;background-position:center;overflow:hidden;transition:transform .15s}
 .cday:hover{transform:scale(1.06)}.cday.empty{background:none}.cday .n{position:absolute;top:4px;left:6px;font-weight:800;font-size:13px}
@@ -418,7 +448,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 50px
 .lq{font-size:clamp(22px,4.5vw,32px);margin:8px 0 14px;text-align:center}
 .yn{justify-content:center}.yn .btn{min-width:110px}
 .lock-in{text-align:center;font-size:20px;font-weight:800;margin:6px 0}
-.cd{font-family:"Playfair Display",serif;font-size:96px;line-height:1;text-align:center;color:var(--acc);animation:pop .8s ease-out infinite}
+.cd3{font-family:"Playfair Display",serif;font-size:96px;line-height:1;text-align:center;color:var(--acc);animation:pop .8s ease-out infinite}
 .lvres{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.lvres div{background:var(--note);border-radius:16px;padding:14px;text-align:center;animation:pop .5s ease-out}
 .lvres small{display:block;color:var(--soft);font-weight:700}.lvres b{font-size:32px;color:var(--ink)}.lvres.same div{background:var(--acc)}.lvres.same b,.lvres.same small{color:#fff}
 .qres{margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--note)}.qres.ok{outline:2px solid #2ecc71}
@@ -542,7 +572,7 @@ const GTOTAL=CH.reduce((a,c)=>a+c.q.length,0);
 const YES=["Correct! She'd be proud.","Yes! Gold star for you.","Perfect. Promotion incoming.","Look at you, learning!"];
 const NO=["Wrong. Very wrong.","Oh no. Oh no no no.","Detention.","Bold choice. Also wrong."];
 const TIERS=[[0,"Strangers Again"],[80,"Awkward Exes"],[200,"Texting Again"],[400,"Talking Stage"],[700,"Situationship"],[1100,"Spark Reignited"],[1600,"Almost Official"],[2400,"Endgame"]];
-const TABS=[["today","Today"],["deep","Get to know"],["val","Valorant"],["answers","Our answers"],["games","Games"],["play","Play together"],["close","Closer"],["dates","Dates & bucket list"],["story","Our story"],["letters","Letters"],["us","Check-in"],["talk","Work it out"],["diary","Diary"],["album","Album"],["guide","Training"],["grow","Growth"],["ranks","Ranks"],["me","Profile"]];
+const TABS=[["today","Today"],["deep","Get to know"],["val","Valorant"],["answers","Our answers"],["games","Games"],["play","Play together"],["close","Closer"],["wish","Coupons & wishes"],["dates","Dates & bucket list"],["story","Our story"],["letters","Letters"],["us","Check-in"],["talk","Work it out"],["diary","Diary"],["album","Album"],["guide","Training"],["grow","Growth"],["ranks","Ranks"],["me","Profile"]];
 const MATCH=["Opposites attract, right?","Hmm. Interesting.","Not bad at all.","Okay, that's a little cute.","Suspiciously in sync.","Same brain. Get back together."];
 
 const JAR={
@@ -647,7 +677,7 @@ function pts(id){
  for(const w of Object.values(S.wk[id]||{}))if(w&&w.h&&Object.keys(w.h).length)p+=15;
  for(const w of Object.values(S.fb[id]||{}))if(w&&w.h&&Object.keys(w.h).length)p+=10;
  p+=Object.keys(L("st",id)).length*5+Object.keys(L("l",id)).length*5+Object.keys(L("tk",id)).length*5+Object.keys(L("ck",id)).length*15+Object.keys(L("bd",id)).length*10;
- p+=Object.keys(L("gs",id)).length*2+Object.keys(L("tl",id)).length*5+Object.keys(L("tg",id)).length*2+Object.keys(L("vn",id)).length*5+Object.keys(L("song",id)).length*3;
+ p+=Object.keys(L("gs",id)).length*2+Object.keys(L("tl",id)).length*5+Object.keys(L("tg",id)).length*2+Object.keys(L("vn",id)).length*5+Object.keys(L("song",id)).length*3+Object.keys(L("dp",id)).length*5+Object.keys(L("dm",id)).length*3+Object.keys(L("fu",id)).length*3+Object.keys(L("cp",id)).length*2;
  {const c=S.players[id]?.cx;if(c&&typeof c==="object")p+=Object.keys(c).length*25}
  p+=(S.diary[id]||[]).length*5+(S.photos[id]||[]).length*5+Math.min(GTOTAL,+(S.players[id]?.guide)||0)*5;return p;
 }
@@ -676,7 +706,7 @@ function render(){
  renderBar();const v=$("view");
  if(mode==="loading"||(mode==="shared"&&!gotPlayers)){v.innerHTML=`<article class="ch"><p class="muted">Loading your world…</p></article>`;return}
  if(mode==="shared"&&me&&!S.players[me]){v.innerHTML=banner()+joinCard();return}
- const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vBucket(),story:vStory,val:vVal,play:vPlay,close:vClose,letters:vLetters,us:vUs,talk:vTalk,me:vMe,diary:vDiary,album:vAlbum,guide:vGuide,grow:vGrow,ranks:vRanks}[route]||vToday;
+ const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vBucket(),story:vStory,val:vVal,play:vPlay,close:vClose,wish:vWish,letters:vLetters,us:vUs,talk:vTalk,me:vMe,diary:vDiary,album:vAlbum,guide:vGuide,grow:vGrow,ranks:vRanks}[route]||vToday;
  v.innerHTML=banner()+f();
  if(route==="guide")guideUpdate();
  if(route==="diary")drawMood();
@@ -696,7 +726,7 @@ function reveal(q){
 }
 function emoGrid(act,sel){return `<div class="emos">${EMO.map(e=>`<button class="emo ${sel===e[0]?"on":""}" data-act="${act}" data-m="${esc(e[0])}" aria-pressed="${sel===e[0]}">${moodPic(e[0],56)}<span>${esc(e[0])}</span></button>`).join("")}</div>`}
 
-function vToday(){return getAppCard()+vTank()+vPulse()+vCollection()+vCounter()+vTodayCore()+vMenu()}
+function vToday(){return getAppCard()+vTank()+vPulse()+vCountdown(true)+vStickies()+vDrop()+vOnThisDay()+vCollection()+vCounter()+vTodayCore()+vMenu()}
 function vTodayCore(){
  const id=ME(),o=partner(),q=todayQ(),mine=ansOf(id,q),c=QC[q],mood=dayOf(id).mood,tm=o?dayOf(o).mood:null;
  const left=ALLQ.filter(x=>!ansOf(id,x)).length,dcount=Object.values(allAns(id)).filter(r=>r&&r.d&&isStr(r.a)).length;
@@ -1050,7 +1080,7 @@ function saveWeek(kind,hid,v){
 }
 
 /* ---------- shared lists: story, dates, letters, talks, check-ins, bucket list ---------- */
-const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song"];
+const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf"];
 const L=(c,id)=>(S[c]||{})[id]||{};
 const both=()=>[ME(),partner()].filter(Boolean);
 const parseD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s||""));return m?new Date(+m[1],+m[2]-1,+m[3]):null};
@@ -1109,13 +1139,13 @@ function vTank(){
  const msg=!o?"Your aquarium starts growing once your partner joins.":gap>7?`${esc(name)} misses you both. Do something together today.`:gap>1?`It's been ${gap} days. Check in together to keep ${esc(name)} glowing.`:`${esc(name)} is glowing. You both showed up.`;
  const id=ME(),names=o?`${esc(nick(id))}<i>&amp;</i>${esc(nick(o))}`:esc(nick(id));
  const anyDays=new Set([...Object.keys(S.days[id]||{}),...(o?Object.keys(S.days[o]||{}):[])].filter(okDate)).size;
- return `<article class="ch"><p class="home-names">${names}</p>
+ return `<article class="ch">${homeHero(names)}
   ${beatLine()}
   <div class="home-days"><b>${o?tg.n:usedDays(id)}</b><span>${o?(tg.n===1?"day we've both used the app":"days we've both used the app"):(usedDays(id)===1?"day in the app":"days in the app")}</span></div>
   ${backTogether()?`<p class="love hand" style="text-align:center;margin:0 0 12px">Back together since ${esc(fmtD(backTogether()))} 💞</p>`:""}
   <svg class="tank" viewBox="0 0 440 230" role="img" aria-label="${count} jellyfish in your aquarium"><defs><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="1" stop-color="#5d7fc4"/></linearGradient></defs>
   <rect width="440" height="230" rx="18" fill="url(#water)" opacity="${.55+health*.45}"/>${rays}<path d="M0 205 Q110 190 220 205 T440 200 V230 H0Z" fill="#f3d9b1"/>
-  <g fill="#fff" opacity=".5"><circle cx="400" cy="180" r="4"/><circle cx="410" cy="150" r="3"/><circle cx="395" cy="120" r="2"/><circle cx="30" cy="100" r="3"/></g>${bub}${deco}${rareJellies()}${jel}</svg>${sea?`<p class="love hand" style="margin:8px 0 0;text-align:center">${esc(sea.msg)}</p>`:""}
+  <g fill="#fff" opacity=".5"><circle cx="400" cy="180" r="4"/><circle cx="410" cy="150" r="3"/><circle cx="395" cy="120" r="2"/><circle cx="30" cy="100" r="3"/></g>${bub}${deco}${rareJellies()}${jel}</svg>${tankHint()}${sea?`<p class="love hand" style="margin:8px 0 0;text-align:center">${esc(sea.msg)}</p>`:""}
   <p class="love hand" style="margin:12px 0 4px">${msg}</p>
   <p class="muted" style="margin:0 0 6px;font-size:14px">A new jellyfish joins every 7 days you both show up. Tap one to name it after a moment.</p>
   <p class="muted">${esc(name)}'s tank · level ${lvl} · next jellyfish in ${plural(7-tg.n%7,"day")}${o?` · ${plural(anyDays,"day")} at least one of you opened it`:""}</p>
@@ -1143,7 +1173,7 @@ function vRecap(off){
   <tr><td>Most felt</td>${r.map(x=>`<td>${x.mood?esc(x.mood):"–"}</td>`).join("")}</tr></tbody></table>
   ${o?`<p class="love hand" style="margin:14px 0 0">You both answered ${shared} of the same question${shared===1?"":"s"}.</p>`:""}</article>`;
 }
-const MENU=[["deep","Get to know","Hundreds of questions, from closure to your future"],["val","Valorant","Hush, how we met, and every Valorant question"],["answers","Our answers","Everything you've told each other"],["games","Games","Five quick games every day"],["play","Play together","Live cards, the quiz, the wheel and two truths"],["close","Closer","Thinking of you, voice notes, our playlist"],["dates","Dates & bucket list","Today's little date and your list"],["story","Our story","Timeline, counters and important dates"],["letters","Letters","Time capsules and closure letters"],["us","Check-in","Weekly sliders and where you stand"],["talk","Work it out","A calm way through disagreements"],["diary","Diary","Feelings and your mood graph"],["album","Album","Photos for each other"],["guide","Training","The guide, Part 1 and Part 2"],["grow","Growth","Track the change you want to see"],["ranks","Ranks","Points and leaderboard"],["me","Profile","You, your partner and settings"]];
+const MENU=[["deep","Get to know","Hundreds of questions, from closure to your future"],["val","Valorant","Hush, how we met, and every Valorant question"],["answers","Our answers","Everything you've told each other"],["games","Games","Five quick games every day"],["play","Play together","Live cards, the quiz, the wheel and two truths"],["close","Closer","Thinking of you, voice notes, our playlist"],["wish","Coupons & wishes","Love coupons, secret wishlist, our future board"],["dates","Dates & bucket list","Today's little date and your list"],["story","Our story","Timeline, counters and important dates"],["letters","Letters","Time capsules and closure letters"],["us","Check-in","Weekly sliders and where you stand"],["talk","Work it out","A calm way through disagreements"],["diary","Diary","Feelings and your mood graph"],["album","Album","Photos for each other"],["guide","Training","The guide, Part 1 and Part 2"],["grow","Growth","Track the change you want to see"],["ranks","Ranks","Points and leaderboard"],["me","Profile","You, your partner and settings"]];
 const vMenu=()=>`<article class="ch"><header><span class="num">Everything</span><h2>Explore the app</h2></header><div class="menu">${MENU.map(([k,t,d])=>`<a href="#${k}"><b>${t}</b><span>${d}</span></a>`).join("")}</div></article>`;
 
 /* ---------- Valorant ---------- */
@@ -1171,7 +1201,7 @@ function vVal(){
   <span class="muted" id="hzstat"></span></article>
  <article class="ch"><div class="tiles">${tiles.map(([n,l])=>`<div class="tile"><b>${n}</b><span>${l}</span></div>`).join("")}</div></article>
  <article class="ch"><header><span class="num">Yes or no</span><h2>Valorant flashcards</h2></header><p class="intro">Tap yes or no. The moment you both answer a card, you see if you matched.</p></article>${vCards()}
- <article class="ch"><header><span class="num">How we met · ${done} of ${VALQ.length}</span></header>${write}${list}</article>`;
+ <article class="ch"><header><span class="num">How we met · ${done} of ${VALQ.length}</span></header>${write}${list}</article>${vAgent()}${vDuo()}`;
 }
 async function setHush(file){
  if(!file)return;if(file.type&&!/^image\//.test(file.type)){toast("That file isn't a photo.");return}
@@ -1343,6 +1373,7 @@ function vMe(){
   <div class="form2"><label>Main agent<input class="in" id="pA" maxlength="30" value="${esc(isStr(x.agent)?x.agent:"")}"></label><label>Song of the moment<input class="in" id="pS" maxlength="60" value="${esc(isStr(x.song)?x.song:"")}"></label></div>
   <label class="lbl">About me<textarea id="pX" maxlength="300">${esc(isStr(x.about)?x.about:"")}</textarea></label>
   <div class="row"><label class="btn ghost" style="display:inline-flex;align-items:center">Change photo<input type="file" id="pP" accept="image/*" hidden></label><button class="btn" data-act="psave">Save profile</button></div></article>
+ <article class="ch"><header><span class="num">Home photo</span><h2>A photo of you two</h2></header><p class="intro">It shows behind your names at the top of Home. Either of you can set it, and the newest one shows.</p><div class="row"><label class="btn ghost" style="display:inline-flex;align-items:center">${okImg(x.bg)?"Change photo":"Choose a photo"}<input type="file" id="bgIn" accept="image/*" hidden></label>${okImg(x.bg)?`<button class="chip" data-act="bgdel">Remove mine</button>`:""}</div></article>
  ${o?`<article class="ch"><header><span class="num">Your partner</span><h2>${esc(nick(o))}</h2></header>${profCard(o)}</article>`:""}
  <article class="ch"><header><span class="num">Settings</span><h2>Make it yours</h2></header>
   <p class="muted" style="margin:0">Use the arrows at the top of the screen to go back and forward between pages.</p><h3 class="grp" style="margin-top:16px">Colour theme</h3><div class="pals">${PALS.map(([k,l,c])=>`<button class="pal ${pal()===k?"on":""}" data-act="pal" data-k="${k}" aria-pressed="${pal()===k}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join("")}</i>${l}</button>`).join("")}</div>
@@ -1370,9 +1401,10 @@ async function wipe(){
  LISTS.forEach(c=>Object.keys(L(c,id)).forEach(k=>jobs.push("p/"+me+"/"+c+"/"+k)));
  Object.keys(PRIV.cl).forEach(k=>jobs.push("data/users/"+me+"/cl/"+k));
  if(S.hz&&S.hz[id])jobs.push("p/"+me+"/hz/pic");
+ Object.keys((S.z||{})[id]||{}).forEach(k=>{if(k!=="now")jobs.push("p/"+me+"/z/"+k)});
  if(sealOn())Object.keys(L("l",id)).forEach(k=>jobs.push("s/"+me+"/l/"+k));
  if(db&&me)for(const j of jobs)await del(j);
- S.days[id]={};S.ans[id]={};S.diary[id]=[];S.photos[id]=[];S.wk[id]={};S.fb[id]={};LISTS.forEach(c=>S[c][id]={});PRIV.cl={};
+ S.days[id]={};S.ans[id]={};if(S.z&&S.z[id])S.z[id]={now:S.z[id].now};S.diary[id]=[];S.photos[id]=[];S.wk[id]={};S.fb[id]={};LISTS.forEach(c=>S[c][id]={});PRIV.cl={};
  guideAns={};spots={};saveGuide();savePlayer({habits:[],where:null,guide:0});toast("Done. A fresh start.");
 }
 
@@ -1452,7 +1484,7 @@ async function act(b,ok){
  if(a==="dq"){const t=($("dq").value||"").trim().slice(0,2000);if(!t){toast("Write something first.");return}b.blur();saveAns(todayQ(),t,true);toast("Saved");return}
  if(a==="mood"){saveDay({mood:b.dataset.m});return}
  if(a==="vskip"){skipped.add(b.dataset.q);if(VALQ.every(q=>ansOf(ME(),q)||skipped.has(q)))VALQ.forEach(q=>skipped.delete(q));render();return}
- if(a==="jname"){openJellyName(+b.dataset.i);return}
+ if(a==="jname"){jellyTap(+b.dataset.i);return}
  if(a==="ping"){sendPing();return}
  if(a==="lvnext"){liveNext();return}
  if(a==="lvans"){liveAnswer(b.dataset.v==="Yes"?"Yes":"No");return}
@@ -1481,6 +1513,27 @@ async function act(b,ok){
  if(a==="stnew"){openAdd([dstr()]);return}
  if(a==="skind"){stKind=b.dataset.k;render();return}
  if(a==="stimg"){bigImg(b.src);return}
+ if(a==="gm"||a==="gn"){sendGm(a);return}
+ if(a==="snadd"){const t=val("snIn").slice(0,120);if(!t){toast("Write a note first.");return}const ok=await addDoc("sn",{text:t,c:Math.floor(Math.random()*SNC.length),t:Date.now()});if(ok){sfx("bubble");toast("Stuck 📌")}return}
+ if(a==="snseen"){if(okId(b.dataset.k)){setDoc("sns",b.dataset.k,{t:Date.now()});buzz(10)}return}
+ if(a==="vset"){const d=val("vD");if(!okDate(d)||d<dstr()){toast("Pick a date from today on.");return}const v=visitOf();savePlayer({visit:{d,title:val("vT").slice(0,60),t:v&&v.d>=dstr()?v.t:Date.now(),u:Date.now()}});toast("Countdown on 💞");return}
+ if(a==="vclear"){savePlayer({visit:{d:"2000-01-01",t:Date.now(),u:Date.now()}});toast("Countdown cleared");return}
+ if(a==="vpadd"){const v=visitOf(),t=val("vpIn").slice(0,100);if(!t){toast("Write a plan first.");return}if(!v)return;await addDoc("vp",{text:t,v:v.t,t:Date.now()});return}
+ if(a==="vptick"){const k=b.dataset.k;if(!okId(k))return;if(L("vpd",ME())[k])delDoc("vpd",k);else if(!both().some(p=>L("vpd",p)[k])){setDoc("vpd",k,{t:Date.now()});buzz(10)}return}
+ if(a==="vpdel"){if(okId(b.dataset.k))await delDoc("vp",b.dataset.k);return}
+ if(["sndel","dmdel","cpdel","wldel","fudel"].includes(a)){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc({sndel:"sn",dmdel:"dm",cpdel:"cp",wldel:"wl",fudel:"fu"}[a],k);return}
+ if(a==="dmres"){dmR=b.dataset.k;document.querySelectorAll("#dmRes .chip").forEach(c=>c.classList.toggle("on",c===b));return}
+ if(a==="dmadd"){const r=dmR;const ok=await addDoc("dm",{res:r,map:val("dmMap").slice(0,20),sc:val("dmSc").slice(0,9),a1:val("dmA1").slice(0,20),a2:val("dmA2").slice(0,20),note:val("dmN").slice(0,140),d:dstr(),t:Date.now()});if(ok)toast(r==="W"?"GG! Logged 🏆":"Logged. Next one's ours");return}
+ if(a==="aotd"){saveDay({aotd:true});toast("Respect 🫡");return}
+ if(a==="cppre"){const el=$("cpIn");if(el){el.value=b.dataset.t||"";el.focus()}return}
+ if(a==="cpadd"){const t=val("cpIn").slice(0,80);if(!t){toast("Pick or write a coupon.");return}const ok=await addDoc("cp",{text:t,t:Date.now()});if(ok)toast("Coupon made 🎟️");return}
+ if(a==="cpred"){const k=b.dataset.k;if(!okId(k))return;ask("Redeem this coupon now? "+nick(partner())+" will see it.","Redeem",()=>{setDoc("cpr",k,{t:Date.now()});touch();sfx("cele");buzz([20,40,20]);toast("Redeemed! Time to collect 💞")});return}
+ if(a==="wladd"){const t=val("wlIn").slice(0,100),l=val("wlL");if(!t){toast("Write what you'd like.");return}if(l&&!okLink(l)){toast("That link should start with https://");return}await addDoc("wl",{text:t,link:l||"",t:Date.now()});return}
+ if(a==="wgot"){if(okId(b.dataset.k)){setDoc("wg",b.dataset.k,{t:Date.now()});toast("Marked. Your secret's safe 🤫")}return}
+ if(a==="wgundo"){if(okId(b.dataset.k))delDoc("wg",b.dataset.k);return}
+ if(a==="fucat"){fuC=b.dataset.k;document.querySelectorAll("#fuCat .chip").forEach(c=>c.classList.toggle("on",c===b));return}
+ if(a==="fuadd"){const t=val("fuIn").slice(0,120);if(!t){toast("Write something to pin.");return}b.disabled=true;const img=await pickPhoto($("fuP"),900,150000);if(img===null){b.disabled=false;return}const rec={c:fuC,text:t,t:Date.now()};if(img)rec.img=img;const ok=await addDoc("fu",rec);b.disabled=false;if(ok)toast("Pinned 📌");return}
+ if(a==="bgdel"){savePlayer({bg:null,bgT:0});toast("Home photo removed");return}
  if(a==="getapp"){getApp();return}
  if(a==="gethide"){setPref("xgethide",true);render();return}
  if(a==="dlzip"){b.disabled=true;await dlZip().catch(()=>toast("Couldn't make the download. Try again."));b.disabled=false;return}
@@ -1608,7 +1661,7 @@ function jellyNames(){const out={};both().forEach(p=>{const j=S.players[p]?.jn;i
 function openJellyName(i){sfx("bubble");buzz(8);const cur=jellyNames()[i]||"",lb=$("lb");
  lb.innerHTML=`<svg viewBox="-60 -50 120 140" width="90" aria-hidden="true"><use href="#jf"/></svg><p class="hand" style="font-size:28px">Name this jellyfish after a moment</p>
  <input class="in" id="jnIn" maxlength="24" value="${esc(cur)}" placeholder="e.g. first duo win" style="max-width:320px">
- <div class="row" style="justify-content:center"><button class="btn" data-lb="jsave" data-i="${i}">Save</button><button class="btn ghost" data-lb="close">Cancel</button></div>`;
+ <div class="row" style="justify-content:center"><button class="btn" data-lb="jsave" data-i="${i}">Save</button><button class="btn ghost" data-lb="close">Cancel</button></div>${hnPanel(i)}`;
  lb.hidden=false;$("jnIn").focus()}
 function season(){const t=todayD(),m=t.getMonth(),md=String(m+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
  const met=sharedDate("met"),bt=backTogether();
@@ -1747,7 +1800,7 @@ function vPlayLive(){const id=ME(),o=partner();
  else{const ma=liveAns(id,cur),ta=liveAns(o,cur),counting=ma&&ta&&!playShown.has(cur.r);
   body=`<h2 class="lq">${esc(QT[cur.q])}</h2>`+(!ma?`<div class="row yn"><button class="btn" data-act="lvans" data-v="Yes">Yes</button><button class="btn" data-act="lvans" data-v="No">No</button></div><p class="muted">${ta?esc(nick(o))+" has locked in. Your turn.":"Nobody has locked in yet."}</p>`
    :!ta?`<div class="lock-in">🔒 You locked in</div><p class="muted">Waiting for ${esc(nick(o))}…</p>`
-   :counting?`<div class="cd" aria-live="polite">${playCd&&playCd.r===cur.r?playCd.n:3}</div>`
+   :counting?`<div class="cd3" aria-live="polite">${playCd&&playCd.r===cur.r?playCd.n:3}</div>`
    :`<div class="lvres ${ma===ta?"same":""}"><div><small>You</small><b>${ma}</b></div><div><small>${esc(nick(o))}</small><b>${ta}</b></div></div><p class="love hand" style="text-align:center">${ma===ta?"You matched! 💞":"Different answers. Talk about it?"}</p>`)
    +`<div class="row" style="justify-content:center"><button class="btn ${ma&&ta?"":"ghost"}" data-act="lvnext">${ma&&ta?"Next card":"Deal a different card"}</button></div>`}
  return `<article class="ch play"><header><span class="num">Play together</span><h2>Same card, same time</h2></header>${presLine(o)}${body}</article>`}
@@ -1859,6 +1912,15 @@ function feed(){const o=partner();if(!o)return [];const it=[],add=(t,txt,href)=>
  Object.values(L("tk",o)).forEach(x=>x&&add(x.t,"wants to work something out","talk"));
  Object.values(L("bk",o)).forEach(x=>x&&isStr(x.text)&&add(x.t,`added “${x.text}” to the bucket list`,"dates"));
  Object.values(L("ck",o)).forEach(x=>x&&add(x.t,"did the weekly check-in","us"));
+ Object.values(L("dp",o)).forEach(x=>x&&add(x.t,"posted today's photo drop 📸","today"));
+ Object.values(L("sn",o)).forEach(x=>x&&add(x.t,"left you a sticky note","today"));
+ Object.values(L("cp",o)).forEach(x=>x&&isStr(x.text)&&add(x.t,"made you a coupon: "+x.text,"wish"));
+ Object.entries(L("cpr",o)).forEach(([k,x])=>{const c=L("cp",ME())[k];if(x&&c&&isStr(c.text))add(x.t,`redeemed your coupon “${c.text}”`,"wish")});
+ Object.values(L("wl",o)).forEach(x=>x&&add(x.t,"added something to their wishlist","wish"));
+ Object.values(L("fu",o)).forEach(x=>x&&add(x.t,"pinned something to your future board","wish"));
+ Object.values(L("dm",o)).forEach(x=>x&&add(x.t,"logged a duo game","val"));
+ Object.values(L("hn",o)).forEach(x=>x&&add(x.t,"hid a secret note in a jellyfish 👀","today"));
+ ["gm","gn"].forEach(k=>{const t=+dayOf(o)[k];if(t)add(t,k==="gm"?"said good morning ☀️":"said goodnight 🌙","today")});
  const pk=Z(o,"pk");if(pk)add(pk.t,"was thinking of you 💭","close");const sp=Z(o,"spin");if(sp&&isStr(sp.cat))add(sp.t,"spun the wheel and got "+sp.cat,"play");
  return it.filter(x=>x.t<=Date.now()+6e5).sort((a,b)=>b.t-a.t).slice(0,40)}
 let feedPrev=null,lastRoute=null;
@@ -1869,11 +1931,11 @@ function vFeed(){const o=partner();if(!o)return "";const items=feed(),seen=feedP
   ${items.length?`<ul class="feed">${items.slice(0,25).map(x=>`<li class="${x.t>seen?"new":""}"><a href="#${x.href}"><b>${esc(nick(o))}</b> ${esc(x.txt)}<small>${esc(agoStr(x.t))}</small></a></li>`).join("")}</ul>`:`<p class="muted">Nothing yet. Things ${esc(nick(o))} does show up here.</p>`}
   <p class="muted" style="margin-top:10px">${notifOn()?"Notifications are on for this device.":`Want a notification when something new arrives? Turn it on in <a href="#me">Profile → Settings</a>.`}</p></article>`}
 function vPulse(){const o=partner();if(!o)return "";const n=unread();
- return `<article class="ch pulse">${presLine(o)}<div class="row" style="justify-content:center"><button class="btn" data-act="ping">💭 Thinking of you</button><a class="btn ghost" href="#close" style="text-decoration:none;display:inline-flex;align-items:center">What's new${n?` <span class="badge">${n}</span>`:""}</a>${new Date().getMonth()===11?`<button class="btn ghost" data-act="wrapped">Our ${new Date().getFullYear()} Wrapped</button>`:""}</div></article>`}
+ return `<article class="ch pulse">${presLine(o)}${vGm()}<div class="row" style="justify-content:center"><button class="btn" data-act="ping">💭 Thinking of you</button><a class="btn ghost" href="#close" style="text-decoration:none;display:inline-flex;align-items:center">What's new${n?` <span class="badge">${n}</span>`:""}</a>${new Date().getMonth()===11?`<button class="btn ghost" data-act="wrapped">Our ${new Date().getFullYear()} Wrapped</button>`:""}</div></article>`}
 function vClose(){const o=partner();
  return `<article class="ch" style="text-align:center"><header style="justify-content:center"><span class="num">Closer</span><h2>Little ways to feel close</h2></header>${o?presLine(o):""}
   <p class="intro">Send a jellyfish when they cross your mind. They'll see it float across their screen.</p><div class="row" style="justify-content:center"><button class="btn" data-act="ping">💭 Thinking of you</button></div>
-  ${o&&Z(ME(),"pk")?`<p class="muted">You've sent ${plural(+Z(ME(),"pk").n||0,"jellyfish")}${Z(o,"pk")?` · ${esc(nick(o))} has sent ${+Z(o,"pk").n||0}`:""}</p>`:""}</article>`+vFeed()+vVoice()+vSongs()+vDist()}
+  ${o&&Z(ME(),"pk")?`<p class="muted">You've sent ${plural(+Z(ME(),"pk").n||0,"jellyfish")}${Z(o,"pk")?` · ${esc(nick(o))} has sent ${+Z(o,"pk").n||0}`:""}</p>`:""}</article>`+vCountdown(false)+vFeed()+vVoice()+vSongs()+vDist()}
 
 /* notifications: shown while the app is open or in the background */
 function notifOn(){return prefOn("xnotif",false)&&"Notification" in window&&Notification.permission==="granted"}
@@ -1887,7 +1949,7 @@ async function showNote(title,body,href){const opts={body,icon:"icon-192.png",ba
  try{new Notification(title,opts)}catch{}}
 function notifyCheck(){const o=partner();if(!o)return;const items=feed();if(!items.length)return;const k="xnotified:"+ME(),last=+lsGet(k)||0,top=items[0].t;
  if(top<=last)return;lsSet(k,String(top));if(!last)return;const fresh=items.filter(x=>x.t>last);
- const pingOnly=fresh.length===1&&fresh[0].href==="close"&&/thinking/.test(fresh[0].txt);
+ const pingOnly=fresh.length===1&&/thinking|good morning|goodnight/.test(fresh[0].txt);
  if(document.hidden||!document.hasFocus()){if(notifOn())showNote(fresh.length===1?nick(o)+" "+fresh[0].txt:fresh.length+" new things from "+nick(o),fresh.length===1?"Tap to open the app":fresh.slice(0,3).map(x=>x.txt).join(" · "),fresh[0].href);return}
  if(!pingOnly)toast(fresh.length===1?nick(o)+" "+fresh[0].txt:fresh.length+" new things from "+nick(o)+". See What's new.")}
 
@@ -1991,7 +2053,7 @@ function afterRender2(){
  if(route!==lastRoute){if(route==="close"){feedPrev=feedSeen();lsSet("xfeed:"+ME(),String(Date.now()))}else feedPrev=null;lastRoute=route}
  if(mode==="shared"&&me&&S.players[me]){if(!tzDone){tzDone=true;const tz=myTz();if(tz&&S.players[me].tz!==tz)setTimeout(()=>savePlayer({tz}),0)}if(Date.now()-lastBeat>25000&&$("lock").hidden)beat()}
  checkCountdown();
- if(settled()){checkPing();notifyCheck();checkMiles();checkContracts()}
+ if(settled()){checkPing();checkGm();notifyCheck();checkMiles();checkContracts()}
  drainCele()}
 setInterval(()=>{if(settled())afterRender()},20000);
 
@@ -2095,6 +2157,130 @@ $("lb").addEventListener("click",async e=>{const b=e.target.closest("[data-lb]")
  if(k==="stdel"){const key=b.dataset.k;ask("Delete this moment from your story?","Delete",async()=>{await delDoc("st",key);$("lb").hidden=true;$("lb").classList.remove("lb-sheet");toast("Deleted")});return}});
 function bigImg(src){const lb=$("lb");lb.classList.remove("lb-sheet");lb.innerHTML=`<img src="${src}" alt=""><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Close</button></div>`;lb.hidden=false}
 new MutationObserver(()=>{if($("lb").hidden)$("lb").classList.remove("lb-sheet")}).observe($("lb"),{attributes:true,attributeFilter:["hidden"]});
+
+/* ---------- good morning / goodnight ---------- */
+function gmStreak(k){const id=ME(),o=partner();if(!o)return 0;const both2=d=>dayOf(id,d)[k]&&dayOf(o,d)[k];let i=both2(dstr())?0:1,n=0;while(i<400&&both2(dstr(i))){n++;i++}return n}
+function sendGm(k){const o=partner();if(dayOf(ME())[k]){toast("Already sent today 💞");return}saveDay({[k]:Date.now()});sfx("bubble");buzz(15);pingFx(k==="gm"?"Good morning sent ☀️":"Goodnight sent 🌙")}
+function checkGm(){const o=partner();if(!o)return;["gm","gn"].forEach(k=>{const t=dayOf(o)[k],key="x"+k+":"+ME()+":"+dstr();if(!t||lsGet(key))return;lsSet(key,"1");pingFx(nick(o)+(k==="gm"?" says good morning ☀️":" says goodnight 🌙"));buzz([15,40,15])})}
+function vGm(){const id=ME(),o=partner();if(!o)return "";const h=new Date().getHours(),b=(k,l)=>{const me1=dayOf(id)[k],th=dayOf(o)[k];return `<button class="gmb ${me1?"done":""} ${(k==="gm"?h<14:h>=17)?"now":""}" data-act="${k}"><b>${l}</b><small>${me1?"Sent ✓":"Tap to send"}${th?" · "+esc(nick(o))+" ✓":""}</small></button>`};
+ const sm=gmStreak("gm"),sn=gmStreak("gn");
+ return `<div class="gmrow">${b("gm","☀️ Good morning")}${b("gn","🌙 Goodnight")}</div>${sm||sn?`<p class="muted" style="text-align:center;margin:6px 0 0;font-size:14px">${sm?plural(sm,"morning")+" in a row":""}${sm&&sn?" · ":""}${sn?plural(sn,"night")+" in a row":""}</p>`:""}`}
+
+/* ---------- daily photo drop ---------- */
+function vDrop(){const id=ME(),o=partner();if(!o)return "";const t=dstr(),mine=L("dp",id)[t],th=L("dp",o)[t],ok=x=>x&&okImg(x.img);
+ const past=[];for(let i=1;i<=14&&past.length<6;i++){const d=dstr(i),a=L("dp",id)[d],b=L("dp",o)[d];if(ok(a)&&ok(b))past.push([d,a,b])}
+ return `<article class="ch"><header><span class="num">Daily photo drop</span><h2>What are you doing right now?</h2></header>
+  <p class="intro">Post one photo a day. You only see ${esc(nick(o))}'s once you've posted yours. 5 points.</p>
+  <div class="drop"><div class="dpf">${ok(mine)?`<img src="${mine.img}" alt="Your photo today">`:`<label class="dpadd">📸<span>Post yours</span><input type="file" id="dpIn" accept="image/*" hidden></label>`}<small>You</small></div>
+  <div class="dpf">${ok(th)?(ok(mine)?`<img src="${th.img}" alt="${esc(nick(o))}'s photo today">`:`<div class="dplock">🔒<span>${esc(nick(o))} posted. Post yours to see it</span></div>`):`<div class="dplock wait">⏳<span>Waiting for ${esc(nick(o))}</span></div>`}<small>${esc(nick(o))}</small></div></div>
+  ${ok(mine)?`<div class="row" style="justify-content:center"><label class="chip" style="display:inline-flex;align-items:center">Replace mine<input type="file" id="dpIn" accept="image/*" hidden></label></div>`:""}
+  ${past.length?`<h3 class="grp">Earlier drops</h3><div class="dppast">${past.map(([d,a,b])=>`<div><span><img src="${a.img}" alt=""><img src="${b.img}" alt=""></span><small>${esc(shortD(d))}</small></div>`).join("")}</div>`:""}</article>`}
+
+/* ---------- sticky notes ---------- */
+const SNC=["#fff3a8","#ffd1dc","#cdeffd","#d9f7c9","#e7d8ff"];
+function vStickies(){const id=ME(),o=partner();if(!o)return "";const ns=[];both().forEach(p=>Object.entries(L("sn",p)).forEach(([k,x])=>{if(x&&isStr(x.text))ns.push({...x,k,who:p})}));ns.sort((a,b)=>(+b.t||0)-(+a.t||0));
+ const seen=x=>x.who===id?!!L("sns",o)[x.k]:!!L("sns",id)[x.k];
+ return `<article class="ch"><header><span class="num">Sticky notes</span><h2>Little notes</h2></header>
+  <div class="row" style="margin-top:0"><input class="in" id="snIn" maxlength="120" placeholder="Leave ${esc(nick(o))} a little note" style="flex:1;min-width:180px"><button class="btn" data-act="snadd">Stick it</button></div>
+  ${ns.length?`<div class="board">${ns.slice(0,8).map((x,i)=>`<div class="sticky ${seen(x)?"seen":""}" style="background:${SNC[(+x.c||0)%SNC.length]};transform:rotate(${(i%2?1.5:-1.5)+(i%3-1)}deg)"><p>${esc(x.text)}</p><small>${x.who===id?"You":esc(nick(x.who))} · ${esc(agoStr(+x.t))}</small>
+   ${x.who===id?`<small>${seen(x)?"Seen ✓":"Not seen yet"}</small><button class="x" data-act="sndel" data-k="${esc(x.k)}" aria-label="Delete note">${delArm===x.k?"Sure?":"✕"}</button>`:seen(x)?"":`<button class="chip" data-act="snseen" data-k="${esc(x.k)}">Seen 💗</button>`}</div>`).join("")}</div>`:`<p class="muted">No notes yet.</p>`}</article>`}
+
+/* ---------- countdown to the next visit ---------- */
+function visitOf(){const o=partner(),c=[S.players[ME()]?.visit,o?S.players[o]?.visit:null].filter(v=>v&&okDate(v.d)&&+v.t).sort((x,y)=>(+y.u||+y.t)-(+x.u||+x.t))[0];return c||null}
+function vCountdown(home){const id=ME(),o=partner();if(!o)return "";const v=visitOf(),up=v&&v.d>=dstr();
+ if(home&&!up)return "";
+ const plans=[];if(up)both().forEach(p=>Object.entries(L("vp",p)).forEach(([k,x])=>{if(x&&isStr(x.text)&&+x.v===+v.t)plans.push({...x,k,who:p})}));plans.sort((a,b)=>(+a.t||0)-(+b.t||0));
+ const done=k=>both().some(p=>L("vpd",p)[k]),n=up?dayDiff(todayD(),parseD(v.d)):0;
+ return `<article class="ch countdown"><header><span class="num">Next time I see you</span>${up?`<h2>${esc(isStr(v.title)&&v.title?v.title:fmtD(v.d))}</h2>`:"<h2>When's the next time?</h2>"}</header>
+  ${up?`<div class="cdbig"><b>${n===0?"Today!":n}</b><span>${n===0?"It's finally here 💞":n===1?"day to go. Tomorrow!":"days to go · "+esc(fmtD(v.d))}</span></div>
+  <h3 class="grp">Plans for the visit</h3>${plans.length?`<ul class="plans">${plans.map(x=>`<li class="${done(x.k)?"done":""}"><button class="pk" data-act="vptick" data-k="${esc(x.k)}" aria-label="Tick off">${done(x.k)?"✓":""}</button><span>${esc(x.text)}</span>${x.who===id?`<button class="x" data-act="vpdel" data-k="${esc(x.k)}" aria-label="Remove">✕</button>`:""}</li>`).join("")}</ul>`:`<p class="muted">Nothing planned yet.</p>`}
+  <div class="row"><input class="in" id="vpIn" maxlength="100" placeholder="e.g. Late-night drive" style="flex:1;min-width:160px"><button class="btn ghost" data-act="vpadd">Add plan</button></div>`:""}
+  ${home?"":`<h3 class="grp">${up?"Change the date":"Set the date"}</h3><div class="form2"><label>Date<input class="in" type="date" id="vD" min="${dstr()}" value="${up?esc(v.d):""}"></label><label>What is it?<input class="in" id="vT" maxlength="60" placeholder="e.g. Your visit to Cape Town" value="${up&&isStr(v.title)?esc(v.title):""}"></label></div>
+  <div class="row"><button class="btn" data-act="vset">${up?"Update":"Start the countdown"}</button>${up?`<button class="chip" data-act="vclear">Clear</button>`:""}</div>`}</article>`}
+
+/* ---------- on this day ---------- */
+function onThisDay(){const today=dstr(),md=today.slice(5),dd=today.slice(8),c=[];
+ storyAll().forEach(e=>stDays(e).forEach(d=>{if(d<today)c.push({d,k:"st",e,img:stImgs(e)[0]})}));
+ allPhotos().forEach(p=>{const d=ymd(new Date(+p.t||0));if(d<today)c.push({d,k:"ph",p,img:p.img})});
+ both().forEach(p=>(S.diary[p]||[]).forEach(x=>{const d=ymd(new Date(+x.t||0));if(d<today&&isStr(x.text))c.push({d,k:"di",x,p})}));
+ both().forEach(p=>Object.values(L("dp",p)).forEach(x=>{if(x&&okImg(x.img)){const d=ymd(new Date(+x.t||0));if(d<today)c.push({d,k:"dp",img:x.img,p})}}));
+ const yr=c.filter(x=>x.d.slice(5)===md),mo=c.filter(x=>x.d.slice(8)===dd);let pool=yr.length?yr:mo;if(!pool.length)return null;
+ const wi=pool.filter(x=>x.img);if(wi.length)pool=wi;return pool[dnum()%pool.length]}
+function vOnThisDay(){const x=onThisDay();if(!x)return "";const t=todayD(),d=parseD(x.d),mons=(t.getFullYear()-d.getFullYear())*12+t.getMonth()-d.getMonth(),ago=mons>=12&&mons%12===0?plural(mons/12,"year")+" ago":plural(mons,"month")+" ago";
+ const body=x.k==="st"?`<b>${esc(x.e.title)}</b>${isStr(x.e.text)&&x.e.text?`<p>${esc(x.e.text)}</p>`:""}`:x.k==="di"?`<p>“${esc(x.x.text.slice(0,240))}”</p><small>${esc(nick(x.p))}'s diary</small>`:x.k==="dp"?`<small>${esc(nick(x.p))}'s photo drop</small>`:`${isStr(x.p.cap)&&x.p.cap?`<b>${esc(x.p.cap)}</b>`:""}<small>From the album</small>`;
+ return `<article class="ch otd"><header><span class="num">On this day · ${esc(ago)}</span><h2>${esc(fmtD(x.d))}</h2></header>${x.img?`<img src="${x.img}" alt="" loading="lazy">`:""}${body}</article>`}
+
+/* ---------- Valorant: duo log and agent of the day ---------- */
+const AGENTS=["Astra","Breach","Brimstone","Chamber","Clove","Cypher","Deadlock","Fade","Gekko","Harbor","Iso","Jett","KAY/O","Killjoy","Neon","Omen","Phoenix","Raze","Reyna","Sage","Skye","Sova","Tejo","Viper","Vyse","Waylay","Yoru"];
+const MAPS=["Abyss","Ascent","Bind","Breeze","Corrode","Fracture","Haven","Icebox","Lotus","Pearl","Split","Sunset"];
+let dmR="W";
+function aotd(p){let h=7;for(const c of p+"|"+dstr())h=(h*31+c.charCodeAt(0))>>>0;return AGENTS[h%AGENTS.length]}
+function vAgent(){const id=ME(),o=partner(),row=p=>`<div class="tile"><b style="font-size:clamp(22px,5vw,30px)">${esc(aotd(p))}</b><span>${p===id?"Yours":esc(nick(p))+"'s"}${dayOf(p).aotd?" · done ✓":""}</span></div>`;
+ return `<article class="ch"><header><span class="num">Agent of the day</span><h2>Today's dare</h2></header><p class="intro">Play one game as the agent you got. New agents every day.</p>
+  <div class="tiles">${row(id)}${o?row(o):""}</div><div class="row">${dayOf(id).aotd?`<p class="love hand" style="margin:0">Done. Respect. 🫡</p>`:`<button class="btn ghost" data-act="aotd">I played it</button>`}</div></article>`}
+function duoGames(){const g=[];both().forEach(p=>Object.entries(L("dm",p)).forEach(([k,x])=>{if(x&&["W","L","D"].includes(x.res))g.push({...x,k,who:p})}));return g.sort((a,b)=>(b.d||"").localeCompare(a.d||"")||(+b.t||0)-(+a.t||0))}
+function vDuo(){const id=ME(),o=partner(),g=duoGames(),w=g.filter(x=>x.res==="W").length,l=g.filter(x=>x.res==="L").length;
+ const mp={};g.forEach(x=>{if(isStr(x.map)&&x.map){const m=mp[x.map]=mp[x.map]||{n:0,w:0};m.n++;if(x.res==="W")m.w++}});
+ const best=Object.entries(mp).sort((a,b)=>(b[1].n>=2)-(a[1].n>=2)||b[1].w/b[1].n-a[1].w/a[1].n||b[1].n-a[1].n)[0];
+ const agentOf=p=>{const c={};g.forEach(x=>{const a=x.who===p?x.a1:x.a2;if(isStr(a)&&a)c[a]=(c[a]||0)+1});const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?t[0]+" ("+t[1]+")":"–"};
+ const tiles=[[g.length,"games together"],[g.length?Math.round(w/Math.max(1,w+l)*100)+"%":"–","duo win rate ("+w+"W "+l+"L)"],[best?esc(best[0]):"–","best map"],[esc(agentOf(id)),"your most played"]];if(o)tiles.push([esc(agentOf(o)),esc(nick(o))+"'s most played"]);
+ return `<article class="ch"><header><span class="num">Duo log</span><h2>Our games together</h2></header>
+  <div class="tiles">${tiles.map(([n,l])=>`<div class="tile"><b style="font-size:clamp(20px,5vw,30px)">${n}</b><span>${l}</span></div>`).join("")}</div>
+  <h3 class="grp" style="margin-top:18px">Log a game</h3><div class="chips" id="dmRes">${[["W","Win"],["L","Loss"],["D","Draw"]].map(([k,l])=>`<button class="chip ${dmR===k?"on":""}" data-act="dmres" data-k="${k}">${l}</button>`).join("")}</div>
+  <div class="form2" style="margin-top:8px"><label>Map<input class="in" id="dmMap" list="dlMaps" maxlength="20"></label><label>Score<input class="in" id="dmSc" maxlength="9" placeholder="13-9"></label></div>
+  <div class="form2"><label>Your agent<input class="in" id="dmA1" list="dlAg" maxlength="20"></label><label>${o?esc(nick(o))+"'s agent":"Their agent"}<input class="in" id="dmA2" list="dlAg" maxlength="20"></label></div>
+  <label class="lbl">Best moment (optional)<input class="in" id="dmN" maxlength="140" placeholder="e.g. 1v3 clutch on B site"></label>
+  <datalist id="dlMaps">${MAPS.map(m=>`<option value="${m}">`).join("")}</datalist><datalist id="dlAg">${AGENTS.map(m=>`<option value="${esc(m)}">`).join("")}</datalist>
+  <div class="row"><button class="btn" data-act="dmadd">Log game</button></div>
+  ${g.length?`<div style="margin-top:14px">${g.slice(0,12).map(x=>{const a=x.who===id?[x.a1,x.a2]:[x.a2,x.a1];return `<div class="dmr"><span class="res r${x.res}">${x.res}</span><div><b>${esc(isStr(x.map)&&x.map?x.map:"Unknown map")}${isStr(x.sc)&&x.sc?" · "+esc(x.sc):""}</b><small>${esc(fmtD(x.d))} · you: ${esc(a[0]||"?")} · ${o?esc(nick(o)):"them"}: ${esc(a[1]||"?")}</small>${isStr(x.note)&&x.note?`<small>⭐ ${esc(x.note)}</small>`:""}</div>${x.who===id?`<button class="x" data-act="dmdel" data-k="${esc(x.k)}" aria-label="Delete game">${delArm===x.k?"Sure?":"✕"}</button>`:""}</div>`}).join("")}</div>`:""}</article>`}
+
+/* ---------- coupons, wishlist, future board ---------- */
+const COUP=["🤗 Free hug","🎬 You pick the movie","🏆 One argument win","🍕 I'm buying food","💆 A back massage","🎮 You pick my agent all night","📞 A two-hour call, no rushing","🍫 Your favourite snack, delivered"];
+function vCoupons(){const id=ME(),o=partner(),mine=Object.entries(L("cp",id)).filter(([k,x])=>x&&isStr(x.text)),th=o?Object.entries(L("cp",o)).filter(([k,x])=>x&&isStr(x.text)):[];
+ const tk=(k,x,forMe)=>{const r=forMe?L("cpr",id)[k]:(o?L("cpr",o)[k]:null);return `<div class="coupon ${r?"used":""}"><div><small>${forMe?"From "+esc(nick(o)):"For "+(o?esc(nick(o)):"them")}</small><b>${esc(x.text)}</b>${r?`<em>Redeemed ${esc(fmtT(+r.t))}</em>`:""}</div>
+  ${forMe?(r?"":`<button class="btn" data-act="cpred" data-k="${esc(k)}">Redeem</button>`):`<button class="x" data-act="cpdel" data-k="${esc(k)}" aria-label="Delete coupon">${delArm===k?"Sure?":"✕"}</button>`}</div>`};
+ return `<article class="ch"><header><span class="num">Love coupons</span><h2>Redeemable any time</h2></header><p class="intro">Make coupons for ${o?esc(nick(o)):"your partner"}. When they redeem one, you'll see it, so you'd better deliver.</p>
+  <div class="chips">${COUP.map(c=>`<button class="chip" data-act="cppre" data-t="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  <div class="row"><input class="in" id="cpIn" maxlength="80" placeholder="Or write your own" style="flex:1;min-width:180px"><button class="btn" data-act="cpadd">Make coupon</button></div></article>
+ ${o?`<article class="ch"><header><span class="num">For you</span><h2>Your coupons from ${esc(nick(o))}</h2></header>${th.length?th.sort((a,b)=>!!L("cpr",id)[a[0]]-!!L("cpr",id)[b[0]]||(+b[1].t||0)-(+a[1].t||0)).map(([k,x])=>tk(k,x,true)).join(""):`<p class="muted">None yet. Drop a hint.</p>`}</article>`:""}
+ ${mine.length?`<article class="ch"><header><span class="num">You gave</span><h2>Coupons you made</h2></header>${mine.sort((a,b)=>(+b[1].t||0)-(+a[1].t||0)).map(([k,x])=>tk(k,x,false)).join("")}</article>`:""}`}
+function vWishlist(){const id=ME(),o=partner(),items=p=>Object.entries(L("wl",p)).filter(([k,x])=>x&&isStr(x.text)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0));
+ return `<article class="ch"><header><span class="num">Wishlist</span><h2>Things I'd love</h2></header><p class="intro">Add things you'd like. ${o?esc(nick(o)):"Your partner"} can secretly mark one as got, and the app never shows you which.</p>
+  <div class="row" style="margin-top:0"><input class="in" id="wlIn" maxlength="100" placeholder="e.g. That hoodie, size M" style="flex:1;min-width:180px"></div>
+  <div class="row"><input class="in" id="wlL" maxlength="390" placeholder="Link (optional)" style="flex:1;min-width:180px"><button class="btn" data-act="wladd">Add</button></div>
+  ${items(id).length?`<ul class="wl">${items(id).map(([k,x])=>`<li><span>${esc(x.text)}${okLink(x.link)?` · <a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">link</a>`:""}</span><button class="x" data-act="wldel" data-k="${esc(k)}" aria-label="Remove">${delArm===k?"Sure?":"✕"}</button></li>`).join("")}</ul>`:""}</article>
+ ${o?`<article class="ch"><header><span class="num">Shh</span><h2>${esc(nick(o))}'s wishlist</h2></header><p class="intro">Only you can see what you've marked. 🤫</p>${items(o).length?`<ul class="wl">${items(o).map(([k,x])=>{const g=L("wg",id)[k];return `<li class="${g?"got":""}"><span>${esc(x.text)}${okLink(x.link)?` · <a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">link</a>`:""}${g?" <em>🎁 you've got this</em>":""}</span><button class="chip" data-act="${g?"wgundo":"wgot"}" data-k="${esc(k)}">${g?"Undo":"I got it"}</button></li>`}).join("")}</ul>`:`<p class="muted">${esc(nick(o))} hasn't added anything yet.</p>`}</article>`:""}`}
+const FUC=[["home","🏡 Where we'd live"],["trip","✈️ Trips"],["goal","🎯 Goals"],["some","✨ Someday"]];let fuC="home";
+function vFuture(){const id=ME(),items=[];both().forEach(p=>Object.entries(L("fu",p)).forEach(([k,x])=>{if(x&&isStr(x.text))items.push({...x,k,who:p})}));items.sort((a,b)=>(+a.t||0)-(+b.t||0));
+ return `<article class="ch"><header><span class="num">Future board</span><h2>Our someday</h2></header><p class="intro">Pin where you'd live, trips you want, goals and dreams. Add a photo if you like. 3 points each.</p>
+  <div class="chips" id="fuCat">${FUC.map(([k,l])=>`<button class="chip ${fuC===k?"on":""}" data-act="fucat" data-k="${k}">${l}</button>`).join("")}</div>
+  <div class="row"><input class="in" id="fuIn" maxlength="120" placeholder="e.g. A flat with a view of the sea" style="flex:1;min-width:180px"></div>
+  <div class="row"><label class="btn ghost" style="display:inline-flex;align-items:center">Add a photo<input type="file" id="fuP" accept="image/*" hidden></label><span class="muted" id="fuPn"></span><button class="btn" data-act="fuadd">Pin it</button></div></article>
+ ${FUC.map(([c,l])=>{const it=items.filter(x=>(x.c||"some")===c);return it.length?`<article class="ch corkb"><header><span class="num">${l}</span></header><div class="pins">${it.map((x,i)=>`<div class="pin" style="transform:rotate(${(i%3-1)*2}deg)">${okImg(x.img)?`<img src="${x.img}" alt="" loading="lazy">`:""}<p>${esc(x.text)}</p><small>${esc(nick(x.who))}</small>${x.who===id?`<button class="x" data-act="fudel" data-k="${esc(x.k)}" aria-label="Remove">${delArm===x.k?"Sure?":"✕"}</button>`:""}</div>`).join("")}</div></article>`:""}).join("")}`}
+function vWish(){return vCoupons()+vWishlist()+vFuture()}
+
+/* ---------- hidden notes in the tank ---------- */
+const hiddenFor=me1=>{const o=partner();if(!o)return [];return Object.entries(L("hn",o)).filter(([k,x])=>x&&isStr(x.text)&&Number.isInteger(+x.i)&&!L("hf",ME())[k])};
+function jellyTap(i){const hit=hiddenFor().find(([k,x])=>+x.i===i);if(!hit){openJellyName(i);return}const [k,x]=hit,o=partner();
+ setDoc("hf",k,{t:Date.now()});sfx("seal");buzz([20,50,20]);const lb=$("lb");
+ lb.innerHTML=`<svg viewBox="-60 -50 120 140" width="110" aria-hidden="true"><g filter="url(#fx-gold)"><use href="#jf"/></g></svg><p class="hand" style="font-size:30px">You found ${esc(nick(o))}'s secret note!</p><div class="paper" style="max-width:420px;width:100%;color:#2b1631"><p>${esc(x.text)}</p></div><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Aww 💞</button></div>`;lb.hidden=false}
+function hnPanel(i){const id=ME(),o=partner();if(!o)return "";const mine=Object.entries(L("hn",id)).find(([k,x])=>x&&+x.i===i),left=hiddenFor().length;
+ return `${left?`<p style="font-size:15px">Not this one… ${esc(nick(o))} hid ${left===1?"a note":left+" notes"} somewhere else. Keep looking 👀</p>`:""}
+ <div style="max-width:360px;width:100%;border-top:1px solid #fff3;padding-top:12px;margin-top:6px">${mine?`<p>You hid a note here: “${esc(mine[1].text)}”<br><small>${L("hf",o)[mine[0]]?"Found ✓":"Not found yet 🤫"}</small></p><div class="row" style="justify-content:center"><button class="btn ghost" data-lb="hndel" data-k="${esc(mine[0])}">Take it back</button></div>`
+  :`<p>Or hide a secret note in this jellyfish for ${esc(nick(o))}</p><textarea id="hnIn" maxlength="300" placeholder="Something sweet…" style="width:100%;min-height:80px"></textarea><div class="row" style="justify-content:center"><button class="btn ghost" data-lb="hnsave" data-i="${i}">Hide it</button></div>`}</div>`}
+function tankHint(){const o=partner();if(!o)return "";const n=hiddenFor().length;return n?`<p class="hint">👀 ${esc(nick(o))} hid ${n===1?"a secret note":n+" secret notes"} in your jellyfish. Tap them to find ${n===1?"it":"them"}.</p>`:""}
+
+/* ---------- home photo ---------- */
+function homeBg(){const o=partner(),c=[S.players[ME()],o?S.players[o]:null].filter(p=>p&&okImg(p.bg)&&+p.bgT).sort((a,b)=>b.bgT-a.bgT)[0];return c?c.bg:null}
+function homeHero(names){const bg=homeBg();return bg?`<div class="homehero" style="background-image:url('${bg}')"><p class="home-names">${names}</p></div>`:`<p class="home-names">${names}</p>`}
+
+$("lb").addEventListener("click",async e=>{const b=e.target.closest("[data-lb]");if(!b)return;const k=b.dataset.lb;
+ if(k==="hnsave"){const t=($("hnIn")?.value||"").trim().slice(0,300);if(!t){toast("Write the note first.");return}const ok=await addDoc("hn",{i:+b.dataset.i,text:t,t:Date.now()});$("lb").hidden=true;if(ok)toast("Hidden 🤫 Let's see if they find it");return}
+ if(k==="hndel"){await delDoc("hn",b.dataset.k);$("lb").hidden=true;toast("Note taken back");return}});
+$("view").addEventListener("change",async e=>{const tg=e.target;
+ if(tg.id==="dpIn"){const f=tg.files&&tg.files[0];if(!f)return;try{const img=await shrink(f,900,170000);setDoc("dp",dstr(),{img,t:Date.now()});touch();sfx("bubble");toast("Posted 📸")}catch{toast("Couldn't read that photo.")}return}
+ if(tg.id==="bgIn"){const f=tg.files&&tg.files[0];if(!f)return;try{const img=await shrink(f,1100,200000);savePlayer({bg:img,bgT:Date.now()});toast("Home photo set 💞")}catch{toast("Couldn't read that photo.")}return}
+ if(tg.id==="fuP"){const n=$("fuPn");if(n)n.textContent=tg.files&&tg.files[0]?"Photo added ✓":"";return}});
 
 /* ---------- boot ---------- */
 function watch(id){

@@ -1,6 +1,6 @@
 // Lets the app open fast and work offline. The page is always fetched fresh
 // when online, so updates show up on the next open.
-const CACHE = "exs-v5";
+const CACHE = "exs-v6";
 const CORE = ["./", "index.html", "config.js", "firebase.js", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
