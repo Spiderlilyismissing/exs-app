@@ -560,6 +560,31 @@ button,a,label,input,select,textarea,summary{touch-action:manipulation}
 .rpt{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}.rpt th,.rpt td{padding:6px 4px;border-top:1px solid var(--line);text-align:center}.rpt th:first-child,.rpt td:first-child{text-align:left}.rpt td:not(:first-child){font-weight:800}
 .in.mini{display:inline-block;width:auto;min-height:32px;padding:2px 6px;margin:2px 2px}
 @media (max-width:520px){.srb{width:32px;height:32px}}
+.tabpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 10px}
+.sleep{background:linear-gradient(180deg,rgba(60,50,120,.12),transparent)}.am{border:2px solid rgba(245,185,66,.55)}.amq{font-family:"Playfair Display",serif;font-size:clamp(20px,5vw,26px);margin:6px 0}
+.ctin{padding:10px 12px;border-radius:12px;background:rgba(232,89,106,.1);margin:0 0 12px}.ctc{margin:12px 0;padding:18px;border-radius:18px;background:var(--bg);border:1px dashed var(--line);text-align:center}.ctc small{color:var(--soft)}.ctc p{font-family:"Playfair Display",serif;font-size:clamp(20px,5vw,26px);margin:6px 0 0}
+.gl{padding:12px 0;border-top:1px solid var(--line)}.glh{display:flex;justify-content:space-between;align-items:center}.glbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 4px}.glbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#f5b942);border-radius:8px;transition:width .4s}.gl small{color:var(--soft)}.gl.done .glbar i{background:#5bb36a}
+.wa{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}.wa small{display:block;color:var(--soft)}.wa.done b{text-decoration:none}.wa.on b::before{content:"▶ ";color:var(--acc)}
+.stars{display:flex;align-items:center;gap:2px;margin-top:4px}.star{background:none;border:0;font-size:22px;color:var(--line);cursor:pointer;padding:0 1px}.star.on{color:#f5b942}.stars small{margin-left:8px}
+.t3{display:grid;grid-template-columns:repeat(3,72px);gap:6px;justify-content:center;margin:10px 0}.t3c{height:72px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:34px;font-weight:800;color:var(--acc);cursor:pointer}.t3c:disabled{cursor:default;opacity:1}.t3c.w{background:rgba(245,185,66,.35)}
+.hgw{font-size:clamp(22px,7vw,32px);letter-spacing:4px;font-weight:800;text-align:center;margin:10px 0 4px;word-break:break-all}.hgk{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.hgk .chip{min-width:34px;justify-content:center;padding:4px}.hgk .ok{background:#5bb36a;color:#fff}.hgk .no{opacity:.35}
+.tqr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.ml{position:fixed;inset:0;z-index:50;background:#120d1c;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.ml[hidden]{display:none}.mlbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;animation:mlz 6s ease-out forwards}
+@keyframes mlz{from{transform:scale(1.08)}to{transform:scale(1)}}.mlbar{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:3px;z-index:2}.mlbar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}.mlbar i.d,.mlbar i.c{background:#fff}
+.mltx{position:relative;z-index:2;padding:24px 22px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75) 35%)}.mltx small{opacity:.8}.mltx h2{font-family:"Playfair Display",serif;font-size:clamp(28px,8vw,44px);margin:4px 0}.mltx p{margin:0 0 8px;opacity:.9}.mlsong{display:inline-block;color:#fff;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 12px;text-decoration:none;font-size:14px}
+.mlc{position:relative;z-index:2;display:flex;justify-content:center;gap:14px;padding:10px 0 max(18px,env(safe-area-inset-bottom));background:rgba(0,0,0,.75)}.mlc button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.bdi{display:inline-block;animation:bdi 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(245,185,66,.8))}@keyframes bdi{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg) scale(1.15)}}
+.bdh{background:linear-gradient(180deg,rgba(245,185,66,.22),transparent);border:2px solid rgba(245,185,66,.6)}.bdhero{text-align:center}.bdhero .bdi{font-size:44px}.bdhero h2{margin:6px 0}.btn.gift{font-size:17px;padding:12px 22px}.dmr.bdtoday{background:rgba(245,185,66,.15);border-radius:12px}
+.mebtn.bdme{position:relative}.mebtn.bdme::after{content:"🎂";position:absolute;top:-8px;right:-6px;font-size:16px;animation:bdi 1.6s ease-in-out infinite}
+.giftfx{position:fixed;inset:0;z-index:60;background:rgba(20,10,30,.6);display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}.giftbox{position:relative;z-index:2;background:var(--card);border-radius:24px;padding:26px 22px;max-width:360px;width:100%;text-align:center;animation:gpop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes gpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.cake{position:relative;width:180px;height:170px;margin:0 auto 10px;cursor:pointer}.cake .plate{position:absolute;bottom:0;left:0;right:0;height:12px;border-radius:50%;background:#e9e3ef}
+.cake .tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 8px 8px}.cake .t1{bottom:8px;width:160px;height:58px;background:linear-gradient(#f7c6d3 0 22%,#fff0f4 22% 30%,#f3a9bb 30%)}.cake .t2{bottom:62px;width:112px;height:46px;background:linear-gradient(#fff6e5 0 24%,#f5b942 24% 32%,#ffe3a3 32%)}
+.cake .candles{position:absolute;bottom:106px;left:50%;transform:translateX(-50%);display:flex;gap:22px}.cake .candles b{display:block;width:8px;height:28px;border-radius:3px;background:repeating-linear-gradient(45deg,#7fc8f8 0 4px,#fff 4px 8px)}
+.cake .flames{position:absolute;bottom:134px;left:50%;transform:translateX(-50%);display:flex;gap:22px}.cake .flames i{display:block;width:10px;height:16px;margin-left:-1px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(#fff6a8,#f5b942 55%,#e8596a);animation:fl .35s ease-in-out infinite alternate}.cake .flames.out i{animation:none;opacity:0;transition:opacity .4s}
+@keyframes fl{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.15,1.25) rotate(4deg)}}
+.conf{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:cf 3.2s linear infinite;z-index:1}@keyframes cf{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.bdi,.conf,.cake .flames i,.mebtn.bdme::after{animation:none}}
 .mcsw{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .jp2 .them{margin-top:10px}.dbadge{margin:14px 0 0;padding:8px 12px;border-radius:12px;background:rgba(245,185,66,.18);font-size:14px}
 .ijl{margin:14px 0 0}.ijl>div{padding:10px 0;border-top:1px solid var(--line)}.ijl dt{font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:8px}.ijl dd{margin:4px 0 0}.ijl small{display:block;color:var(--soft);margin-top:4px}
@@ -964,8 +989,9 @@ function renderBar(){
  const o=partner(),p=pts(ME())+(o?pts(o):0),t=tierInfo(p);
  $("rk").textContent=t.name;$("ps").textContent=p+" pts";$("pb").style.width=Math.min(100,(p-t.lo)/(t.hi-t.lo)*100)+"%";
  meCorner();
- $("tabs").innerHTML=TABS.map(([k,l])=>`<a href="#${k}" class="${k===route?"on":""}">${l}</a>`).join("");
- $("tabs").querySelector(".on")?.scrollIntoView({block:"nearest",inline:"nearest"});
+ {const vt=visTabs(),key=route+"|"+vt.map(t=>t[0]).join(",");if(renderBar.k!==key){renderBar.k=key; // only rebuild the tab bar when it actually changes
+  $("tabs").innerHTML=vt.map(([k,l])=>`<a href="#${k}" class="${k===route?"on":""}">${l}</a>`).join("");
+  $("tabs").querySelector(".on")?.scrollIntoView({block:"nearest",inline:"nearest"})}}
 }
 function banner(){
  return (navigator.onLine===false?`<div class="banner off">You're offline. You can still look around, and anything you add will send as soon as you're back online.</div>`:"")+banner0();
@@ -983,8 +1009,8 @@ function render(){
  renderBar();const v=$("view");
  if(mode==="loading"||(mode==="shared"&&!gotPlayers)){v.innerHTML=`<article class="ch"><p class="muted">Loading your world…</p></article>`;return}
  if(mode==="shared"&&me&&!S.players[me]){v.innerHTML=banner()+joinCard();return}
- const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vDates()+vCdManage()+vBucket(),story:vStory,val:()=>vVal()+vXh(),play:vPlay,close:()=>vClose()+vCallTime()+vReasons()+vGratitude()+vHabits()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:()=>vReport(false)+vUs(),talk:()=>vPause()+vTalk()+vApology(),me:vMe,search:vSearch,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:()=>vTrack()+vBadges()+vDrill()+vBQ()+(trk(ME())==="gf"?vGfGuide():vGuide()),grow:vGrow,ranks:vRanks}[route]||vToday;
- v.innerHTML=banner()+f();
+ const f={today:vToday,deep:vDeep,answers:vAnswers,games:vGames,dates:()=>vBirthdays()+vDates()+vCdManage()+vGoals()+vWatch()+vBucket(),story:vStory,val:()=>vVal()+vXh(),play:vPlay,close:()=>vClose()+vSleep()+vAm()+vCallTopics()+vCallTime()+vReasons()+vGratitude()+vHabits()+vJokes(),wish:vWish,letters:()=>vLetters()+vVideos(),us:()=>vReport(false)+vUs(),talk:()=>vPause()+vTalk()+vApology(),me:()=>vMe()+vTabPick(),search:vSearch,diary:()=>vDiary()+vMoodCal()+vJournal(),album:vAlbum,guide:()=>vTrack()+vBadges()+vDrill()+vBQ()+(trk(ME())==="gf"?vGfGuide():vGuide()),grow:vGrow,ranks:vRanks}[route]||vToday;
+ v.innerHTML=fastImgs(banner()+f());
  if(route==="guide")guideUpdate();
  if(route==="diary")drawMood();
  checkCele();afterRender();
@@ -1003,13 +1029,13 @@ function reveal(q){
 }
 function emoGrid(act,sel){return `<div class="emos">${EMO.map(e=>`<button class="emo ${sel===e[0]?"on":""}" data-act="${act}" data-m="${esc(e[0])}" aria-pressed="${sel===e[0]}">${moodPic(e[0],56)}<span>${esc(e[0])}</span></button>`).join("")}</div>`}
 
-const HOME=[["coming","Coming up",()=>vComing()],["tank","Jellyfish tank",()=>vTank()],["pulse","Together today",()=>vPulse()],["visit","Visit countdown",()=>vCountdown(true)],["cd","Pinned countdowns",()=>vCdHome()],["ow","Open-when reminder",()=>vOwHome()],["report","Weekly report card (Sun & Mon)",()=>vReportHome()],["sn","Sticky notes",()=>vStickies()],["dp","Daily photo drop",()=>vDrop()],["otd","On this day",()=>vOnThisDay()],["tip","Love tip",()=>vLoveTip()],["jc","Jellyfish collection",()=>vCollection()],["cnt","Counters",()=>vCounter()],["core","Question of the day & check-in",()=>vTodayCore()],["menu","Explore the app",()=>vMenu()]];
+const HOME=[["bd","Birthdays today",()=>vBdHome()],["am","Good-morning messages",()=>vAmHome()],["sleep","Sleep call timer",()=>vSleepHome()],["coming","Coming up",()=>vComing()],["tank","Jellyfish tank",()=>vTank()],["pulse","Together today",()=>vPulse()],["visit","Visit countdown",()=>vCountdown(true)],["cd","Pinned countdowns",()=>vCdHome()],["ow","Open-when reminder",()=>vOwHome()],["report","Weekly report card (Sun & Mon)",()=>vReportHome()],["sn","Sticky notes",()=>vStickies()],["dp","Daily photo drop",()=>vDrop()],["otd","On this day",()=>vOnThisDay()],["tip","Love tip",()=>vLoveTip()],["jc","Jellyfish collection",()=>vCollection()],["cnt","Counters",()=>vCounter()],["core","Question of the day & check-in",()=>vTodayCore()],["menu","Explore the app",()=>vMenu()]];
 let hmEdit=false;
 function homeCfg(){const h=S.players[ME()]?.hm||{},ks=HOME.map(x=>x[0]),o=(Array.isArray(h.o)?h.o:[]).filter(k=>ks.includes(k));ks.forEach((k,i)=>{if(!o.includes(k))o.splice(Math.min(i,o.length),0,k)});return {o,off:new Set((Array.isArray(h.off)?h.off:[]).filter(k=>ks.includes(k)))}}
 function vToday(){const c=homeCfg();return vPauseHome()+(hmEdit?vHomeEdit(c):"")+c.o.filter(k=>!c.off.has(k)).map(k=>HOME.find(x=>x[0]===k)[2]()).join("")+`<div class="row" style="justify-content:center;margin:-8px 0 24px"><button class="chip" data-act="hmedit">${hmEdit?"Done customising":"✏️ Customise Home"}</button></div>`}
-function vHomeEdit(c){return `<article class="ch"><header><span class="num">Customise Home</span><h2>Your Home, your way</h2></header><p class="intro">Turn cards off to keep Home short and quick. Use the arrows to reorder. Saves instantly.</p>
+function vHomeEdit(c){return `<article class="ch"><header><span class="num">Customise Home</span><h2>Your Home, your way</h2></header><p class="intro">Turn cards off to keep Home short and quick. Use the arrows to reorder. Saves instantly.</p><div class="row" style="margin-top:0"><button class="chip" data-act="hmall">Select all</button><button class="chip" data-act="hmnone">Clear all</button></div>
  ${c.o.map((k,i)=>{const h=HOME.find(x=>x[0]===k);return `<div class="hme"><label class="tog" style="margin:0;flex:1"><input type="checkbox" data-act="hmtog" data-k="${k}" ${c.off.has(k)?"":"checked"}> ${esc(h[1])}</label><button class="chip" data-act="hmmv" data-k="${k}" data-n="-1" ${i===0?"disabled":""} aria-label="Move up">↑</button><button class="chip" data-act="hmmv" data-k="${k}" data-n="1" ${i===c.o.length-1?"disabled":""} aria-label="Move down">↓</button></div>`}).join("")}
- <div class="row"><button class="btn" data-act="hmedit">Done</button><button class="chip" data-act="hmreset">Reset to default</button></div></article>`}
+ <div class="row"><button class="btn" data-act="hmedit">Done</button><button class="chip" data-act="hmall">Select all</button><button class="chip" data-act="hmnone">Clear all</button><button class="chip" data-act="hmreset">Reset to default</button></div></article>`}
 function vTodayCore(){
  const id=ME(),o=partner(),q=todayQ(),mine=ansOf(id,q),c=QC[q],mood=dayOf(id).mood,tm=o?dayOf(o).mood:null;
  const left=ALLQ.filter(x=>!ansOf(id,x)).length,dcount=Object.values(allAns(id)).filter(r=>r&&r.d&&isStr(r.a)).length;
@@ -1363,7 +1389,7 @@ function saveWeek(kind,hid,v){
 }
 
 /* ---------- shared lists: story, dates, letters, talks, check-ins, bucket list ---------- */
-const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm","cd","jp","ij","rj","rjp","rx","hb","xh","bq"];
+const LISTS=["ev","st","l","lo","tk","rp","ck","bk","bd","gs","tl","tg","vn","song","dp","sn","sns","vp","vpd","dm","cp","cpr","wl","wg","fu","hn","hf","ap","apa","fs","fsa","dr","tvm","cd","jp","ij","rj","rjp","rx","hb","xh","bq","am","amr","gl","glp","wa","war","hw","tq","bdy","bdo","bgn"];
 const L=(c,id)=>(S[c]||{})[id]||{};
 const both=()=>[ME(),partner()].filter(Boolean);
 const parseD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s||""));return m?new Date(+m[1],+m[2]-1,+m[3]):null};
@@ -1395,9 +1421,9 @@ function pickPhoto(input,M=900,LIM=160000){return new Promise(res=>{const f=inpu
 function sharedDate(k){const id=ME(),o=partner();const a=S.players[id]?.dates?.[k],b=o?S.players[o]?.dates?.[k]:null;return okDate(a)?a:okDate(b)?b:null}
 function allEvents(){
  const out=[];both().forEach(p=>Object.entries(L("ev",p)).forEach(([k,e])=>{if(e&&isStr(e.t)&&okDate(e.d))out.push({k,who:p,t:e.t,d:e.d,y:!!e.y})}));
- both().forEach(p=>{const b=S.players[p]?.bday;if(okDate(b))out.push({k:"bday-"+p,who:p,t:nick(p)+"'s birthday",d:b,y:true,auto:true})});
+ bdyAll().forEach(x=>out.push({k:"bday-"+x.k,who:x.by,t:bdLbl(x),d:x.d,y:x.rep!=="m",bm:x.rep==="m"?x:null,auto:true}));
  const met=sharedDate("met");if(met)out.push({k:"met",t:"The day we met",d:met,y:true,auto:true});
- return out.map(e=>({...e,next:nextOccur(e.d,e.y)})).filter(e=>e.next&&e.next>=todayD()).sort((a,b)=>a.next-b.next);
+return out.map(e=>({...e,next:e.bm?bdyNext(e.bm):nextOccur(e.d,e.y)})).filter(e=>e.next&&e.next>=todayD()).sort((a,b)=>a.next-b.next);
 }
 function vCounter(){
  const met=sharedDate("met"),again=sharedDate("again"),t=todayD(),nx=allEvents()[0];
@@ -1839,6 +1865,39 @@ async function act(b,ok){
  if(a==="hmedit"){hmEdit=!hmEdit;render();if(hmEdit)scrollTo({top:0});return}
  if(a==="hmtog"){const c=homeCfg(),k=b.dataset.k;if(!HOME.some(x=>x[0]===k))return;b.checked?c.off.delete(k):c.off.add(k);savePlayer({hm:{o:c.o,off:[...c.off]}});return}
  if(a==="hmmv"){const c=homeCfg(),k=b.dataset.k,i=c.o.indexOf(k),j=i+(+b.dataset.n);if(i<0||j<0||j>=c.o.length)return;[c.o[i],c.o[j]]=[c.o[j],c.o[i]];savePlayer({hm:{o:c.o,off:[...c.off]}});return}
+ if(a==="hmall"||a==="hmnone"){const c=homeCfg();savePlayer({hm:{o:c.o,off:a==="hmall"?[]:HOME.map(x=>x[0])}});return}
+ if(a==="tabtog"){const k=b.dataset.k,off=tabsOff();if(!TABS.some(t=>t[0]===k)||TAB_FIXED.includes(k))return;b.checked?off.delete(k):off.add(k);savePlayer({tf:[...off]});navBtns();return}
+ if(a==="taball"||a==="tabnone"){savePlayer({tf:a==="taball"?[]:TABS.map(t=>t[0]).filter(k=>!TAB_FIXED.includes(k))});navBtns();return}
+ if(a==="slgo"){const n=+b.dataset.n;if(!(n>0&&n<=180))return;zSet("sl",{until:Date.now()+n*60000,t:Date.now()});toast("Sleep timer on 🌙");return}
+ if(a==="slmore"){const z=Z(ME(),"sl");if(z&&+z.until>Date.now())zSet("sl",{until:+z.until+15*60000,t:Date.now()});return}
+ if(a==="slstop"){zSet("sl",{until:0,t:Date.now()});return}
+ if(a==="amadd"){const t=val("amX").slice(0,300),at=val("amT");if(!t||!/^\d\d:\d\d$/.test(at)){toast("Write a message and pick a time.");return}const d=$("amTom")?.checked?dstr(-1):dstr();if(await addDoc("am",{text:t,at,d,t:Date.now()}))toast("Set for "+(d===dstr()?"today":"tomorrow")+" at "+at+" ☀️");return}
+ if(a==="amseen"){const k=b.dataset.k;if(okId(k)){setDoc("amr",k,{t:Date.now()});sfx("bubble")}return}
+ if(a==="amdel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("am",k);return}
+ if(a==="ctcat"){ctCat=b.dataset.k;ctPick=null;render();return}
+ if(a==="ctnext"){const pool=CTOP.map((x,i)=>[x,i]).filter(([x])=>ctCat==="all"||x[0]===ctCat).filter(p=>p[1]!==ctPick);if(pool.length)ctPick=pool[Math.floor(Math.random()*pool.length)][1];render();return}
+ if(a==="ctsend"){if(ctPick!=null){zSet("ct",{i:ctPick,t:Date.now()});toast("Sent 📞")}return}
+ if(a==="gladd"){const t=val("glT").slice(0,60),n=+val("glN");if(!t||!(n>0)){toast("Add a goal and a target number.");return}if(await addDoc("gl",{title:t,target:Math.min(n,1e9),unit:val("glU").slice(0,12),t:Date.now()}))toast("Goal added 🎯");return}
+ if(a==="gldel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("gl",k);return}
+ if(a==="glp"||a==="glp1"){const w=b.dataset.w,k=b.dataset.k;if(!okId(k)||!both().includes(w))return;const g=L("gl",w)[k];if(!g)return;const n=a==="glp1"?1:+val("glA-"+k);if(!n||!isFinite(n)){toast("Type an amount.");return}
+  const key=glKey(w,k),before=glTotal(w,k),cur=+(L("glp",ME())[key]||{}).n||0;setDoc("glp",key,{n:Math.round((cur+n)*100)/100,t:Date.now()});if(before<+g.target&&before+n>=+g.target){toast("Goal reached! 🎉");sfx("cele")}else toast("Added");return}
+ if(a==="waadd"){const t=val("waT").slice(0,60);if(!t){toast("Type a title first.");return}await addDoc("wa",{title:t,st:"to",t:Date.now()});return}
+ if(a==="wast"){const k=b.dataset.k,x=L("wa",ME())[k];if(!okId(k)||!x||!["on","done"].includes(b.dataset.s))return;setDoc("wa",k,{...x,st:b.dataset.s});return}
+ if(a==="wadel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("wa",k);return}
+ if(a==="warate"){const k=b.dataset.k,n=+b.dataset.n;if(!okId(k)||!(n>=1&&n<=5))return;setDoc("war",k,{r:n,t:Date.now()});return}
+ if(a==="t3new"){if(!partner())return;zSet("ttt",{g:Date.now(),s:ME(),m:[]});return}
+ if(a==="t3m"){const G=t3Game(),i=+b.dataset.i;if(!G||G.win||G.draw||G.turn!==ME()||G.cells[i])return;zSet("ttt",{g:G.g,s:G.s,m:[...G.my,i]});buzz([10]);return}
+ if(a==="hwset"){const w=val("hwW").toUpperCase().replace(/[^A-Z ]/g,"").replace(/\s+/g," ").trim();if(w.replace(/ /g,"").length<3||w.length>16){toast("Use 3 to 16 letters.");return}setDoc("hw","cur",{w,hint:val("hwH").slice(0,40),g:Date.now(),t:Date.now()});const i=$("hwW");if(i)i.value="";toast("Word set 🤫");return}
+ if(a==="hgl"){const o=partner(),th=o&&L("hw",o).cur,c=b.dataset.l;if(!th||!/^[A-Z]$/.test(c))return;const z=Z(ME(),"hg"),l=z&&+z.g===+th.g?String(z.l||""):"";if(l.includes(c))return;zSet("hg",{g:+th.g,l:l+c});return}
+ if(a==="tqnew"){const sec=val("tqS").slice(0,40),cat=$("tqC")?.value||"thing";if(!sec){toast("Write your secret answer first.");return}setDoc("tq","cur",{sec,cat:cat.slice(0,20),g:Date.now(),ans:{},won:false,t:Date.now()});toast("Round started. Keep it secret 🤫");return}
+ if(a==="tqask"){const o=partner(),th=o&&L("tq",o).cur,q=val("tqQ").slice(0,100);if(!th||!q)return;const z=Z(ME(),"tqa"),qs=z&&+z.g===+th.g&&Array.isArray(z.qs)?z.qs:[];if(qs.length>=20)return;zSet("tqa",{g:+th.g,qs:[...qs,q]});return}
+ if(a==="tqans"){const x=L("tq",ME()).cur,i=+b.dataset.i,v=b.dataset.v;if(!x||!["Y","N","M"].includes(v)||!(i>=0&&i<20))return;setDoc("tq","cur",{...x,ans:{...(x.ans||{}),[i]:v}});return}
+ if(a==="tqwon"){const x=L("tq",ME()).cur;if(x){setDoc("tq","cur",{...x,won:true});sfx("cele")}return}
+ if(a==="mlopen"){mlOpen();return}
+ if(a==="bdadd"){const n=val("bdN").slice(0,30),d=val("bdD"),w=$("bdW")?.value,r=$("bdR")?.value==="m"?"m":"y";if(!n||!okDate(d)){toast("Add a name and a date.");return}if(await addDoc("bdy",{name:n,d,who:["me","them","other"].includes(w)?w:"other",rep:r,t:Date.now()}))toast("Birthday added 🎂");return}
+ if(a==="bddel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("bdy",k);return}
+ if(a==="giftopen"){const k=b.dataset.k;if(!okId(k))return;if(!L("bdo",ME())[k])setDoc("bdo",k,{t:Date.now()});giftShow(k);return}
+ if(a==="giftnote"){const k=b.dataset.k;if(!okId(k))return;setDoc("bgn",k,{text:val("bgN-"+k).slice(0,200),t:Date.now()});toast("Note saved. It goes with the cake 🎂");return}
  if(a==="hmreset"){savePlayer({hm:null});return}
  if(a==="trk"){const v=b.dataset.k==="gf"?"gf":"bf";bqCur=null;savePlayer({trk:v});return}
  if(a==="srgo"){const q=b.dataset.q;srQ=q;render();return}
@@ -1945,11 +2004,11 @@ async function loadGuide(){let x=null;
  if(!x){try{x=JSON.parse(localStorage.getItem("xguide:"+ME())||"null")}catch{}}
  guideAns=cleanGuide(x&&x.a);spots={};if(x&&x.s&&typeof x.s==="object")for(const k of Object.keys(x.s))if(/^\d+-\d+$/.test(k)&&x.s[k]===true)spots[k]=true;render()}
 // The arrows step through the pages in order, one at a time, like turning pages.
-const tabIdx=r=>Math.max(0,TABS.findIndex(t=>t[0]===r));
-function navBtns(){const i=tabIdx(route),pv=TABS[i-1],nx=TABS[i+1],bk=$("navBack"),fw=$("navFwd");
+const tabIdx=r=>Math.max(0,visTabs().findIndex(t=>t[0]===r));
+function navBtns(){const VT=visTabs(),i=tabIdx(route),pv=VT[i-1],nx=VT[i+1],bk=$("navBack"),fw=$("navFwd");
  bk.disabled=!pv;fw.disabled=!nx;bk.title=pv?"Back to "+pv[1]:"";fw.title=nx?"Next: "+nx[1]:"";bk.setAttribute("aria-label",pv?"Back to "+pv[1]:"Go back");fw.setAttribute("aria-label",nx?"Next: "+nx[1]:"Go forward")}
-$("navBack").addEventListener("click",()=>{const i=tabIdx(route);if(i>0)location.hash=TABS[i-1][0]});
-$("navFwd").addEventListener("click",()=>{const i=tabIdx(route);if(i<TABS.length-1)location.hash=TABS[i+1][0]});
+$("navBack").addEventListener("click",()=>{const i=tabIdx(route),VT=visTabs();if(i>0)location.hash=VT[i-1][0]});
+$("navFwd").addEventListener("click",()=>{const i=tabIdx(route),VT=visTabs();if(i<VT.length-1)location.hash=VT[i+1][0]});
 function go(){const h=(location.hash||"").slice(1);const r=TABS.some(t=>t[0]===h)?h:"today";
  const prev=route;if(jg)stopJelly(null);if(r!==route){const v=$("view"),dir=tabIdx(r)>=tabIdx(prev)?"slide-n":"slide-b";v.classList.remove("slide-n","slide-b");void v.offsetWidth;v.classList.add(dir);route=r;delArm=null;{const ae=document.activeElement;if(ae&&ae!==document.body&&$("view").contains(ae))ae.blur();pending=false}const top=$("view").offsetTop-110;if(window.scrollY>top)window.scrollTo({top:Math.max(0,top)})}route=r;navBtns();render()}
 window.addEventListener("hashchange",go);
@@ -1974,8 +2033,9 @@ function changePin(){if(jg)stopJelly(null);$("lb").hidden=true;$("lock").hidden=
 $("lcancel").addEventListener("click",()=>unlock());
 function unlock(){if(chg){chg=false;}$("lcancel").hidden=true;$("lock").hidden=true;$("app").hidden=false;fails=0;render()}
 $("keys").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"del"].map(k=>k===""?"<span></span>":`<button data-k="${k}" class="${k==="del"?"sm":""}" aria-label="${k==="del"?"Delete digit":k}">${k==="del"?"Delete":k}</button>`).join("");
+const preQ=[]; // keys typed while the app is still loading are kept and used once it is ready
 async function press(k){
- if(lstate==="wait")return;
+ if(lstate==="wait"){if(/^[0-9]$/.test(k)&&preQ.length<8){preQ.push(k);pin=(pin+k).slice(-4);dots()}else if(k==="del"){preQ.pop();pin=pin.slice(0,-1);dots()}return}
  if(Date.now()<coolUntil){lockMsg("Too many tries. Wait "+Math.ceil((coolUntil-Date.now())/1000)+"s");return}
  if(k==="del"){pin=pin.slice(0,-1);dots();return}
  if(pin.length>=4)return;pin+=k;dots();if(pin.length<4)return;
@@ -2214,7 +2274,7 @@ function vTwo(){const id=ME(),o=partner();
   <div class="row"><button class="btn" data-act="tladd">Post it</button></div></article>
  ${o?`<article class="ch"><header><span class="num">From ${esc(nick(o))}</span><h2>Guess the lie</h2></header>${theirs.length?theirs.map(([k,x])=>tcard(k,x,false)).join(""):`<p class="muted">Nothing yet.</p>`}</article>`:""}
  ${mine.length?`<article class="ch"><header><span class="num">Yours</span><h2>Your rounds</h2></header>${mine.map(([k,x])=>tcard(k,x,true)).join("")}</article>`:""}`}
-function vPlay(){return vPlayLive()+vWord()+vKnow()+vTod()+vQuiz()+vSentence()+vDraw()+vWheel()+vTwo()}
+function vPlay(){return vPlayLive()+vWord()+vT3()+vKnow()+vHang()+vTQ()+vTod()+vQuiz()+vSentence()+vDraw()+vWheel()+vTwo()}
 
 /* ---------- Closer: voice notes, playlist, distance, what's new ---------- */
 let recS=null,vnDraft=null;
@@ -2440,12 +2500,12 @@ const stImgs=e=>[e.img,...(Array.isArray(e.imgs)?e.imgs:[])].filter(okImg);
 const stDays=e=>{const a=Array.isArray(e.ds)?e.ds.filter(okDate):[];return a.length?[...new Set([e.d,...a])].sort():[e.d]};
 function storyAll(){const items=[];both().forEach(p=>Object.entries(L("st",p)).forEach(([k,e])=>{if(e&&isStr(e.title)&&okDate(e.d))items.push({...e,k,who:p})}));return items.sort((a,b)=>a.d.localeCompare(b.d)||(+a.c||0)-(+b.c||0))}
 function rawEvents(){const out=[];both().forEach(p=>Object.values(L("ev",p)).forEach(e=>{if(e&&isStr(e.t)&&okDate(e.d))out.push({t:e.t,d:e.d,y:!!e.y,i:"📌"})}));
- both().forEach(p=>{const b=S.players[p]?.bday;if(okDate(b))out.push({t:nick(p)+"'s birthday",d:b,y:true,i:"🎂"})});
+ bdyAll().forEach(x=>out.push({t:bdLbl(x),d:x.d,y:x.rep!=="m",m:x.rep==="m",i:"🎂"}));
  [["met","The day we met","⭐"],["again","Talking again","💬"]].forEach(([k,t,i])=>{const d=sharedDate(k);if(d)out.push({t,d,y:true,i})});const bt=backTogether();if(bt)out.push({t:"Back together",d:bt,y:true,i:"💞"});return out}
 const mKey=(y,m)=>y+"-"+String(m+1).padStart(2,"0")+"-";
 function dayMap(y,m){const out={},key=d=>out[d]=out[d]||{st:[],ev:[],ph:[]},pre=mKey(y,m);
  storyAll().forEach(e=>stDays(e).forEach(d=>{if(d.startsWith(pre))key(d).st.push(e)}));
- rawEvents().forEach(e=>{if(e.y){if(+e.d.slice(0,4)<=y&&e.d.slice(5,7)===pre.slice(5,7))key(pre+e.d.slice(8)).ev.push(e)}else if(e.d.startsWith(pre))key(e.d).ev.push(e)});
+ rawEvents().forEach(e=>{if(e.m){const dd=+e.d.slice(8),last=new Date(y,m+1,0).getDate(),day=pre+String(Math.min(dd,last)).padStart(2,"0");if(day>=e.d)key(day).ev.push(e)}else if(e.y){if(+e.d.slice(0,4)<=y&&e.d.slice(5,7)===pre.slice(5,7))key(pre+e.d.slice(8)).ev.push(e)}else if(e.d.startsWith(pre))key(e.d).ev.push(e)});
  allPhotos().forEach(p=>{const d=ymd(new Date(+p.t||0));if(d.startsWith(pre))key(d).ph.push(p)});return out}
 const longD=d=>{const x=parseD(d);return x?x.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}):""};
 const shortD=d=>{const x=parseD(d);return x?x.toLocaleDateString(undefined,{day:"numeric",month:"short"}):""};
@@ -2453,7 +2513,7 @@ const daysLabel=ds=>ds.length===1?fmtD(ds[0]):ds.length<=4?ds.map(shortD).join("
 function vStoryHead(){const items=storyAll(),ph=items.reduce((s,e)=>s+stImgs(e).length,0);
  return `<article class="ch story-head"><header><span class="num">Our story</span><h2>Every chapter of us</h2></header>
   <div class="seg" role="tablist">${[["cal","📅 Calendar"],["tl","✨ Timeline"],["dates","💗 Our dates"]].map(([k,l])=>`<button role="tab" aria-selected="${storyView===k}" class="${storyView===k?"on":""}" data-act="sview" data-k="${k}">${l}</button>`).join("")}</div>
-  <p class="muted" style="margin:10px 0 0;text-align:center">${plural(items.length,"moment")} · ${plural(ph,"photo")}${items.length?" · since "+esc(fmtD(items[0].d)):""}</p></article>`}
+  <p class="muted" style="margin:10px 0 0;text-align:center">${plural(items.length,"moment")} · ${plural(ph,"photo")}${items.length?" · since "+esc(fmtD(items[0].d)):""}</p>${items.length?`<div class="row" style="justify-content:center"><button class="btn" data-act="mlopen">▶ Memory lane</button></div>`:""}</article>`}
 function vCal(){const t=todayD();if(!calM)calM=[t.getFullYear(),t.getMonth()];const [y,m]=calM,map=dayMap(y,m),first=new Date(y,m,1),start=(first.getDay()+6)%7,n=new Date(y,m+1,0).getDate();
  const wd=Array.from({length:7},(_,i)=>new Date(2024,0,1+i).toLocaleDateString(undefined,{weekday:"narrow"}));
  let cells="";for(let i=0;i<start;i++)cells+=`<span class="cday empty"></span>`;
@@ -2813,7 +2873,7 @@ function dlBackup(){const lists={};LISTS.forEach(c=>lists[c]=S[c]||{});
 
 /* ---------- profile in the corner ---------- */
 function meCorner(){const x=S.players[ME()]||{},av=$("meAv"),nm=$("meNm");if(!av)return;
- const key=(okImg(x.photo)?x.photo.length+x.photo.slice(-24):"")+"|"+nick(ME());if(meCorner.k===key)return;meCorner.k=key;
+ const bd=bdyToday().some(b=>b.whoId===ME()),key=(okImg(x.photo)?x.photo.length+x.photo.slice(-24):"")+"|"+nick(ME())+"|"+bd;if(meCorner.k===key)return;meCorner.k=key;$("meBtn").classList.toggle("bdme",bd);
  av.innerHTML=okImg(x.photo)?`<img src="${x.photo}" alt="">`:esc(nick(ME()).slice(0,1).toUpperCase()||"?");nm.textContent=S.players[ME()]?nick(ME()):""}
 function meMenu(open){const m=$("meMenu"),b=$("meBtn");if(!m)return;if(open==null)open=m.hidden;
  if(open){const id=ME(),x=S.players[id]||{};
@@ -2915,6 +2975,177 @@ let saverRan=0;
 function runSaver(){if(!prefOn("xsaver",true)||!db||!me)return;const cut=dstr(90),old=Object.keys(L("dp",ME())).filter(k=>okDate(k)&&k<cut);old.forEach(k=>delDoc("dp",k))}
 function storageLine(){const id=ME();let n=0;try{LISTS.forEach(c=>n+=JSON.stringify(L(c,id)).length);n+=JSON.stringify(S.days[id]||{}).length+JSON.stringify(S.diary[id]||[]).length+JSON.stringify(S.photos[id]||[]).length+JSON.stringify(S.ans[id]||{}).length}catch{}
  const mb=n/1048576;return `You're using about ${mb<.1?"0.1":mb.toFixed(1)} MB of space. Your free plan has 1 GB shared between you, so there's plenty of room.`}
+
+/* ---------- photos: big inline images become short cached links, so redrawing the screen stays fast ---------- */
+const IMGC=new Map();
+function imgUrl(d){let u=IMGC.get(d);if(u)return u;try{const i=d.indexOf(","),mime=d.slice(5,d.indexOf(";")),bin=atob(d.slice(i+1)),a=new Uint8Array(bin.length);for(let j=0;j<bin.length;j++)a[j]=bin.charCodeAt(j);u=URL.createObjectURL(new Blob([a],{type:mime}))}catch{u=d}IMGC.set(d,u);return u}
+const IMGRE=/<img src="(data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+)"/g;
+const fastImgs=h=>h.indexOf('src="data:image')<0?h:h.replace(IMGRE,(m,d)=>'<img decoding="async" src="'+imgUrl(d)+'"');
+
+/* ---------- tabs you can hide ---------- */
+const TAB_FIXED=["today","me"];
+const tabsOff=()=>{const t=S.players[ME()]?.tf;return new Set(Array.isArray(t)?t.filter(k=>TABS.some(x=>x[0]===k)&&!TAB_FIXED.includes(k)):[])};
+const visTabs=()=>{const off=tabsOff();return TABS.filter(t=>!off.has(t[0]))};
+function vTabPick(){const off=tabsOff();return `<article class="ch"><header><span class="num">Tabs</span><h2>Pick the tabs you use</h2></header>
+ <p class="intro">Untick tabs to hide them from the bar at the top. Nothing is deleted, and you can bring them back any time. Today and Profile always stay.</p>
+ <div class="row" style="margin-top:0"><button class="chip" data-act="taball">Select all</button><button class="chip" data-act="tabnone">Clear all</button></div>
+ <div class="tabpick">${TABS.map(([k,l])=>`<label class="tog"><input type="checkbox" data-act="tabtog" data-k="${k}" ${off.has(k)?"":"checked"} ${TAB_FIXED.includes(k)?"disabled":""}> ${esc(l)}</label>`).join("")}</div></article>`}
+
+/* ---------- sleep call timer & good-morning messages ---------- */
+function slActive(p){const z=Z(p,"sl");return z&&+z.until>Date.now()?+z.until:0}
+function vSleep(){const o=partner();if(!o)return "";const id=ME(),mine=slActive(id),th=slActive(o);
+ return `<article class="ch sleep"><header><span class="num">Sleep call 🌙</span><h2>${mine?"Drifting off…":"Falling asleep on call?"}</h2></header>
+  ${mine?`<p class="pzt" data-until="${mine}">${mmss(mine-Date.now())}</p><p class="intro" style="text-align:center">When the timer ends, your phone buzzes gently to remind you to hang up. ${esc(nick(o))} can see it's running.</p>
+   <div class="row" style="justify-content:center"><button class="chip" data-act="slmore">+15 min</button><button class="chip" data-act="slstop">Stop</button></div>`
+  :`<p class="intro">Start a timer when you're on a call in bed. It tells ${esc(nick(o))} you're winding down and reminds you to hang up.</p><div class="chips">${[15,30,45,60,90].map(m=>`<button class="chip" data-act="slgo" data-n="${m}">${m} min</button>`).join("")}</div>`}
+  ${th?`<p class="muted" style="margin-top:10px">💤 ${esc(nick(o))}'s sleep timer: <b data-until="${th}">${mmss(th-Date.now())}</b> left</p>`:""}</article>`}
+function vSleepHome(){const o=partner();if(!o)return "";const t=slActive(o);return t?`<article class="ch sleep"><a href="#close" style="color:inherit;text-decoration:none;display:block;text-align:center">💤 ${esc(nick(o))} is falling asleep on call · <b data-until="${t}">${mmss(t-Date.now())}</b></a></article>`:""}
+const amDue=x=>x&&okDate(x.d)&&/^\d\d:\d\d$/.test(x.at)&&(x.d<dstr()||(x.d===dstr()&&new Date().toTimeString().slice(0,5)>=x.at));
+function amWaiting(){const o=partner();if(!o)return [];return Object.entries(L("am",o)).filter(([k,x])=>amDue(x)&&!L("amr",ME())[k]&&x.d>=dstr(3)).sort((a,b)=>(+a[1].t||0)-(+b[1].t||0))}
+function vAmHome(){const o=partner(),w=amWaiting();if(!w.length)return "";return w.map(([k,x])=>`<article class="ch am"><header><span class="num">☀️ Good morning from ${esc(nick(o))}</span></header><p class="amq">${esc(x.text)}</p><div class="row"><button class="btn" data-act="amseen" data-k="${esc(k)}">Aww 💛</button></div></article>`).join("")}
+function vAm(){const o=partner();if(!o)return "";const id=ME(),mine=Object.entries(L("am",id)).filter(([k,x])=>x&&x.d>=dstr(2)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0)).slice(0,4);
+ return `<article class="ch"><header><span class="num">Good-morning alarm</span><h2>Be the first thing they see</h2></header>
+  <p class="intro">Write a message now. It stays hidden until the time you pick, then it's waiting on ${esc(nick(o))}'s Home when they wake up.</p>
+  <textarea id="amX" maxlength="300" style="min-height:70px" placeholder="Good morning, sleepyhead…"></textarea>
+  <div class="row"><label class="lbl" style="margin:0">Show at<input class="in" type="time" id="amT" value="07:00" style="max-width:130px"></label><label class="chk"><input type="checkbox" id="amTom" checked> Tomorrow</label><button class="btn" data-act="amadd">Set it</button></div>
+  ${mine.map(([k,x])=>`<div class="dmr"><span class="res">☀️</span><div><b style="font-weight:600">${esc(x.text)}</b><small>${esc(fmtD(x.d))} at ${esc(x.at)} · ${L("amr",o)[k]?"Seen 💛":amDue(x)?"Waiting for them":"Not shown yet"}</small></div><button class="x" data-act="amdel" data-k="${esc(k)}" aria-label="Delete">${delArm===k?"Sure?":"✕"}</button></div>`).join("")}</article>`}
+let slBuzzed=0,amNoted=new Set();
+setInterval(()=>{const m=slActive(ME()),z=Z(ME(),"sl");if(z&&+z.until&&+z.until<=Date.now()&&slBuzzed!==+z.until&&Date.now()-z.until<60000){slBuzzed=+z.until;buzz&&buzz([200,100,200]);toast("Time to hang up 💤 Goodnight");showNote("Sleep call","Time to hang up 💤 Goodnight","close")}
+ if(partner())amWaiting().forEach(([k,x])=>{if(!amNoted.has(k)){amNoted.add(k);if(Date.now()-(+x.t||0)>60000&&document.hidden)showNote("Good morning ☀️","From "+nick(partner())+": "+x.text,"today");if(route==="today")soon()}})},5000);
+
+/* ---------- call topics ---------- */
+const CTOP=[["💭 Deep","What's something you've changed your mind about this year?"],["💭 Deep","When do you feel most like yourself?"],["💭 Deep","What's a fear you've never said out loud?"],["💭 Deep","What does a perfect ordinary day look like for you?"],["💭 Deep","What's something you wish people asked you about more?"],["💭 Deep","Which moment in your life would you relive if you could?"],["💭 Deep","What's the kindest thing a stranger has done for you?"],["💭 Deep","What do you need more of right now?"],
+ ["😂 Fun","If we were a Valorant duo skin line, what would it be called?"],["😂 Fun","What's the weirdest food combo you secretly love?"],["😂 Fun","Which fictional world would you move into?"],["😂 Fun","What's your most useless talent?"],["😂 Fun","If you had a theme song when you walked in, what would it be?"],["😂 Fun","What would your villain name be?"],["😂 Fun","What's the dumbest way you've ever hurt yourself?"],["😂 Fun","If animals could talk, which would be the rudest?"],
+ ["🌅 Future","Where do you see us in five years, honestly?"],["🌅 Future","What's a trip we have to take together?"],["🌅 Future","What would our first home look like?"],["🌅 Future","What's one thing you want to learn before you're 30?"],["🌅 Future","What tradition would you want us to start?"],["🌅 Future","What's a goal you're scared to say out loud?"],
+ ["💞 Us","When did you first realise you liked me?"],["💞 Us","What's your favourite memory of us so far?"],["💞 Us","What's something small I do that you love?"],["💞 Us","What's one thing we should do more of?"],["💞 Us","What did you think of me the very first time we talked?"],["💞 Us","What song reminds you of us and why?"],["💞 Us","What's a moment you felt really close to me?"],["💞 Us","What makes you feel most loved by me?"],
+ ["🎮 Valorant","Which agent fits my personality best?"],["🎮 Valorant","Best game we ever played together?"],["🎮 Valorant","If you could delete one map forever, which one?"],["🎮 Valorant","What would you do with a free Radiant account for a day?"],["🎮 Valorant","Who would win a 1v1 between us, really?"]];
+let ctPick=null,ctCat="all";
+function vCallTopics(){const o=partner(),their=o?Z(o,"ct"):null,show=their&&+their.t>Date.now()-864e5&&CTOP[+their.i];const pool=CTOP.map((x,i)=>[x,i]).filter(([x])=>ctCat==="all"||x[0]===ctCat);if(ctPick==null||!pool.some(p=>p[1]===ctPick))ctPick=pool[Math.floor(Math.random()*pool.length)][1];const c=CTOP[ctPick];
+ return `<article class="ch"><header><span class="num">Call topics</span><h2>Something to talk about</h2></header>
+  ${show?`<p class="ctin">📞 ${esc(nick(o))} wants to talk about: <b>${esc(show[1])}</b></p>`:""}
+  <div class="chips">${["all",...new Set(CTOP.map(x=>x[0]))].map(k=>`<button class="chip ${ctCat===k?"on":""}" data-act="ctcat" data-k="${esc(k)}">${k==="all"?"All":esc(k)}</button>`).join("")}</div>
+  <div class="ctc"><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div>
+  <div class="row"><button class="btn ghost" data-act="ctnext">Another one</button>${o?`<button class="btn" data-act="ctsend">Send to ${esc(nick(o))}</button>`:""}</div></article>`}
+
+/* ---------- goals together ---------- */
+const glKey=(p,k)=>(p.slice(0,12)+k).slice(0,64);
+function glTotal(p,k){return both().reduce((a,q)=>a+(+(L("glp",q)[glKey(p,k)]||{}).n||0),0)}
+function vGoals(){const id=ME(),items=[];both().forEach(p=>Object.entries(L("gl",p)).forEach(([k,x])=>{if(x&&isStr(x.title)&&+x.target>0)items.push({...x,k,who:p})}));items.sort((a,b)=>(+a.t||0)-(+b.t||0));
+ return `<article class="ch"><header><span class="num">Goals together</span><h2>What we're working towards</h2></header>
+  <p class="intro">Saving for a visit, a rank to hit, calls this month. Either of you can add progress.</p>
+  <div class="form2"><label>Goal<input class="in" id="glT" maxlength="60" placeholder="e.g. Save for my visit"></label><label>Target<input class="in" id="glN" type="number" min="1" inputmode="decimal" placeholder="e.g. 3000"></label></div>
+  <div class="row" style="margin-top:6px"><input class="in" id="glU" maxlength="12" placeholder="Unit (R, games, km…)" style="max-width:180px"><button class="btn" data-act="gladd">Add goal</button></div>
+  ${items.map(x=>{const tot=glTotal(x.who,x.k),pc=Math.min(100,Math.round(tot/+x.target*100)),mine=+(L("glp",id)[glKey(x.who,x.k)]||{}).n||0,u=isStr(x.unit)?x.unit:"";const fmt=n=>(u==="R"||u==="$"?u+n:n+(u?" "+u:""));
+   return `<div class="gl ${pc>=100?"done":""}"><div class="glh"><b>${esc(x.title)}${pc>=100?" 🎉":""}</b>${x.who===id?`<button class="x" data-act="gldel" data-k="${esc(x.k)}" aria-label="Delete goal">${delArm===x.k?"Sure?":"✕"}</button>`:""}</div>
+    <div class="glbar"><i style="width:${pc}%"></i></div><small>${esc(fmt(Math.round(tot*100)/100))} of ${esc(fmt(+x.target))} · ${pc}% · you added ${esc(fmt(mine))}</small>
+    <div class="row" style="margin-top:6px"><input class="in" type="number" inputmode="decimal" id="glA-${esc(x.k)}" placeholder="Add amount" style="max-width:140px"><button class="chip" data-act="glp" data-w="${esc(x.who)}" data-k="${esc(x.k)}">Add</button><button class="chip" data-act="glp1" data-w="${esc(x.who)}" data-k="${esc(x.k)}">+1</button></div></div>`}).join("")}</article>`}
+
+/* ---------- watchlist ---------- */
+function vWatch(){const id=ME(),o=partner(),items=[];both().forEach(p=>Object.entries(L("wa",p)).forEach(([k,x])=>{if(x&&isStr(x.title))items.push({...x,k,who:p})}));
+ const st=x=>["to","on","done"].includes(x.st)?x.st:"to",order={on:0,to:1,done:2};items.sort((a,b)=>order[st(a)]-order[st(b)]||(+b.t||0)-(+a.t||0));
+ const rk=x=>(x.who.slice(0,12)+x.k).slice(0,64),rate=(p,x)=>+(L("war",p)[rk(x)]||{}).r||0;
+ return `<article class="ch"><header><span class="num">Watchlist</span><h2>Things to watch together</h2></header>
+  <div class="row" style="margin-top:0"><input class="in" id="waT" maxlength="60" placeholder="Movie, show or anime" style="flex:1;min-width:180px"><button class="btn" data-act="waadd">Add</button></div>
+  ${items.length?items.map(x=>`<div class="wa ${st(x)}"><div><b>${esc(x.title)}</b><small>${{to:"To watch",on:"Watching now",done:"Watched"}[st(x)]} · added by ${esc(nick(x.who))}</small>
+   ${st(x)==="done"?`<div class="stars">${[1,2,3,4,5].map(n=>`<button class="star ${rate(id,x)>=n?"on":""}" data-act="warate" data-k="${esc(rk(x))}" data-n="${n}" aria-label="${n} stars">★</button>`).join("")}${o&&rate(o,x)?`<small>${esc(nick(o))}: ${"★".repeat(rate(o,x))}</small>`:""}</div>`:""}</div>
+   ${x.who===id?`<div class="row" style="margin:0;gap:4px">${st(x)!=="on"&&st(x)!=="done"?`<button class="chip" data-act="wast" data-k="${esc(x.k)}" data-s="on">Watching</button>`:""}${st(x)!=="done"?`<button class="chip" data-act="wast" data-k="${esc(x.k)}" data-s="done">Watched</button>`:""}<button class="x" data-act="wadel" data-k="${esc(x.k)}" aria-label="Delete">${delArm===x.k?"Sure?":"✕"}</button></div>`:""}</div>`).join(""):`<p class="muted">Nothing yet. What's first?</p>`}</article>`}
+
+/* ---------- mini games: tic-tac-toe ---------- */
+const T3L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function t3Game(){const o=partner();if(!o)return null;const a=Z(ME(),"ttt"),b=Z(o,"ttt");const g=[a,b].filter(x=>x&&+x.g>0).sort((x,y)=>+y.g-+x.g)[0];if(!g)return null;
+ const mv=p=>{const z=Z(p,"ttt");return z&&+z.g===+g.g&&Array.isArray(z.m)?z.m.filter(i=>Number.isInteger(i)&&i>=0&&i<9):[]};
+ const cells=Array(9).fill(null),X=g.s===ME()?ME():o,O=X===ME()?o:ME();mv(X).forEach(i=>{if(!cells[i])cells[i]="X"});mv(O).forEach(i=>{if(!cells[i])cells[i]="O"});
+ const win=T3L.find(l=>cells[l[0]]&&cells[l[0]]===cells[l[1]]&&cells[l[1]]===cells[l[2]]),n=cells.filter(Boolean).length,turn=n%2===0?X:O;
+ return {g:+g.g,s:g.s,cells,X,O,win,winner:win?(cells[win[0]]==="X"?X:O):null,draw:!win&&n===9,turn,my:mv(ME())}}
+function vT3(){const o=partner();if(!o)return "";const G=t3Game(),me_=ME();
+ if(!G)return `<article class="ch"><header><span class="num">Tic-tac-toe</span><h2>Quick game?</h2></header><div class="row"><button class="btn" data-act="t3new">Start a game</button></div></article>`;
+ const st=G.winner?(G.winner===me_?"You win! 🎉":esc(nick(o))+" wins this one"):G.draw?"It's a draw":G.turn===me_?"Your turn":"Waiting for "+esc(nick(o))+"…";
+ return `<article class="ch"><header><span class="num">Tic-tac-toe · you're ${G.X===me_?"X":"O"}</span><h2>${st}</h2></header>
+  <div class="t3">${G.cells.map((c,i)=>`<button class="t3c ${G.win&&G.win.includes(i)?"w":""}" data-act="t3m" data-i="${i}" ${c||G.win||G.draw||G.turn!==me_?"disabled":""} aria-label="Square ${i+1}${c?" "+c:""}">${c||""}</button>`).join("")}</div>
+  <div class="row" style="justify-content:center"><button class="chip" data-act="t3new">New game</button></div></article>`}
+
+/* ---------- mini games: hangman ---------- */
+function vHang(){const o=partner();if(!o)return "";const id=ME(),mine=L("hw",id).cur,th=L("hw",o).cur;
+ const prog=(w,letters)=>{const ls=new Set(String(letters||""));const wrong=[...ls].filter(c=>!w.includes(c)).length,solved=[...w].every(c=>c===" "||ls.has(c));return {ls,wrong,solved,lost:wrong>=6}};
+ let guess="";if(th&&/^[A-Z ]{3,16}$/.test(th.w)){const z=Z(id,"hg"),letters=z&&+z.g===+th.g?z.l:"",P=prog(th.w,letters);
+  guess=`<h3 class="grp">Guess ${esc(nick(o))}'s word</h3>${isStr(th.hint)?`<p class="muted" style="margin:0">Hint: ${esc(th.hint)}</p>`:""}
+   <p class="hgw">${[...th.w].map(c=>c===" "?"&nbsp;&nbsp;":(P.ls.has(c)||P.lost?c:"_")).join(" ")}</p><p class="muted">${"❤️".repeat(Math.max(0,6-P.wrong))}${"🖤".repeat(Math.min(6,P.wrong))}</p>
+   ${P.solved?`<p class="love hand">You got it! 🎉</p>`:P.lost?`<p class="love hand">Out of lives. The word was ${esc(th.w)}.</p>`:`<div class="hgk">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>`<button class="chip ${P.ls.has(c)?(th.w.includes(c)?"ok":"no"):""}" data-act="hgl" data-l="${c}" ${P.ls.has(c)?"disabled":""}>${c}</button>`).join("")}</div>`}`}
+ else guess=`<p class="muted">${esc(nick(o))} hasn't set a word for you yet.</p>`;
+ let status="";if(mine&&/^[A-Z ]{3,16}$/.test(mine.w)){const z=Z(o,"hg"),P=prog(mine.w,z&&+z.g===+mine.g?z.l:"");status=`<p class="muted">Your word “${esc(mine.w)}”: ${P.solved?esc(nick(o))+" got it 🎉":P.lost?esc(nick(o))+" ran out of lives":esc(nick(o))+" has "+(6-P.wrong)+" lives left"}</p>`}
+ return `<article class="ch"><header><span class="num">Hangman</span><h2>Guess my word</h2></header>${guess}
+  <h3 class="grp" style="margin-top:16px">Set a word for ${esc(nick(o))}</h3>${status}
+  <div class="form2"><label>Word<input class="in" id="hwW" maxlength="16" placeholder="e.g. JELLYFISH" style="text-transform:uppercase"></label><label>Hint (optional)<input class="in" id="hwH" maxlength="40"></label></div>
+  <div class="row"><button class="btn ghost" data-act="hwset">${mine?"Set a new word":"Set word"}</button></div></article>`}
+
+/* ---------- mini games: 20 questions ---------- */
+function vTQ(){const o=partner();if(!o)return "";const id=ME(),mine=L("tq",id).cur,th=L("tq",o).cur;let html="";
+ if(th&&isStr(th.cat)&&+th.g){const z=Z(id,"tqa"),qs=z&&+z.g===+th.g&&Array.isArray(z.qs)?z.qs.filter(isStr):[],ans=th.ans||{};
+  html+=`<h3 class="grp">${esc(nick(o))} is thinking of a ${esc(th.cat)}</h3>${qs.map((q,i)=>`<div class="tqr"><span>${i+1}. ${esc(q)}</span><b>${{Y:"Yes",N:"No",M:"Sort of"}[ans[i]]||"…"}</b></div>`).join("")}
+   ${th.won?`<p class="love hand">You guessed it! It was ${esc(th.sec||"")} 🎉</p>`:qs.length>=20?`<p class="muted">20 questions used. Make your final guess out loud!</p>`:`<div class="row"><input class="in" id="tqQ" maxlength="100" placeholder="Is it…?" style="flex:1;min-width:180px"><button class="btn" data-act="tqask">Ask (${20-qs.length} left)</button></div>`}`}
+ if(mine&&isStr(mine.cat)&&+mine.g){const z=Z(o,"tqa"),qs=z&&+z.g===+mine.g&&Array.isArray(z.qs)?z.qs.filter(isStr):[],ans=mine.ans||{};
+  html+=`<h3 class="grp" style="margin-top:16px">You're thinking of: ${esc(mine.sec)}</h3>${qs.length?qs.map((q,i)=>`<div class="tqr"><span>${i+1}. ${esc(q)}</span>${ans[i]?`<b>${{Y:"Yes",N:"No",M:"Sort of"}[ans[i]]}</b>`:`<span class="row" style="margin:0;gap:4px">${[["Y","Yes"],["N","No"],["M","Sort of"]].map(([k,l])=>`<button class="chip" data-act="tqans" data-i="${i}" data-v="${k}">${l}</button>`).join("")}</span>`}</div>`).join(""):`<p class="muted">Waiting for ${esc(nick(o))}'s first question…</p>`}
+   ${mine.won?`<p class="love hand">${esc(nick(o))} got it! 🎉</p>`:`<div class="row"><button class="chip" data-act="tqwon">${esc(nick(o))} guessed it!</button></div>`}`}
+ return `<article class="ch"><header><span class="num">20 questions</span><h2>What am I thinking of?</h2></header>${html||`<p class="muted">Nobody's playing yet. Think of something and start.</p>`}
+  <h3 class="grp" style="margin-top:16px">${mine?"Start a new round":"Start a round"}</h3>
+  <div class="form2"><label>Category<select class="in" id="tqC">${["person","place","thing","animal","food","Valorant agent","movie or show"].map(c=>`<option>${c}</option>`).join("")}</select></label><label>Secret answer<input class="in" id="tqS" maxlength="40" placeholder="Only you see this"></label></div>
+  <div class="row"><button class="btn ghost" data-act="tqnew">Start</button></div></article>`}
+
+/* ---------- memory lane slideshow ---------- */
+let ml=null;
+function mlOpen(){const items=storyAll();if(!items.length){toast("Add some story moments first.");return}ml={items,i:0,play:true};let el=$("ml");if(!el){el=document.createElement("div");el.id="ml";el.className="ml";el.setAttribute("role","dialog");el.setAttribute("aria-label","Memory lane");document.body.appendChild(el);
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-ml]");if(b){const k=b.dataset.ml;if(k==="x")mlClose();else if(k==="p"){ml.play=!ml.play;mlPaint()}else if(k==="song")return;else mlGo(k==="prev"?-1:1);return}if(e.target.closest("a"))return;mlGo(e.clientX<innerWidth/3?-1:1)})}
+ el.hidden=false;document.body.style.overflow="hidden";mlPaint()}
+function mlClose(){ml=null;clearTimeout(mlPaint.t);const el=$("ml");if(el){el.hidden=true;el.innerHTML=""}document.body.style.overflow=""}
+function mlGo(n){if(!ml)return;ml.i=(ml.i+n+ml.items.length)%ml.items.length;mlPaint()}
+function mlPaint(){clearTimeout(mlPaint.t);if(!ml)return;const e=ml.items[ml.i],im=stImgs(e)[0],sg=songsFor(e.k)[0];
+ $("ml").innerHTML=`${im?`<img class="mlbg" src="${imgUrl(im)}" alt="">`:""}<div class="mlbar">${ml.items.map((_,j)=>`<i class="${j<ml.i?"d":j===ml.i?"c":""}"></i>`).join("")}</div>
+  <div class="mltx"><small>${esc(fmtD(e.d))} · ${esc(nick(e.who))}</small><h2>${esc(e.title)}</h2>${isStr(e.text)?`<p>${esc(e.text)}</p>`:""}${sg?(okLink(sg.link)?`<a class="mlsong" href="${esc(sg.link)}" target="_blank" rel="noopener" data-ml="song">🎵 ${esc(sg.title)}</a>`:`<span class="mlsong">🎵 ${esc(sg.title)}</span>`):""}</div>
+  <div class="mlc"><button data-ml="prev" aria-label="Previous">‹</button><button data-ml="p" aria-label="${ml.play?"Pause":"Play"}">${ml.play?"❚❚":"▶"}</button><button data-ml="next" aria-label="Next">›</button><button data-ml="x" aria-label="Close">✕</button></div>`;
+ if(ml.play)mlPaint.t=setTimeout(()=>mlGo(1),5500)}
+document.addEventListener("keydown",e=>{if(!ml)return;if(e.key==="Escape")mlClose();else if(e.key==="ArrowRight")mlGo(1);else if(e.key==="ArrowLeft")mlGo(-1)});
+addEventListener("hashchange",()=>{if(ml)mlClose()});
+
+/* ---------- birthdays: yearly or monthly, a 🎂 on the day, and a cake gift at 12:00 (GMT+2) ---------- */
+const SAST=()=>new Date(Date.now()+2*3600e3); // South Africa time, no daylight saving
+const sastDay=()=>SAST().toISOString().slice(0,10);
+const giftOpen=()=>SAST().getUTCHours()>=12; // 12:00 GMT+2 or later
+function bdyOn(x,day){if(!x||!okDate(x.d))return false;const [Y,M,D]=day.split("-").map(Number),d=+x.d.slice(8),m=+x.d.slice(5,7);if(day<x.d)return false;
+ if(x.rep==="m"){const last=new Date(Y,M,0).getDate();return D===Math.min(d,last)}
+ return M===m&&(D===d||(m===2&&d===29&&D===28&&new Date(Y,1,29).getMonth()!==1))}
+function bdyNext(x){const t=todayD();for(let i=0;i<400;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(bdyOn(x,ymd(d)))return d}return null}
+function bdyAll(){const out=[];both().forEach(p=>{const b=S.players[p]?.bday;if(okDate(b))out.push({k:"p-"+p,name:nick(p),d:b,rep:"y",whoId:p,auto:true,by:p})});
+ both().forEach(p=>Object.entries(L("bdy",p)).forEach(([k,x])=>{if(x&&isStr(x.name)&&okDate(x.d)){const whoId=x.who==="me"?p:x.who==="them"?(both().find(q=>q!==p)||null):null;
+  if(whoId&&out.some(e=>e.auto&&e.whoId===whoId&&e.rep===(x.rep==="m"?"m":"y")&&e.d.slice(5)===x.d.slice(5)))return;out.push({...x,k,rep:x.rep==="m"?"m":"y",whoId,by:p})}}));return out}
+const bdyToday=()=>{const d=sastDay();return bdyAll().filter(x=>bdyOn(x,d))};
+const bdLbl=x=>x.rep==="m"?(x.name+"'s monthly birthday"):(x.name+"'s birthday");
+const bdIcon=`<span class="bdi" aria-label="Birthday today">🎂</span>`;
+function giftKey(x){return (sastDay()+"-"+(x.whoId||"x").slice(0,12)+"-"+x.rep).replace(/[^A-Za-z0-9_-]/g,"").slice(0,64)}
+function myGifts(){const o=partner();if(!o||!giftOpen())return [];return bdyToday().filter(x=>x.whoId===ME())}
+function vBdHome(){const today=bdyToday();if(!today.length)return "";const o=partner();
+ return today.map(x=>{const mine=x.whoId===ME(),k=giftKey(x),opened=!!L("bdo",ME())[k],note=o?L("bgn",mine?o:ME())[k]:null;
+  return `<article class="ch bdh"><div class="bdhero">${bdIcon}<h2>${mine?"Happy birthday, "+esc(nick(ME()))+"!":"It's "+esc(bdLbl(x))+" today!"}</h2></div>
+  ${mine?(o?(giftOpen()?(opened?`<p class="intro" style="text-align:center">You opened your cake from ${esc(nick(o))} 🎂${note&&isStr(note.text)?`<br><i>“${esc(note.text)}”</i>`:""}</p><div class="row" style="justify-content:center"><button class="chip" data-act="giftopen" data-k="${esc(k)}">See it again</button></div>`
+     :`<div class="row" style="justify-content:center"><button class="btn gift" data-act="giftopen" data-k="${esc(k)}">🎁 Open your gift from ${esc(nick(o))}</button></div>`)
+    :`<p class="intro" style="text-align:center">🎁 A gift from ${esc(nick(o))} arrives at 12:00 (South Africa time).</p>`):"")
+   :(x.whoId&&x.whoId===o?`<p class="intro" style="text-align:center">${giftOpen()?(L("bdo",o)[k]?`${esc(nick(o))} opened your cake 🎂`:`Your cake has been delivered 🎁`):"Your cake gift is sent automatically at 12:00 (South Africa time)."} Add a note to go with it:</p>
+     <div class="row"><input class="in" id="bgN-${esc(k)}" maxlength="200" value="${esc(note&&isStr(note.text)?note.text:"")}" placeholder="Happy birthday! 🎂" style="flex:1;min-width:180px"><button class="btn ghost" data-act="giftnote" data-k="${esc(k)}">Save note</button></div>`:"")}</article>`}).join("")}
+function vBirthdays(){const id=ME(),o=partner(),l=bdyAll().map(x=>({...x,next:bdyNext(x)})).sort((a,b)=>(a.next||Infinity)-(b.next||Infinity)),tday=sastDay();
+ return `<article class="ch"><header><span class="num">Birthdays 🎂</span><h2>Never miss one</h2></header>
+  <p class="intro">Add birthdays that come round every year, or every month (like a monthly anniversary). On the day, a 🎂 shows next to their name, and at 12:00 (South Africa time) the birthday person gets a cake from the other one. Birthdays in your profiles are included automatically.</p>
+  <div class="form2"><label>Name<input class="in" id="bdN" maxlength="30" placeholder="e.g. Daniel, Mom, Hush"></label><label>Date<input class="in" type="date" id="bdD"></label></div>
+  <div class="form2"><label>Whose is it?<select class="in" id="bdW"><option value="me">Mine</option>${o?`<option value="them">${esc(nick(o))}'s</option>`:""}<option value="other" selected>Someone else</option></select></label><label>Repeats<select class="in" id="bdR"><option value="y">Every year</option><option value="m">Every month</option></select></label></div>
+  <div class="row"><button class="btn" data-act="bdadd">Add birthday</button></div>
+  ${l.length?`<div style="margin-top:12px">${l.map(x=>{const on=bdyOn(x,tday),n=x.next?dayDiff(todayD(),x.next):null;return `<div class="dmr ${on?"bdtoday":""}"><span class="res cdn">${on?"🎂":n==null?"–":n}</span><div><b>${esc(bdLbl(x))}${on?" "+bdIcon:""}</b><small>${x.rep==="m"?"Every month on the "+(+x.d.slice(8)):"Every year on "+esc(parseD(x.d).toLocaleDateString(undefined,{day:"numeric",month:"long"}))}${on?" · today!":n!=null?" · in "+plural(n,"day"):""}${x.auto?" · from profile":" · added by "+esc(nick(x.by))}</small></div>${!x.auto&&x.by===id?`<button class="x" data-act="bddel" data-k="${esc(x.k)}" aria-label="Delete birthday">${delArm===x.k?"Sure?":"✕"}</button>`:""}</div>`}).join("")}</div>`:""}</article>`}
+function giftShow(k){const o=partner(),note=o?L("bgn",o)[k]:null,el=document.createElement("div");el.className="giftfx";el.setAttribute("role","dialog");el.setAttribute("aria-label","Birthday cake");
+ el.innerHTML=`<div class="giftbox"><div class="cake" aria-hidden="true"><div class="flames"><i></i><i></i><i></i></div><div class="candles"><b></b><b></b><b></b></div><div class="tier t2"></div><div class="tier t1"></div><div class="plate"></div></div>
+  <h2>Happy birthday, ${esc(nick(ME()))}! 🎉</h2><p>A cake from ${esc(o?nick(o):"them")}${note&&isStr(note.text)?`:<br><i>“${esc(note.text)}”</i>`:" 💗"}</p><p class="muted" style="font-size:13px">Tap the cake to blow out the candles</p><button class="btn">Thank you 💗</button></div>
+  ${Array.from({length:24},(_,i)=>`<span class="conf" style="left:${(i*37)%100}%;animation-delay:${(i%8)*.18}s;background:${["#e8596a","#f5b942","#7fc8f8","#b8a4e6","#5bb36a"][i%5]}"></span>`).join("")}`;
+ document.body.appendChild(el);sfx("cele");buzz([30,60,30]);
+ el.querySelector(".cake").addEventListener("click",()=>{el.querySelector(".flames").classList.add("out");sfx("bubble")});
+ el.querySelector(".btn").addEventListener("click",()=>el.remove());el.addEventListener("click",e=>{if(e.target===el)el.remove()})}
+let giftNoted=new Set();
+setInterval(()=>{if(mode!=="shared"||!partner())return;myGifts().forEach(x=>{const k=giftKey(x);if(!L("bdo",ME())[k]&&!giftNoted.has(k)){giftNoted.add(k);showNote("🎁 A birthday gift!",nick(partner())+" sent you a cake 🎂","today");if(route==="today")soon()}})},15000);
 
 /* ---------- coupons, wishlist, future board ---------- */
 const COUP=["🤗 Free hug","🎬 You pick the movie","🏆 One argument win","🍕 I'm buying food","💆 A back massage","🎮 You pick my agent all night","📞 A two-hour call, no rushing","🍫 Your favourite snack, delivered"];
@@ -3121,6 +3352,7 @@ async function boot(){
  }
  await loadLock();
  lstate=lockHash?"enter":"create";showLock();
+ {const q=preQ.splice(0);for(const k of q)await press(k)}
  loadGuide();
  go();
 }
