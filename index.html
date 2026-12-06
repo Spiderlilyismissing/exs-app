@@ -1396,6 +1396,16 @@ const parseD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s||""));return m?
 const todayD=()=>parseD(dstr());
 const dayDiff=(a,b)=>Math.round((b-a)/864e5);
 const okDate=s=>!!parseD(s);
+// repeats: o = once off, d = every day, m = every month, y = every year
+const REPS=[["o","Once off"],["d","Every day"],["m","Every month"],["y","Every year"]];
+const repOf=x=>["o","d","m","y"].includes(x&&x.rep)?x.rep:(x&&x.y?"y":"o");
+const repTxt={o:"",d:" · every day",m:" · every month",y:" · every year"};
+function occursOn(d0,rep,day){if(!okDate(d0)||day<d0)return false;if(rep==="o")return day===d0;if(rep==="d")return true;
+ const [Y,M,D]=day.split("-").map(Number),d=+d0.slice(8),m=+d0.slice(5,7);
+ if(rep==="m"){const last=new Date(Y,M,0).getDate();return D===Math.min(d,last)}
+ return M===m&&(D===d||(m===2&&d===29&&D===28&&new Date(Y,1,29).getMonth()!==1))}
+function nextOn(d0,rep){const st=parseD(d0);if(!st)return null;const t=todayD();if(rep==="o")return st;if(st>=t)return st;if(rep==="d")return t;if(rep==="y")return nextOccur(d0,true);
+ for(let i=0;i<62;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(occursOn(d0,rep,ymd(d)))return d}return null}
 function nextOccur(s,yearly){const d=parseD(s);if(!d)return null;const t=todayD();if(!yearly)return d;const n=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(n<t)n.setFullYear(t.getFullYear()+1);return n}
 const plural=(n,w)=>n+" "+w+(n===1?"":"s");
 function touch(){if(!dayOf(ME()).u)saveDay({v:1})}
@@ -1420,10 +1430,10 @@ function pickPhoto(input,M=900,LIM=160000){return new Promise(res=>{const f=inpu
 /* ---------- counters, aquarium, recap (Today) ---------- */
 function sharedDate(k){const id=ME(),o=partner();const a=S.players[id]?.dates?.[k],b=o?S.players[o]?.dates?.[k]:null;return okDate(a)?a:okDate(b)?b:null}
 function allEvents(){
- const out=[];both().forEach(p=>Object.entries(L("ev",p)).forEach(([k,e])=>{if(e&&isStr(e.t)&&okDate(e.d))out.push({k,who:p,t:e.t,d:e.d,y:!!e.y})}));
- bdyAll().forEach(x=>out.push({k:"bday-"+x.k,who:x.by,t:bdLbl(x),d:x.d,y:x.rep!=="m",bm:x.rep==="m"?x:null,auto:true}));
- const met=sharedDate("met");if(met)out.push({k:"met",t:"The day we met",d:met,y:true,auto:true});
-return out.map(e=>({...e,next:e.bm?bdyNext(e.bm):nextOccur(e.d,e.y)})).filter(e=>e.next&&e.next>=todayD()).sort((a,b)=>a.next-b.next);
+ const out=[];both().forEach(p=>Object.entries(L("ev",p)).forEach(([k,e])=>{if(e&&isStr(e.t)&&okDate(e.d))out.push({k,who:p,t:e.t,d:e.d,rep:repOf(e)})}));
+ bdyAll().forEach(x=>out.push({k:x.k,who:x.by,t:"🎂 "+bdLbl(x),d:x.d,rep:x.rep,bd:true,auto:!!x.auto}));
+ const met=sharedDate("met");if(met)out.push({k:"met",t:"The day we met",d:met,rep:"y",auto:true});
+return out.map(e=>({...e,next:nextOn(e.d,e.rep)})).filter(e=>e.next&&e.next>=todayD()).sort((a,b)=>a.next-b.next);
 }
 function vCounter(){
  const met=sharedDate("met"),again=sharedDate("again"),t=todayD(),nx=allEvents()[0];
@@ -1771,7 +1781,9 @@ async function act(b,ok){
  if(a==="seen"){saveWeek("fb",b.dataset.h,+b.dataset.v);return}
  if(a==="pet"){const n=val("petIn").slice(0,20);if(!n){toast("Pick a name first.");return}savePlayer({pet:n});toast("Renamed");return}
  if(a==="dsave"){const m=val("dMet"),g=val("dAgain");savePlayer({dates:{met:okDate(m)?m:null,again:okDate(g)?g:null}});toast("Dates saved");return}
- if(a==="evadd"){const t=val("evT").slice(0,60),d=val("evD");if(!t||!okDate(d)){toast("Add a name and a date.");return}await addDoc("ev",{t,d,y:!!$("evY")?.checked,c:Date.now()});toast("Date added");return}
+ if(a==="evadd"){const t=val("evT").slice(0,60),d=val("evD"),r=["o","d","m","y"].includes($("evR")?.value)?$("evR").value:"y";if(!t||!okDate(d)){toast("Add a name and a date.");return}
+  if($("evK")?.value==="bd"){const w=$("evW")?.value;if(await addDoc("bdy",{name:t.slice(0,30),d,who:["me","them","other"].includes(w)?w:"other",rep:r,t:Date.now()}))toast("Birthday added 🎂");return}
+  await addDoc("ev",{t,d,rep:r,y:r==="y",c:Date.now()});toast("Date added");return}
  if(a==="evdel"||a==="stdel"||a==="bkdel"||a==="tdel"||a==="ldel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;if(a==="ldel"&&sealOn()){try{await db.doc("s/"+me+"/l/"+k).delete()}catch{}}await delDoc({evdel:"ev",stdel:"st",bkdel:"bk",tdel:"tk",ldel:"l"}[a],k);return}
  if(a==="stadd"){const t=val("stT").slice(0,80),d=val("stD");if(!t||!okDate(d)){toast("Add a title and a date.");return}b.disabled=true;const img=await pickPhoto($("stP"));if(img===null){b.disabled=false;return}const rec={d,title:t,text:val("stX").slice(0,1500),kind:KINDS.some(x=>x[0]===val("stK"))?val("stK"):"m",c:Date.now()};if(img)rec.img=img;await addDoc("st",rec);b.disabled=false;toast("Added to your story");return}
  if(a==="lkind"){lkind=b.dataset.k;render();return}
@@ -1894,7 +1906,7 @@ async function act(b,ok){
  if(a==="tqans"){const x=L("tq",ME()).cur,i=+b.dataset.i,v=b.dataset.v;if(!x||!["Y","N","M"].includes(v)||!(i>=0&&i<20))return;setDoc("tq","cur",{...x,ans:{...(x.ans||{}),[i]:v}});return}
  if(a==="tqwon"){const x=L("tq",ME()).cur;if(x){setDoc("tq","cur",{...x,won:true});sfx("cele")}return}
  if(a==="mlopen"){mlOpen();return}
- if(a==="bdadd"){const n=val("bdN").slice(0,30),d=val("bdD"),w=$("bdW")?.value,r=$("bdR")?.value==="m"?"m":"y";if(!n||!okDate(d)){toast("Add a name and a date.");return}if(await addDoc("bdy",{name:n,d,who:["me","them","other"].includes(w)?w:"other",rep:r,t:Date.now()}))toast("Birthday added 🎂");return}
+ if(a==="bdadd"){const n=val("bdN").slice(0,30),d=val("bdD"),w=$("bdW")?.value,r=["o","d","m","y"].includes($("bdR")?.value)?$("bdR").value:"y";if(!n||!okDate(d)){toast("Add a name and a date.");return}if(await addDoc("bdy",{name:n,d,who:["me","them","other"].includes(w)?w:"other",rep:r,t:Date.now()}))toast("Birthday added 🎂");return}
  if(a==="bddel"){const k=b.dataset.k;if(!okId(k))return;if(delArm!==k){delArm=k;render();return}delArm=null;await delDoc("bdy",k);return}
  if(a==="giftopen"){const k=b.dataset.k;if(!okId(k))return;if(!L("bdo",ME())[k])setDoc("bdo",k,{t:Date.now()});giftShow(k);return}
  if(a==="giftnote"){const k=b.dataset.k;if(!okId(k))return;setDoc("bgn",k,{text:val("bgN-"+k).slice(0,200),t:Date.now()});toast("Note saved. It goes with the cake 🎂");return}
@@ -2499,13 +2511,14 @@ const KICON={m:"🏆",g:"💗",h:"🌧️",a:"🌱"};
 const stImgs=e=>[e.img,...(Array.isArray(e.imgs)?e.imgs:[])].filter(okImg);
 const stDays=e=>{const a=Array.isArray(e.ds)?e.ds.filter(okDate):[];return a.length?[...new Set([e.d,...a])].sort():[e.d]};
 function storyAll(){const items=[];both().forEach(p=>Object.entries(L("st",p)).forEach(([k,e])=>{if(e&&isStr(e.title)&&okDate(e.d))items.push({...e,k,who:p})}));return items.sort((a,b)=>a.d.localeCompare(b.d)||(+a.c||0)-(+b.c||0))}
-function rawEvents(){const out=[];both().forEach(p=>Object.values(L("ev",p)).forEach(e=>{if(e&&isStr(e.t)&&okDate(e.d))out.push({t:e.t,d:e.d,y:!!e.y,i:"📌"})}));
- bdyAll().forEach(x=>out.push({t:bdLbl(x),d:x.d,y:x.rep!=="m",m:x.rep==="m",i:"🎂"}));
- [["met","The day we met","⭐"],["again","Talking again","💬"]].forEach(([k,t,i])=>{const d=sharedDate(k);if(d)out.push({t,d,y:true,i})});const bt=backTogether();if(bt)out.push({t:"Back together",d:bt,y:true,i:"💞"});return out}
+function rawEvents(){const out=[];both().forEach(p=>Object.values(L("ev",p)).forEach(e=>{if(e&&isStr(e.t)&&okDate(e.d))out.push({t:e.t,d:e.d,rep:repOf(e),i:"📌"})}));
+ bdyAll().forEach(x=>out.push({t:bdLbl(x),d:x.d,rep:x.rep,i:"🎂"}));
+ [["met","The day we met","⭐"],["again","Talking again","💬"]].forEach(([k,t,i])=>{const d=sharedDate(k);if(d)out.push({t,d,rep:"y",i})});const bt=backTogether();if(bt)out.push({t:"Back together",d:bt,rep:"y",i:"💞"});return out}
 const mKey=(y,m)=>y+"-"+String(m+1).padStart(2,"0")+"-";
 function dayMap(y,m){const out={},key=d=>out[d]=out[d]||{st:[],ev:[],ph:[]},pre=mKey(y,m);
  storyAll().forEach(e=>stDays(e).forEach(d=>{if(d.startsWith(pre))key(d).st.push(e)}));
- rawEvents().forEach(e=>{if(e.m){const dd=+e.d.slice(8),last=new Date(y,m+1,0).getDate(),day=pre+String(Math.min(dd,last)).padStart(2,"0");if(day>=e.d)key(day).ev.push(e)}else if(e.y){if(+e.d.slice(0,4)<=y&&e.d.slice(5,7)===pre.slice(5,7))key(pre+e.d.slice(8)).ev.push(e)}else if(e.d.startsWith(pre))key(e.d).ev.push(e)});
+ {const n=new Date(y,m+1,0).getDate(),evs=rawEvents();for(let i=1;i<=n;i++){const day=pre+String(i).padStart(2,"0");evs.forEach(e=>{if(occursOn(e.d,e.rep,day))key(day).ev.push(e)})}
+  for(const d in out)out[d].ev.sort((a,b)=>(b.i==="🎂")-(a.i==="🎂"))}
  allPhotos().forEach(p=>{const d=ymd(new Date(+p.t||0));if(d.startsWith(pre))key(d).ph.push(p)});return out}
 const longD=d=>{const x=parseD(d);return x?x.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}):""};
 const shortD=d=>{const x=parseD(d);return x?x.toLocaleDateString(undefined,{day:"numeric",month:"short"}):""};
@@ -2545,10 +2558,11 @@ function vDatesCards(){const id=ME(),my=S.players[id]?.dates||{},evs=allEvents()
   <div class="row"><button class="btn" data-act="dsave">Save dates</button></div></article>
  <article class="ch"><header><span class="num">Important dates</span><h2>Never forget</h2></header>
   <p class="intro">Anniversaries, plans, anything you want counted down. Birthdays from your profiles show up on their own.</p>
-  <div class="form2"><label>What is it?<input class="in" id="evT" maxlength="60" placeholder="e.g. First game together"></label><label>Date<input class="in" type="date" id="evD"></label></div>
-  <label class="spot" style="border:0"><input type="checkbox" id="evY" checked><span>Repeat every year</span></label>
+  <div class="form2"><label>Type<select class="in" id="evK"><option value="ev">📌 Event</option><option value="bd">🎂 Birthday</option></select></label><label id="evWl" hidden>Whose birthday?<select class="in" id="evW"><option value="me">Mine</option>${partner()?`<option value="them">${esc(nick(partner()))}'s</option>`:""}<option value="other" selected>Someone else</option></select></label></div>
+  <div class="form2"><label><span id="evTl">What is it?</span><input class="in" id="evT" maxlength="60" placeholder="e.g. First game together"></label><label>Date<input class="in" type="date" id="evD"></label></div>
+  <div class="form2"><label>Repeats<select class="in" id="evR">${REPS.map(([k,l])=>`<option value="${k}" ${k==="y"?"selected":""}>${l}</option>`).join("")}</select></label></div>
   <div class="row"><button class="btn" data-act="evadd">Add date</button></div>
-  <div style="margin-top:14px">${evs.length?evs.map(e=>{const n=dayDiff(todayD(),e.next);return `<div class="evr"><span><b>${esc(e.t)}</b><small>${esc(fmtD(ymd(e.next)))}${e.y?" · every year":""}</small></span><span class="cd">${n===0?"Today":n===1?"Tomorrow":"in "+n+" days"}</span>${!e.auto&&e.who===id?`<button class="chip" data-act="evdel" data-k="${esc(e.k)}">${delArm===e.k?"Sure?":"Delete"}</button>`:""}</div>`}).join(""):`<p class="muted">No upcoming dates yet.</p>`}</div></article>`}
+  <div style="margin-top:14px">${evs.length?evs.map(e=>{const n=dayDiff(todayD(),e.next);return `<div class="evr"><span><b>${esc(e.t)}</b><small>${esc(fmtD(ymd(e.next)))}${repTxt[e.rep]||""}</small></span><span class="cd">${n===0?(e.bd?"Today "+bdIcon:"Today"):n===1?"Tomorrow":"in "+n+" days"}</span>${!e.auto&&e.who===id?`<button class="chip" data-act="${e.bd?"bddel":"evdel"}" data-k="${esc(e.k)}">${delArm===e.k?"Sure?":"Delete"}</button>`:""}</div>`}).join(""):`<p class="muted">No upcoming dates yet.</p>`}</div></article>`}
 function vStory(){return vStoryHead()+(storyView==="tl"?vTimeline():storyView==="dates"?vDatesCards():vCal())}
 
 /* the day sheet and the add-a-moment sheet */
@@ -3110,15 +3124,13 @@ addEventListener("hashchange",()=>{if(ml)mlClose()});
 const SAST=()=>new Date(Date.now()+2*3600e3); // South Africa time, no daylight saving
 const sastDay=()=>SAST().toISOString().slice(0,10);
 const giftOpen=()=>SAST().getUTCHours()>=12; // 12:00 GMT+2 or later
-function bdyOn(x,day){if(!x||!okDate(x.d))return false;const [Y,M,D]=day.split("-").map(Number),d=+x.d.slice(8),m=+x.d.slice(5,7);if(day<x.d)return false;
- if(x.rep==="m"){const last=new Date(Y,M,0).getDate();return D===Math.min(d,last)}
- return M===m&&(D===d||(m===2&&d===29&&D===28&&new Date(Y,1,29).getMonth()!==1))}
-function bdyNext(x){const t=todayD();for(let i=0;i<400;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(bdyOn(x,ymd(d)))return d}return null}
+function bdyOn(x,day){return !!x&&occursOn(x.d,x.rep,day)}
+function bdyNext(x){const n=x?nextOn(x.d,x.rep):null;return n&&n>=todayD()?n:null}
 function bdyAll(){const out=[];both().forEach(p=>{const b=S.players[p]?.bday;if(okDate(b))out.push({k:"p-"+p,name:nick(p),d:b,rep:"y",whoId:p,auto:true,by:p})});
  both().forEach(p=>Object.entries(L("bdy",p)).forEach(([k,x])=>{if(x&&isStr(x.name)&&okDate(x.d)){const whoId=x.who==="me"?p:x.who==="them"?(both().find(q=>q!==p)||null):null;
-  if(whoId&&out.some(e=>e.auto&&e.whoId===whoId&&e.rep===(x.rep==="m"?"m":"y")&&e.d.slice(5)===x.d.slice(5)))return;out.push({...x,k,rep:x.rep==="m"?"m":"y",whoId,by:p})}}));return out}
+  const rep=["o","d","m","y"].includes(x.rep)?x.rep:"y";if(whoId&&out.some(e=>e.auto&&e.whoId===whoId&&e.rep===rep&&e.d.slice(5)===x.d.slice(5)))return;out.push({...x,k,rep,whoId,by:p})}}));return out}
 const bdyToday=()=>{const d=sastDay();return bdyAll().filter(x=>bdyOn(x,d))};
-const bdLbl=x=>x.rep==="m"?(x.name+"'s monthly birthday"):(x.name+"'s birthday");
+const bdLbl=x=>x.name+(x.rep==="m"?"'s monthly birthday":x.rep==="d"?"'s daily birthday":"'s birthday");
 const bdIcon=`<span class="bdi" aria-label="Birthday today">🎂</span>`;
 function giftKey(x){return (sastDay()+"-"+(x.whoId||"x").slice(0,12)+"-"+x.rep).replace(/[^A-Za-z0-9_-]/g,"").slice(0,64)}
 function myGifts(){const o=partner();if(!o||!giftOpen())return [];return bdyToday().filter(x=>x.whoId===ME())}
@@ -3134,9 +3146,9 @@ function vBirthdays(){const id=ME(),o=partner(),l=bdyAll().map(x=>({...x,next:bd
  return `<article class="ch"><header><span class="num">Birthdays 🎂</span><h2>Never miss one</h2></header>
   <p class="intro">Add birthdays that come round every year, or every month (like a monthly anniversary). On the day, a 🎂 shows next to their name, and at 12:00 (South Africa time) the birthday person gets a cake from the other one. Birthdays in your profiles are included automatically.</p>
   <div class="form2"><label>Name<input class="in" id="bdN" maxlength="30" placeholder="e.g. Daniel, Mom, Hush"></label><label>Date<input class="in" type="date" id="bdD"></label></div>
-  <div class="form2"><label>Whose is it?<select class="in" id="bdW"><option value="me">Mine</option>${o?`<option value="them">${esc(nick(o))}'s</option>`:""}<option value="other" selected>Someone else</option></select></label><label>Repeats<select class="in" id="bdR"><option value="y">Every year</option><option value="m">Every month</option></select></label></div>
+  <div class="form2"><label>Whose is it?<select class="in" id="bdW"><option value="me">Mine</option>${o?`<option value="them">${esc(nick(o))}'s</option>`:""}<option value="other" selected>Someone else</option></select></label><label>Repeats<select class="in" id="bdR">${REPS.slice().reverse().map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></label></div>
   <div class="row"><button class="btn" data-act="bdadd">Add birthday</button></div>
-  ${l.length?`<div style="margin-top:12px">${l.map(x=>{const on=bdyOn(x,tday),n=x.next?dayDiff(todayD(),x.next):null;return `<div class="dmr ${on?"bdtoday":""}"><span class="res cdn">${on?"🎂":n==null?"–":n}</span><div><b>${esc(bdLbl(x))}${on?" "+bdIcon:""}</b><small>${x.rep==="m"?"Every month on the "+(+x.d.slice(8)):"Every year on "+esc(parseD(x.d).toLocaleDateString(undefined,{day:"numeric",month:"long"}))}${on?" · today!":n!=null?" · in "+plural(n,"day"):""}${x.auto?" · from profile":" · added by "+esc(nick(x.by))}</small></div>${!x.auto&&x.by===id?`<button class="x" data-act="bddel" data-k="${esc(x.k)}" aria-label="Delete birthday">${delArm===x.k?"Sure?":"✕"}</button>`:""}</div>`}).join("")}</div>`:""}</article>`}
+  ${l.length?`<div style="margin-top:12px">${l.map(x=>{const on=bdyOn(x,tday),n=x.next?dayDiff(todayD(),x.next):null;return `<div class="dmr ${on?"bdtoday":""}"><span class="res cdn">${on?"🎂":n==null?"–":n}</span><div><b>${esc(bdLbl(x))}${on?" "+bdIcon:""}</b><small>${x.rep==="o"?"Once, on "+esc(fmtD(x.d)):x.rep==="d"?"Every day from "+esc(fmtD(x.d)):x.rep==="m"?"Every month on the "+(+x.d.slice(8)):"Every year on "+esc(parseD(x.d).toLocaleDateString(undefined,{day:"numeric",month:"long"}))}${on?" · today!":n!=null?" · in "+plural(n,"day"):""}${x.auto?" · from profile":" · added by "+esc(nick(x.by))}</small></div>${!x.auto&&x.by===id?`<button class="x" data-act="bddel" data-k="${esc(x.k)}" aria-label="Delete birthday">${delArm===x.k?"Sure?":"✕"}</button>`:""}</div>`}).join("")}</div>`:""}</article>`}
 function giftShow(k){const o=partner(),note=o?L("bgn",o)[k]:null,el=document.createElement("div");el.className="giftfx";el.setAttribute("role","dialog");el.setAttribute("aria-label","Birthday cake");
  el.innerHTML=`<div class="giftbox"><div class="cake" aria-hidden="true"><div class="flames"><i></i><i></i><i></i></div><div class="candles"><b></b><b></b><b></b></div><div class="tier t2"></div><div class="tier t1"></div><div class="plate"></div></div>
   <h2>Happy birthday, ${esc(nick(ME()))}! 🎉</h2><p>A cake from ${esc(o?nick(o):"them")}${note&&isStr(note.text)?`:<br><i>“${esc(note.text)}”</i>`:" 💗"}</p><p class="muted" style="font-size:13px">Tap the cake to blow out the candles</p><button class="btn">Thank you 💗</button></div>
@@ -3147,6 +3159,7 @@ function giftShow(k){const o=partner(),note=o?L("bgn",o)[k]:null,el=document.cre
 let giftNoted=new Set();
 setInterval(()=>{if(mode!=="shared"||!partner())return;myGifts().forEach(x=>{const k=giftKey(x);if(!L("bdo",ME())[k]&&!giftNoted.has(k)){giftNoted.add(k);showNote("🎁 A birthday gift!",nick(partner())+" sent you a cake 🎂","today");if(route==="today")soon()}})},15000);
 
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="evK"){const bd=e.target.value==="bd";const w=$("evWl"),l=$("evTl"),t=$("evT");if(w)w.hidden=!bd;if(l)l.textContent=bd?"Name":"What is it?";if(t)t.placeholder=bd?"e.g. Daniel, Mom":"e.g. First game together"}});
 /* ---------- coupons, wishlist, future board ---------- */
 const COUP=["🤗 Free hug","🎬 You pick the movie","🏆 One argument win","🍕 I'm buying food","💆 A back massage","🎮 You pick my agent all night","📞 A two-hour call, no rushing","🍫 Your favourite snack, delivered"];
 function vCoupons(){const id=ME(),o=partner(),mine=Object.entries(L("cp",id)).filter(([k,x])=>x&&isStr(x.text)),th=o?Object.entries(L("cp",o)).filter(([k,x])=>x&&isStr(x.text)):[];
