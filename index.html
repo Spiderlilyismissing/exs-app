@@ -376,6 +376,38 @@ input[type=date].in{min-height:48px}
 .cell.l1{background:color-mix(in srgb,var(--acc) 40%,var(--line))}.cell.l2{background:var(--acc)}
 .cell i{position:absolute;right:-4px;bottom:-4px;width:12px;height:12px;border-radius:50%;background:var(--s2);border:2px solid var(--card)}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 50px}
+.seg{display:flex;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:4px;margin-top:12px}
+.seg button{flex:1;border:0;background:none;color:var(--ink);font-weight:800;border-radius:999px;padding:10px 4px;font-size:clamp(12.5px,3.6vw,15px);white-space:nowrap}.seg button.on{background:var(--acc);color:#fff;box-shadow:0 4px 12px -4px var(--acc)}
+.calhd{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:center}.calhd h2{font-size:clamp(30px,7vw,42px);font-style:italic}.calhd small{color:var(--soft);font-weight:800;letter-spacing:.2em}
+.navb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--acc);font-size:26px;line-height:1}
+.calwd,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calwd{margin:16px 0 6px}.calwd span{text-align:center;font-size:12px;font-weight:800;color:var(--soft)}
+.cday{position:relative;aspect-ratio:1;border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:0;background-size:cover;background-position:center;overflow:hidden;transition:transform .15s}
+.cday:hover{transform:scale(1.06)}.cday.empty{background:none}.cday .n{position:absolute;top:4px;left:6px;font-weight:800;font-size:13px}
+.cday.has{background:var(--note)}.cday.today{box-shadow:inset 0 0 0 2.5px var(--acc)}.cday.today .n{color:var(--acc)}
+.cday.pic{box-shadow:0 3px 10px -4px #0008}.cday.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 50%)}.cday.pic .n{color:#fff;z-index:1;text-shadow:0 1px 3px #000a}
+.cday.pic.today{outline:2.5px solid var(--acc);outline-offset:1px}
+.cday em{position:absolute;top:2px;right:3px;font-style:normal;font-size:12px;z-index:1}
+.cday .dots{position:absolute;bottom:4px;left:0;right:0;display:flex;justify-content:center;gap:3px;z-index:1}.cday .dots i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 1.5px #fff8}
+.cday .dots i.k-g{background:#3e9b6b}.cday .dots i.k-h{background:var(--soft)}.cday .dots i.k-a{background:var(--lav)}
+.cday.sel{box-shadow:inset 0 0 0 3px var(--acc);transform:scale(.94)}.cday .tick{position:absolute;inset:auto 4px 4px auto;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;display:grid;place-items:center;z-index:2}
+.mlist{display:grid;gap:8px;margin-top:12px}.mrow{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:8px 10px}
+.mdate{display:flex;flex-direction:column;align-items:center;min-width:44px;font-size:12px;color:var(--soft);font-weight:800}.mdate b{font-family:"Playfair Display",serif;font-size:26px;color:var(--acc);line-height:1}
+.mtxt{flex:1}.mtxt small,.mtxt b{display:block}.mtxt small{color:var(--soft)}.mrow img{width:52px;height:52px;object-fit:cover;border-radius:10px}
+.tlyear{text-align:center;margin:22px 0 4px}.tlyear span{display:inline-block;font-family:"Playfair Display",serif;font-size:30px;color:#fff;background:var(--acc);border-radius:999px;padding:2px 22px}
+.tlmon{font-family:Caveat,cursive;font-size:30px;color:var(--acc);margin:10px 0 10px}
+.sgal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:8px;padding-bottom:4px}.sgal img{height:180px;width:auto;max-width:85%;object-fit:cover;border-radius:12px;scroll-snap-align:start;margin:0!important;cursor:zoom-in;flex:none}
+.sgal.one img{height:auto;max-height:320px;max-width:100%}
+.lb.lb-sheet{justify-content:flex-end;padding:0;background:#0d0710aa}
+.sheet{background:var(--card);color:var(--ink);width:min(600px,100%);max-height:90vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:18px 18px 28px;animation:sheetUp .28s ease-out;box-shadow:0 -10px 40px #0005}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:0}}
+.calg.cal-n{animation:slideN .25s ease-out}.calg.cal-b{animation:slideB .25s ease-out}
+.sheet p{text-align:left}.sheet .tl img{max-height:none}.sheet img{max-height:none}
+.shd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}.shd small{color:var(--acc);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px}.shd h2{font-size:28px}
+.wx2{border:0;background:var(--bg);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:18px;flex:none}
+.evp{background:var(--note);border-radius:12px;padding:8px 12px;margin:0 0 8px!important;font-weight:700}
+.chip .x,.sprev .x{border:0;background:none;color:inherit;padding:0 0 0 4px;font-size:12px}
+.sprev{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.sprev span{position:relative}.sprev img{width:76px;height:76px;object-fit:cover;border-radius:12px;display:block}
+.sprev .x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;padding:0}
 .pres{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;color:var(--soft);font-weight:700;font-size:15px}
 .pres i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}.pres.on i{background:#2ecc71;box-shadow:0 0 0 0 #2ecc7188;animation:ping 1.8s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px #2ecc7100}100%{box-shadow:0 0 0 0 #2ecc7100}}
@@ -393,9 +425,9 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 50px
 .wheel{position:relative;width:min(300px,80vw);margin:8px auto 4px}.wheel svg{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 10px 30px -12px #0008}
 .wheel svg.spin{transition:transform 3.2s cubic-bezier(.17,.67,.2,1)}.wheel text{font:800 11px Nunito,sans-serif;fill:#fff}
 .wheel .ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:12px solid transparent;border-top:22px solid var(--ink);z-index:1}
-.tl{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px;background:var(--bg)}
+.ttl{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px;background:var(--bg)}
 .tlo{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;font:inherit}
-button.tlo:hover{border-color:var(--acc)}.tlo.lie{border-color:var(--acc);background:var(--note)}.tlo.pick{outline:2px dashed var(--acc)}.tl small{color:var(--soft)}
+button.tlo:hover{border-color:var(--acc)}.tlo.lie{border-color:var(--acc);background:var(--note)}.tlo.pick{outline:2px dashed var(--acc)}.ttl small{color:var(--soft)}
 .rec{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rec .dot{width:14px;height:14px;border-radius:50%;background:#e33;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
 .vn{border-bottom:1px solid var(--line);padding:10px 0}.vn small{display:block;color:var(--soft)}.vn b{display:block}.vn audio,.ch audio{width:100%;margin:6px 0}
 .song{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.song .no{font-family:"Playfair Display",serif;font-size:24px;color:var(--acc);min-width:28px}
@@ -1152,29 +1184,6 @@ document.addEventListener("change",e=>{if(e.target&&e.target.id==="hzfile")setHu
 
 /* ---------- Our story ---------- */
 const KINDS=[["m","Milestone"],["g","Good times"],["h","Hard times"],["a","Starting again"]];
-function vStory(){
- const id=ME(),o=partner(),my=S.players[id]?.dates||{};
- const items=[];both().forEach(p=>Object.entries(L("st",p)).forEach(([k,e])=>{if(e&&isStr(e.title)&&okDate(e.d))items.push({...e,k,who:p})}));items.sort((a,b)=>a.d.localeCompare(b.d)||(+a.c||0)-(+b.c||0));
- const evs=allEvents();
- const tl=items.length?`<ol class="tl">${items.map(e=>{const kd=(KINDS.find(x=>x[0]===e.kind)||KINDS[0]);return `<li class="k-${kd[0]}"><small>${esc(fmtD(e.d))} · ${esc(kd[1])} · ${esc(nick(e.who))}</small><b>${esc(e.title)}</b>${isStr(e.text)?`<span>${esc(e.text)}</span>`:""}${okImg(e.img)?`<img src="${e.img}" alt="" loading="lazy">`:""}${e.who===id?`<div class="row" style="margin-top:6px"><button class="chip" data-act="stdel" data-k="${esc(e.k)}">${delArm===e.k?"Tap again to delete":"Delete"}</button></div>`:""}</li>`}).join("")}</ol>`:`<p class="muted">Your timeline is empty. Start with the day you met in a Valorant lobby.</p>`;
- return `<article class="ch"><header><span class="num">Our dates</span><h2>Where it all started</h2></header>
-  <p class="intro">These power the counters on Today. If you both set them, yours is shown to you.</p>
-  <div class="form2"><label>The day we met<input class="in" type="date" id="dMet" value="${esc(okDate(my.met)?my.met:sharedDate("met")||"")}"></label><label>The day we started talking again<input class="in" type="date" id="dAgain" value="${esc(okDate(my.again)?my.again:sharedDate("again")||"")}"></label></div>
-  <div class="row"><button class="btn" data-act="dsave">Save dates</button></div></article>
- <article class="ch"><header><span class="num">Important dates</span><h2>Never forget</h2></header>
-  <p class="intro">Anniversaries, plans, anything you want counted down. Birthdays from your profiles show up here on their own.</p>
-  <div class="form2"><label>What is it?<input class="in" id="evT" maxlength="60" placeholder="e.g. First game together"></label><label>Date<input class="in" type="date" id="evD"></label></div>
-  <label class="spot" style="border:0"><input type="checkbox" id="evY" checked><span>Repeat every year</span></label>
-  <div class="row"><button class="btn" data-act="evadd">Add date</button></div>
-  <div style="margin-top:14px">${evs.length?evs.map(e=>{const n=dayDiff(todayD(),e.next);return `<div class="evr"><span><b>${esc(e.t)}</b><small>${esc(fmtD(ymd(e.next)))}${e.y?" · every year":""}</small></span><span class="cd">${n===0?"Today":n===1?"Tomorrow":"in "+n+" days"}</span>${!e.auto&&e.who===id?`<button class="chip" data-act="evdel" data-k="${esc(e.k)}">${delArm===e.k?"Sure?":"Delete"}</button>`:""}</div>`}).join(""):`<p class="muted">No upcoming dates yet.</p>`}</div></article>
- <article class="ch"><header><span class="num">Timeline</span><h2>Our story so far</h2></header>
-  <p class="intro">The good, the hard and the starting again. You both add moments, and they all land in one timeline. 5 points each.</p>
-  <div class="form2"><label>Date<input class="in" type="date" id="stD" value="${dstr()}"></label><label>Kind of moment<select class="in" id="stK">${KINDS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></label></div>
-  <label class="lbl">Title<input class="in" id="stT" maxlength="80" placeholder="e.g. Our first duo win"></label>
-  <label class="lbl">What happened<textarea id="stX" maxlength="1500" placeholder="Tell the story"></textarea></label>
-  <div class="row"><label class="btn ghost" style="display:inline-flex;align-items:center">Add a photo<input type="file" id="stP" accept="image/*" hidden></label><span class="muted" id="stPn"></span><button class="btn" data-act="stadd">Add to our story</button></div>
-  <div style="margin-top:20px">${tl}</div></article>`;
-}
 
 /* ---------- Letters ---------- */
 function vLetters(){
@@ -1464,6 +1473,14 @@ async function act(b,ok){
  if(a==="notif"){notifToggle();return}
  if(a==="wrapped"){openWrapped();return}
  if(a==="owt"){const el=$("lT");if(el)el.value=b.dataset.t||"";$("lX")?.focus();return}
+ if(a==="sview"){storyView=["cal","tl","dates"].includes(b.dataset.k)?b.dataset.k:"cal";calSel=null;render();return}
+ if(a==="calnav"){const n=+b.dataset.n,t=todayD();if(!n||!calM)calM=[t.getFullYear(),t.getMonth()];else{const d=new Date(calM[0],calM[1]+n,1);calM=[d.getFullYear(),d.getMonth()]}const v=$("view");v.classList.remove("cal-n","cal-b");render();const g=document.querySelector(".calg");if(g&&n){g.classList.add(n>0?"cal-n":"cal-b")}return}
+ if(a==="cday"){const d=b.dataset.d;if(!okDate(d))return;if(calSel){calSel.has(d)?calSel.delete(d):calSel.add(d);buzz(8);render();return}openDay(d);return}
+ if(a==="calmulti"){calSel=calSel?null:new Set();render();return}
+ if(a==="caladd"){if(calSel&&calSel.size)openAdd([...calSel]);return}
+ if(a==="stnew"){openAdd([dstr()]);return}
+ if(a==="skind"){stKind=b.dataset.k;render();return}
+ if(a==="stimg"){bigImg(b.src);return}
  if(a==="getapp"){getApp();return}
  if(a==="gethide"){setPref("xgethide",true);render();return}
  if(a==="dlzip"){b.disabled=true;await dlZip().catch(()=>toast("Couldn't make the download. Try again."));b.disabled=false;return}
@@ -1662,13 +1679,13 @@ function storyItems(){const items=[];both().forEach(p=>Object.entries(L("st",p))
 async function dlZip(){const ph=allPhotos(),hp=hushPic(),files=[],seen={};
  const add=(name,img)=>{let n=name,i=2;while(seen[n])n=name.replace(/(\.jpg)$/,"-"+(i++)+"$1");seen[n]=1;files.push({name:n,data:dataBytes(img)})};
  ph.forEach(p=>{const d=new Date(+p.t||Date.now());add(`photos/${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}-${safeName(nick(p.who))}${p.cap?"-"+safeName(p.cap):""}.jpg`,p.img)});
- storyItems().forEach(e=>{if(okImg(e.img))add(`our-story/${e.d}-${safeName(e.title)}.jpg`,e.img)});
+ storyItems().forEach(e=>stImgs(e).forEach(im=>add(`our-story/${e.d}-${safeName(e.title)}.jpg`,im)));
  if(hp)add("valorant/hush.jpg",hp.img);
  if(!files.length){toast("No photos yet to download.");return}
  toast("Preparing "+plural(files.length,"photo")+"…");await saveBlob(makeZip(files),"our-memories-"+dstr()+".zip")}
 async function dlKeep(){const id=ME(),o=partner(),names=o?esc(nick(id))+" &amp; "+esc(nick(o)):esc(nick(id));
  const met=sharedDate("met"),again=sharedDate("again"),bt=backTogether(),hp=hushPic();
- const st=storyItems().map(e=>`<li><small>${esc(fmtD(e.d))}</small><b>${esc(e.title)}</b>${isStr(e.text)&&e.text?`<p>${esc(e.text)}</p>`:""}${okImg(e.img)?`<img src="${e.img}" alt="">`:""}</li>`).join("");
+ const st=storyItems().map(e=>`<li><small>${esc(fmtD(e.d))}</small><b>${esc(e.title)}</b>${isStr(e.text)&&e.text?`<p>${esc(e.text)}</p>`:""}${stImgs(e).map(im=>`<img src="${im}" alt="">`).join("")}</li>`).join("");
  const lets=[];if(o)Object.entries(L("l",o)).forEach(([k,x])=>{const tx=letterText(o,k,x);if(x&&L("lo",id)[k]&&tx)lets.push({f:o,x,tx})});
  Object.entries(L("l",id)).forEach(([k,x])=>{const tx=letterText(id,k,x);if(x&&tx&&o&&L("lo",o)[k])lets.push({f:id,x,tx})});
  lets.sort((a,b)=>(+a.x.t||0)-(+b.x.t||0));
@@ -1773,7 +1790,7 @@ function vTwo(){const id=ME(),o=partner();
  const mine=Object.entries(L("tl",id)).filter(([k,x])=>x&&Array.isArray(x.s)&&x.s.length===3).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0));
  const theirs=o?Object.entries(L("tl",o)).filter(([k,x])=>x&&Array.isArray(x.s)&&x.s.length===3&&Number.isInteger(x.lie)).sort((a,b)=>(+b[1].t||0)-(+a[1].t||0)):[];
  const tcard=(k,x,mineSide)=>{const g=mineSide?(o?L("tg",o)[k]:null):L("tg",id)[k],gi=g&&Number.isInteger(g.g)?g.g:null,open=mineSide||gi!=null;
-  return `<div class="tl">${x.s.map((s,i)=>!open?`<button class="tlo" data-act="tlg" data-k="${esc(k)}" data-i="${i}">${esc(s)}</button>`:`<div class="tlo ${i===x.lie?"lie":""} ${gi===i?"pick":""}">${esc(s)}${i===x.lie?" <b>· the lie</b>":""}${gi===i?` <i>· ${mineSide?esc(nick(o))+"'s":"your"} guess</i>`:""}</div>`).join("")}
+  return `<div class="ttl">${x.s.map((s,i)=>!open?`<button class="tlo" data-act="tlg" data-k="${esc(k)}" data-i="${i}">${esc(s)}</button>`:`<div class="tlo ${i===x.lie?"lie":""} ${gi===i?"pick":""}">${esc(s)}${i===x.lie?" <b>· the lie</b>":""}${gi===i?` <i>· ${mineSide?esc(nick(o))+"'s":"your"} guess</i>`:""}</div>`).join("")}
   <small>${mineSide?(gi==null?`${o?esc(nick(o)):"They"} hasn't guessed yet`:gi===x.lie?`${esc(nick(o))} caught the lie`:`You fooled ${esc(nick(o))} 😏`):gi==null?"Which one is the lie? Tap it.":gi===x.lie?"You caught it! 🕵️":"Fooled you 😏"}${mineSide?` · <button class="chip" data-act="tldel" data-k="${esc(k)}">${delArm===k?"Tap again to delete":"Delete"}</button>`:""}</small></div>`};
  return `<article class="ch"><header><span class="num">Two truths and a lie</span><h2>Can you spot it?</h2></header>
   <p class="intro">Write two true things and one lie. ${o?esc(nick(o)):"Your partner"} has to guess the lie. 5 points to post, 2 to guess.</p>
@@ -1977,6 +1994,107 @@ function afterRender2(){
  if(settled()){checkPing();notifyCheck();checkMiles();checkContracts()}
  drainCele()}
 setInterval(()=>{if(settled())afterRender()},20000);
+
+/* ---------- Our story: calendar, timeline, dates ---------- */
+let storyView="cal",calM=null,calSel=null,stKind="all",stDraft=null;
+const KICON={m:"🏆",g:"💗",h:"🌧️",a:"🌱"};
+const stImgs=e=>[e.img,...(Array.isArray(e.imgs)?e.imgs:[])].filter(okImg);
+const stDays=e=>{const a=Array.isArray(e.ds)?e.ds.filter(okDate):[];return a.length?[...new Set([e.d,...a])].sort():[e.d]};
+function storyAll(){const items=[];both().forEach(p=>Object.entries(L("st",p)).forEach(([k,e])=>{if(e&&isStr(e.title)&&okDate(e.d))items.push({...e,k,who:p})}));return items.sort((a,b)=>a.d.localeCompare(b.d)||(+a.c||0)-(+b.c||0))}
+function rawEvents(){const out=[];both().forEach(p=>Object.values(L("ev",p)).forEach(e=>{if(e&&isStr(e.t)&&okDate(e.d))out.push({t:e.t,d:e.d,y:!!e.y,i:"📌"})}));
+ both().forEach(p=>{const b=S.players[p]?.bday;if(okDate(b))out.push({t:nick(p)+"'s birthday",d:b,y:true,i:"🎂"})});
+ [["met","The day we met","⭐"],["again","Talking again","💬"]].forEach(([k,t,i])=>{const d=sharedDate(k);if(d)out.push({t,d,y:true,i})});const bt=backTogether();if(bt)out.push({t:"Back together",d:bt,y:true,i:"💞"});return out}
+const mKey=(y,m)=>y+"-"+String(m+1).padStart(2,"0")+"-";
+function dayMap(y,m){const out={},key=d=>out[d]=out[d]||{st:[],ev:[],ph:[]},pre=mKey(y,m);
+ storyAll().forEach(e=>stDays(e).forEach(d=>{if(d.startsWith(pre))key(d).st.push(e)}));
+ rawEvents().forEach(e=>{if(e.y){if(+e.d.slice(0,4)<=y&&e.d.slice(5,7)===pre.slice(5,7))key(pre+e.d.slice(8)).ev.push(e)}else if(e.d.startsWith(pre))key(e.d).ev.push(e)});
+ allPhotos().forEach(p=>{const d=ymd(new Date(+p.t||0));if(d.startsWith(pre))key(d).ph.push(p)});return out}
+const longD=d=>{const x=parseD(d);return x?x.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}):""};
+const shortD=d=>{const x=parseD(d);return x?x.toLocaleDateString(undefined,{day:"numeric",month:"short"}):""};
+const daysLabel=ds=>ds.length===1?fmtD(ds[0]):ds.length<=4?ds.map(shortD).join(", ")+" "+ds[ds.length-1].slice(0,4):shortD(ds[0])+" – "+shortD(ds[ds.length-1])+" · "+ds.length+" days";
+function vStoryHead(){const items=storyAll(),ph=items.reduce((s,e)=>s+stImgs(e).length,0);
+ return `<article class="ch story-head"><header><span class="num">Our story</span><h2>Every chapter of us</h2></header>
+  <div class="seg" role="tablist">${[["cal","📅 Calendar"],["tl","✨ Timeline"],["dates","💗 Our dates"]].map(([k,l])=>`<button role="tab" aria-selected="${storyView===k}" class="${storyView===k?"on":""}" data-act="sview" data-k="${k}">${l}</button>`).join("")}</div>
+  <p class="muted" style="margin:10px 0 0;text-align:center">${plural(items.length,"moment")} · ${plural(ph,"photo")}${items.length?" · since "+esc(fmtD(items[0].d)):""}</p></article>`}
+function vCal(){const t=todayD();if(!calM)calM=[t.getFullYear(),t.getMonth()];const [y,m]=calM,map=dayMap(y,m),first=new Date(y,m,1),start=(first.getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+ const wd=Array.from({length:7},(_,i)=>new Date(2024,0,1+i).toLocaleDateString(undefined,{weekday:"narrow"}));
+ let cells="";for(let i=0;i<start;i++)cells+=`<span class="cday empty"></span>`;
+ for(let i=1;i<=n;i++){const d=ymd(new Date(y,m,i)),x=map[d],img=x?(x.st.flatMap(stImgs)[0]||x.ph[0]?.img):null,cnt=x?x.st.length:0;
+  cells+=`<button class="cday ${d===dstr()?"today":""} ${img?"pic":""} ${calSel&&calSel.has(d)?"sel":""} ${x&&!img&&(cnt||x.ev.length)?"has":""}" data-act="cday" data-d="${d}" ${img?`style="background-image:url('${img}')"`:""} aria-label="${esc(longD(d))}${cnt?", "+plural(cnt,"moment"):""}${x&&x.ev.length?", "+esc(x.ev.map(e=>e.t).join(", ")):""}"><span class="n">${i}</span>${x&&x.ev.length?`<em>${esc(x.ev[0].i)}</em>`:""}${cnt?`<span class="dots">${x.st.slice(0,3).map(e=>`<i class="k-${esc(KINDS.some(k=>k[0]===e.kind)?e.kind:"m")}"></i>`).join("")}</span>`:""}${calSel&&calSel.has(d)?`<span class="tick">✓</span>`:""}</button>`}
+ const list=Object.entries(map).filter(([,x])=>x.st.length||x.ev.length).sort((a,b)=>a[0].localeCompare(b[0]));
+ return `<article class="ch cal-card"><div class="calhd"><button class="navb" data-act="calnav" data-n="-1" aria-label="Previous month">‹</button><div><h2>${esc(first.toLocaleDateString(undefined,{month:"long"}))}</h2><small>${y}</small></div><button class="navb" data-act="calnav" data-n="1" aria-label="Next month">›</button></div>
+  <div class="calwd">${wd.map(w=>`<span>${esc(w)}</span>`).join("")}</div><div class="calg">${cells}</div>
+  <div class="row" style="justify-content:center">${calSel?`<span class="muted" style="align-self:center">${plural(calSel.size,"day")} picked</span><button class="btn" data-act="caladd" ${calSel.size?"":"disabled"}>Add a moment to ${calSel.size>1?"these days":"this day"}</button><button class="btn ghost" data-act="calmulti">Cancel</button>`
+   :`<button class="btn" data-act="stnew">+ Add a moment</button><button class="btn ghost" data-act="calmulti">Pick several days</button>${y!==t.getFullYear()||m!==t.getMonth()?`<button class="chip" data-act="calnav" data-n="0">Today</button>`:""}`}</div>
+  <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px">${calSel?"Tap every day it happened, then add it once.":"Tap a day to see it or add to it. Photos from your album show up too."}</p></article>
+ ${list.length?`<article class="ch"><header><span class="num">This month</span><h2>${esc(first.toLocaleDateString(undefined,{month:"long",year:"numeric"}))}</h2></header><div class="mlist">${list.map(([d,x])=>`<button class="mrow" data-act="cday" data-d="${d}"><span class="mdate"><b>${+d.slice(8)}</b>${esc(parseD(d).toLocaleDateString(undefined,{weekday:"short"}))}</span><span class="mtxt">${x.ev.map(e=>`<small>${esc(e.i)} ${esc(e.t)}</small>`).join("")}${x.st.map(e=>`<b>${KICON[e.kind]||"🏆"} ${esc(e.title)}</b>`).join("")}</span>${(()=>{const im=x.st.flatMap(stImgs)[0];return im?`<img src="${im}" alt="" loading="lazy">`:""})()}</button>`).join("")}</div></article>`:""}`}
+function stCard(e,id){const im=stImgs(e),kd=KINDS.find(x=>x[0]===e.kind)||KINDS[0];
+ return `<li class="k-${kd[0]}"><small>${esc(daysLabel(stDays(e)))} · ${KICON[kd[0]]} ${esc(kd[1])} · ${esc(nick(e.who))}</small><b>${esc(e.title)}</b>${isStr(e.text)&&e.text?`<span>${esc(e.text)}</span>`:""}
+  ${im.length?`<div class="sgal ${im.length===1?"one":""}">${im.map((s,i)=>`<img src="${s}" alt="" loading="lazy" data-act="stimg" data-w="${esc(e.who)}" data-k="${esc(e.k)}" data-i="${i}">`).join("")}</div>`:""}
+  ${e.who===id?`<div class="row" style="margin-top:6px"><button class="chip" data-act="stdel" data-k="${esc(e.k)}">${delArm===e.k?"Tap again to delete":"Delete"}</button></div>`:""}</li>`}
+function vTimeline(){const id=ME(),items=storyAll().filter(e=>stKind==="all"||(e.kind||"m")===stKind);let out="",yr=null,mo=null,open=false;
+ items.forEach(e=>{const y=e.d.slice(0,4),mn=e.d.slice(0,7);if(y!==yr){if(open)out+="</ol>";out+=`<div class="tlyear"><span>${y}</span></div>`;yr=y;mo=null;open=false}
+  if(mn!==mo){if(open)out+="</ol>";out+=`<h3 class="tlmon">${esc(parseD(mn+"-01").toLocaleDateString(undefined,{month:"long"}))}</h3><ol class="tl">`;mo=mn;open=true}out+=stCard(e,id)});if(open)out+="</ol>";
+ return `<article class="ch"><header><span class="num">Timeline</span><h2>Our story so far</h2></header>
+  <p class="intro">The good, the hard and the starting again, in order. 5 points for each moment you add.</p>
+  <div class="row" style="margin-top:0"><button class="btn" data-act="stnew">+ Add a moment</button></div>
+  <div class="chips" style="margin:14px 0">${[["all","All"],...KINDS].map(([k,l])=>`<button class="chip ${stKind===k?"on":""}" data-act="skind" data-k="${k}">${k==="all"?"":KICON[k]+" "}${esc(l)}</button>`).join("")}</div>
+  ${out||`<p class="muted">${stKind==="all"?"Your timeline is empty. Start with the day you met in a Valorant lobby.":"Nothing in this chapter yet."}</p>`}</article>`}
+function vDatesCards(){const id=ME(),my=S.players[id]?.dates||{},evs=allEvents();
+ return `<article class="ch"><header><span class="num">Our dates</span><h2>Where it all started</h2></header>
+  <p class="intro">These power the counters on Today and show up on the calendar every year.</p>
+  <div class="form2"><label>The day we met<input class="in" type="date" id="dMet" value="${esc(okDate(my.met)?my.met:sharedDate("met")||"")}"></label><label>The day we started talking again<input class="in" type="date" id="dAgain" value="${esc(okDate(my.again)?my.again:sharedDate("again")||"")}"></label></div>
+  <div class="row"><button class="btn" data-act="dsave">Save dates</button></div></article>
+ <article class="ch"><header><span class="num">Important dates</span><h2>Never forget</h2></header>
+  <p class="intro">Anniversaries, plans, anything you want counted down. Birthdays from your profiles show up on their own.</p>
+  <div class="form2"><label>What is it?<input class="in" id="evT" maxlength="60" placeholder="e.g. First game together"></label><label>Date<input class="in" type="date" id="evD"></label></div>
+  <label class="spot" style="border:0"><input type="checkbox" id="evY" checked><span>Repeat every year</span></label>
+  <div class="row"><button class="btn" data-act="evadd">Add date</button></div>
+  <div style="margin-top:14px">${evs.length?evs.map(e=>{const n=dayDiff(todayD(),e.next);return `<div class="evr"><span><b>${esc(e.t)}</b><small>${esc(fmtD(ymd(e.next)))}${e.y?" · every year":""}</small></span><span class="cd">${n===0?"Today":n===1?"Tomorrow":"in "+n+" days"}</span>${!e.auto&&e.who===id?`<button class="chip" data-act="evdel" data-k="${esc(e.k)}">${delArm===e.k?"Sure?":"Delete"}</button>`:""}</div>`}).join(""):`<p class="muted">No upcoming dates yet.</p>`}</div></article>`}
+function vStory(){return vStoryHead()+(storyView==="tl"?vTimeline():storyView==="dates"?vDatesCards():vCal())}
+
+/* the day sheet and the add-a-moment sheet */
+function sheet(html){const lb=$("lb");lb.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;lb.hidden=false;lb.classList.add("lb-sheet");lb.querySelector(".sheet [data-lb],.sheet input")?.focus()}
+function openDay(d){const t=parseD(d);const x=dayMap(t.getFullYear(),t.getMonth())[d]||{st:[],ev:[],ph:[]},id=ME();
+ sheet(`<div class="shd"><div><small>${esc(t.toLocaleDateString(undefined,{weekday:"long"}))}</small><h2>${esc(t.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}))}</h2></div><button class="wx2" data-lb="close" aria-label="Close">✕</button></div>
+  ${x.ev.map(e=>`<p class="evp">${esc(e.i)} ${esc(e.t)}</p>`).join("")}
+  ${x.st.length?`<ol class="tl">${x.st.map(e=>stCard(e,id).replace(/data-act="stdel"/,'data-lb="stdel"').replace(/data-act="stimg"/g,'data-lb="stimg"')).join("")}</ol>`:`<p class="muted">Nothing saved for this day yet.</p>`}
+  ${x.ph.length?`<h3 class="grp">From the album</h3><div class="sgal">${x.ph.map(p=>`<img src="${p.img}" alt="${esc(isStr(p.cap)?p.cap:"")}" loading="lazy">`).join("")}</div>`:""}
+  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-lb="sadd" data-d="${d}">+ Add a moment to this day</button></div>`)}
+function openAdd(dates){stDraft={dates:[...new Set(dates.filter(okDate))].sort(),imgs:[]};if(!stDraft.dates.length)stDraft.dates=[dstr()];
+ sheet(`<div class="shd"><div><small>Our story</small><h2>Add a moment</h2></div><button class="wx2" data-lb="close" aria-label="Close">✕</button></div>
+  <h3 class="grp">When</h3><div class="chips" id="sDates"></div>
+  <div class="row" style="margin-top:6px"><input class="in" type="date" id="sDateIn" style="flex:1;min-width:150px"><button class="btn ghost" data-lb="sdadd">Add another day</button></div>
+  <label class="lbl">Title<input class="in" id="sT" maxlength="80" placeholder="e.g. Our first duo win"></label>
+  <label class="lbl">What happened<textarea id="sX" maxlength="1500" placeholder="Tell the story"></textarea></label>
+  <h3 class="grp">Kind of moment</h3><div class="chips" id="sKind">${KINDS.map(([k,l],i)=>`<button class="chip ${i===0?"on":""}" data-lb="skind" data-k="${k}">${KICON[k]} ${esc(l)}</button>`).join("")}</div>
+  <h3 class="grp">Photos <span class="muted" style="text-transform:none;letter-spacing:0">(up to 4)</span></h3>
+  <div class="sprev" id="sPrev"></div><label class="btn ghost" style="display:inline-flex;align-items:center">Choose photos<input type="file" id="sFiles" accept="image/*" multiple hidden></label> <span class="muted" id="sStat"></span>
+  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-lb="ssave">Save to our story</button></div>`);
+ stDraft.kind="m";drawDraft()}
+function drawDraft(){const d=$("sDates"),p=$("sPrev");if(!stDraft)return;
+ if(d)d.innerHTML=stDraft.dates.map(x=>`<span class="chip on">${esc(fmtD(x))}${stDraft.dates.length>1?` <button class="x" data-lb="sdrm" data-d="${x}" aria-label="Remove ${esc(fmtD(x))}">✕</button>`:""}</span>`).join("");
+ if(p)p.innerHTML=stDraft.imgs.map((s,i)=>`<span><img src="${s}" alt=""><button class="x" data-lb="sirm" data-i="${i}" aria-label="Remove photo">✕</button></span>`).join("")}
+async function draftFiles(input){const fs=[...(input.files||[])].slice(0,4-stDraft.imgs.length),st=$("sStat");if(!fs.length){if(input.files&&input.files.length)toast("That's 4 photos already.");return}
+ if(st)st.textContent="Preparing…";for(const f of fs){if(f.type&&!/^image\//.test(f.type))continue;try{stDraft.imgs.push(await shrink(f,1100,180000))}catch{toast("Couldn't read one of those photos.")}drawDraft()}
+ if(st)st.textContent="";input.value=""}
+async function saveDraft(b){const t=($("sT")?.value||"").trim().slice(0,80);if(!t){toast("Give it a title.");return}const dr=stDraft;if(!dr||!dr.dates.length)return;b.disabled=true;
+ const rec={d:dr.dates[0],title:t,text:($("sX")?.value||"").trim().slice(0,1500),kind:KINDS.some(k=>k[0]===dr.kind)?dr.kind:"m",c:Date.now()};
+ if(dr.dates.length>1)rec.ds=dr.dates.slice(0,60);if(dr.imgs[0])rec.img=dr.imgs[0];if(dr.imgs.length>1)rec.imgs=dr.imgs.slice(1,4);
+ const ok=await addDoc("st",rec);b.disabled=false;if(!ok)return;stDraft=null;calSel=null;const p=parseD(rec.d);calM=[p.getFullYear(),p.getMonth()];$("lb").hidden=true;$("lb").classList.remove("lb-sheet");sfx("bubble");toast("Added to your story 💞");render()}
+$("lb").addEventListener("change",e=>{if(e.target.id==="sFiles"&&stDraft)draftFiles(e.target)});
+$("lb").addEventListener("click",async e=>{const b=e.target.closest("[data-lb]");if(!b)return;const k=b.dataset.lb;
+ if(k==="close")$("lb").classList.remove("lb-sheet");
+ if(k==="sadd"){openAdd([b.dataset.d]);return}
+ if(k==="sdadd"){const v=$("sDateIn")?.value;if(!okDate(v)){toast("Pick a date first.");return}if(!stDraft.dates.includes(v))stDraft.dates=[...stDraft.dates,v].sort();$("sDateIn").value="";drawDraft();return}
+ if(k==="sdrm"){stDraft.dates=stDraft.dates.filter(x=>x!==b.dataset.d);drawDraft();return}
+ if(k==="sirm"){stDraft.imgs.splice(+b.dataset.i,1);drawDraft();return}
+ if(k==="skind"){stDraft.kind=b.dataset.k;document.querySelectorAll("#sKind .chip").forEach(c=>c.classList.toggle("on",c===b));return}
+ if(k==="ssave"){saveDraft(b);return}
+ if(k==="stimg"){const im=e.target.closest("img");if(im)bigImg(im.src);return}
+ if(k==="stdel"){const key=b.dataset.k;ask("Delete this moment from your story?","Delete",async()=>{await delDoc("st",key);$("lb").hidden=true;$("lb").classList.remove("lb-sheet");toast("Deleted")});return}});
+function bigImg(src){const lb=$("lb");lb.classList.remove("lb-sheet");lb.innerHTML=`<img src="${src}" alt=""><div class="row" style="justify-content:center"><button class="btn" data-lb="close">Close</button></div>`;lb.hidden=false}
+new MutationObserver(()=>{if($("lb").hidden)$("lb").classList.remove("lb-sheet")}).observe($("lb"),{attributes:true,attributeFilter:["hidden"]});
 
 /* ---------- boot ---------- */
 function watch(id){
