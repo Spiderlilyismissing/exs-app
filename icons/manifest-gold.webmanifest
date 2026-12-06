@@ -1,0 +1,30 @@
+{
+  "name": "Exs Who Can't Stay Exs",
+  "short_name": "Exs",
+  "description": "A private space for two exes: questions, closure, a second chance.",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b1631",
+  "theme_color": "#2b1631",
+  "icons": [
+    {
+      "src": "icon-192-gold.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512-gold.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable-512-gold.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "../"
+}
