@@ -5,8 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Exs Who Can&#39;t Stay Exs</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b1631'/%3E%3Cpath d='M12 32 Q12 12 32 12 Q52 12 52 32 Q47 28 42 32 Q37 28 32 32 Q27 28 22 32 Q17 28 12 32Z' fill='%23e98aa8'/%3E%3Cg stroke='%23e98aa8' stroke-width='3' fill='none' stroke-linecap='round'%3E%3Cpath d='M18 34 q-3 8 1 16'/%3E%3Cpath d='M27 34 q3 9 -1 18'/%3E%3Cpath d='M37 34 q-3 9 1 18'/%3E%3Cpath d='M46 34 q3 8 -1 16'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Nunito:wght@400;600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>/* fonts are stored with the app, so nothing downloads from outside */
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/Caveat-60fd7f.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/Caveat-14ecf1.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/Caveat-60fd7f.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/Caveat-14ecf1.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/Nunito-012b61.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/Nunito-798ec6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/Nunito-012b61.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/Nunito-798ec6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/Nunito-012b61.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/Nunito-798ec6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: swap; src: url(fonts/PlayfairDisplay-b7284b.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: swap; src: url(fonts/PlayfairDisplay-1a295b.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/PlayfairDisplay-bcc39c.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/PlayfairDisplay-b3b839.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
 <style>
 /* VOICE: playful, mock-official, a little dramatic — a private little world for two exes
    IDEA: a pretty handbook-meets-diary with daily questions, mini games, dates, an album and ranks
@@ -719,7 +733,9 @@ function banner(){
  if(!canWrite)return `<div class="banner">${window.__host==="firebase"?"Your account isn't on this app's access list yet, so you can't save. Add your email to the Firestore rules (see the README).":"You can look around but can't save yet. Ask for Contributor or Editor access in the Share menu."}</div>`;
  return loadNote?`<div class="banner">${esc(loadNote)}</div>`:"";
 }
+function soon(){if(soon.q)return;soon.q=setTimeout(()=>{soon.q=0;render()},40)}
 function render(){
+ clearTimeout(soon.q);soon.q=0;
  if(busy()){pending=true;return}
  renderBar();const v=$("view");
  if(mode==="loading"||(mode==="shared"&&!gotPlayers)){v.innerHTML=`<article class="ch"><p class="muted">Loading your world…</p></article>`;return}
@@ -744,7 +760,7 @@ function reveal(q){
 }
 function emoGrid(act,sel){return `<div class="emos">${EMO.map(e=>`<button class="emo ${sel===e[0]?"on":""}" data-act="${act}" data-m="${esc(e[0])}" aria-pressed="${sel===e[0]}">${moodPic(e[0],56)}<span>${esc(e[0])}</span></button>`).join("")}</div>`}
 
-function vToday(){return getAppCard()+vComing()+vTank()+vPulse()+vCountdown(true)+vStickies()+vDrop()+vOnThisDay()+vLoveTip()+vCollection()+vCounter()+vTodayCore()+vMenu()}
+function vToday(){return vComing()+vTank()+vPulse()+vCountdown(true)+vStickies()+vDrop()+vOnThisDay()+vLoveTip()+vCollection()+vCounter()+vTodayCore()+vMenu()}
 function vTodayCore(){
  const id=ME(),o=partner(),q=todayQ(),mine=ansOf(id,q),c=QC[q],mood=dayOf(id).mood,tm=o?dayOf(o).mood:null;
  const left=ALLQ.filter(x=>!ansOf(id,x)).length,dcount=Object.values(allAns(id)).filter(r=>r&&r.d&&isStr(r.a)).length;
@@ -1928,7 +1944,7 @@ function vSongs(){const id=ME(),items=[];both().forEach(p=>Object.entries(L("son
   <label class="lbl">Goes with a story moment (optional)<select class="in" id="sgSt"><option value="">None</option>${storyAll().slice().reverse().map(e=>`<option value="${esc(e.k)}">${esc(fmtD(e.d))} · ${esc(e.title)}</option>`).join("")}</select></label><label class="lbl">Link (optional)<input class="in" id="sgL" maxlength="390" placeholder="https://"></label><label class="lbl">Why this song? (optional)<input class="in" id="sgN" maxlength="160"></label>
   <div class="row"><button class="btn" data-act="sgadd">Add to playlist</button></div>
   <div style="margin-top:14px">${items.length?items.map((x,i)=>`<div class="song"><span class="no">${items.length-i}</span><div><b>${esc(x.title)}</b>${isStr(x.artist)&&x.artist?`<small>${esc(x.artist)}</small>`:""}${isStr(x.note)&&x.note?`<p>${esc(x.note)}</p>`:""}${(()=>{const m=x.st&&storyAll().find(e=>e.k===x.st);return m?`<small>🎞️ Goes with “${esc(m.title)}”</small>`:""})()}<small>Added by ${esc(nick(x.who))}</small>
-   <div class="row" style="margin-top:4px"><a class="chip" target="_blank" rel="noopener noreferrer" href="${esc(okLink(x.link)?x.link:"https://open.spotify.com/search/"+encodeURIComponent(x.title+" "+(x.artist||"")))}">${okLink(x.link)?"Play":"Find on Spotify"}</a>${x.who===id?`<button class="chip" data-act="sgdel" data-k="${esc(x.k)}">${delArm===x.k?"Tap again to remove":"Remove"}</button>`:""}</div></div></div>`).join(""):`<p class="muted">No songs yet. Start with the one that's stuck in your head.</p>`}</div></article>`}
+   <div class="row" style="margin-top:4px">${okLink(x.link)?`<a class="chip" target="_blank" rel="noopener noreferrer" href="${esc(x.link)}">Play</a>`:""}${x.who===id?`<button class="chip" data-act="sgdel" data-k="${esc(x.k)}">${delArm===x.k?"Tap again to remove":"Remove"}</button>`:""}</div></div></div>`).join(""):`<p class="muted">No songs yet. Start with the one that's stuck in your head.</p>`}</div></article>`}
 const myTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{return ""}};
 function tzTime(tz){try{return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",timeZone:tz||undefined})}catch{return null}}
 function tzOff(tz){try{const d=new Date(),a=new Date(d.toLocaleString("en-US",{timeZone:tz})),b=new Date(d.toLocaleString("en-US"));return Math.round((a-b)/36e5)}catch{return 0}}
@@ -2452,19 +2468,19 @@ function lastMonth(){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);
 /* ---------- boot ---------- */
 function watch(id){
  if(watched.has(id))return;watched.add(id);ensure(id);
- const fail=e=>{if(e&&e.code==="revoked"){mode="local";render()}};
- db.collection("p/"+id+"/a").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")o[d.id]=x});S.days[id]=o;render()},fail);
- db.collection("p/"+id+"/d").orderBy("t","desc").limit(300).onSnapshot(s=>{S.diary[id]=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>typeof x.text==="string");render()},fail);
- db.collection("p/"+id+"/ph").orderBy("t","desc").limit(150).onSnapshot(s=>{S.photos[id]=s.docs.map(d=>({...d.data(),id:d.id}));render()},fail);
- db.collection("p/"+id+"/q").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data(),q=JARKEY[d.id];if(q&&x&&isStr(x.text))o[q]={a:x.text,t:x.t}});S.jar[id]=o;render()},fail);
- const wkSnap=kind=>s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(/^\d{4}-\d\d-\d\d$/.test(d.id)&&x&&x.h&&typeof x.h==="object")o[d.id]=x});S[kind][id]=o;render()};
+ const fail=e=>{if(e&&e.code==="revoked"){mode="local";soon()}};
+ db.collection("p/"+id+"/a").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")o[d.id]=x});S.days[id]=o;soon()},fail);
+ db.collection("p/"+id+"/d").orderBy("t","desc").limit(300).onSnapshot(s=>{S.diary[id]=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>typeof x.text==="string");soon()},fail);
+ db.collection("p/"+id+"/ph").orderBy("t","desc").limit(150).onSnapshot(s=>{S.photos[id]=s.docs.map(d=>({...d.data(),id:d.id}));soon()},fail);
+ db.collection("p/"+id+"/q").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data(),q=JARKEY[d.id];if(q&&x&&isStr(x.text))o[q]={a:x.text,t:x.t}});S.jar[id]=o;soon()},fail);
+ const wkSnap=kind=>s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(/^\d{4}-\d\d-\d\d$/.test(d.id)&&x&&x.h&&typeof x.h==="object")o[d.id]=x});S[kind][id]=o;soon()};
  db.collection("p/"+id+"/w").onSnapshot(wkSnap("wk"),fail);
- db.collection("p/"+id+"/hz").onSnapshot(s=>{S.hz=S.hz||{};const d=s.docs.find(x=>x.id==="pic");const x=d&&d.data();if(x&&okImg(x.img))S.hz[id]=x;else delete S.hz[id];render()},fail);
+ db.collection("p/"+id+"/hz").onSnapshot(s=>{S.hz=S.hz||{};const d=s.docs.find(x=>x.id==="pic");const x=d&&d.data();if(x&&okImg(x.img))S.hz[id]=x;else delete S.hz[id];soon()},fail);
  db.collection("p/"+id+"/f").onSnapshot(wkSnap("fb"),fail);
- db.collection("p/"+id+"/z").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")o[d.id]=x});const live=JSON.stringify(o.live||null)!==JSON.stringify(((S.z||{})[id]||{}).live||null);S.z[id]=o;if(id!==me&&o.pk)checkPing();if(id!==me&&o.need)checkNeed();if(["today","play","close"].includes(route)||live&&route==="play"||!settled())render();else afterRender()},fail);
- LISTS.forEach(c=>db.collection("p/"+id+"/"+c).limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(okId(d.id)&&x&&typeof x==="object")o[d.id]=x});S[c][id]=o;if(c==="l"&&id===me&&sealOn()&&!s.metadata.fromCache)migrateLetters(id);render()},fail));
- if(id===me&&sealOn())db.collection("s/"+id+"/l").limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&isStr(x.text))o[d.id]=x.text});SEAL[id]=o;render()},fail);
- db.collection("p/"+id+"/x").limit(1000).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data(),q=JMAP[d.id]||d.id;if(QT[q]&&x&&isStr(x.a)&&(!o[q]||(+x.e||0)>(+o[q].e||0)))o[q]=x});S.ans[id]=o;render()},fail);
+ db.collection("p/"+id+"/z").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")o[d.id]=x});const live=JSON.stringify(o.live||null)!==JSON.stringify(((S.z||{})[id]||{}).live||null);S.z[id]=o;if(id!==me&&o.pk)checkPing();if(id!==me&&o.need)checkNeed();if(["today","play","close"].includes(route)||live&&route==="play"||!settled())soon();else afterRender()},fail);
+ LISTS.forEach(c=>db.collection("p/"+id+"/"+c).limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(okId(d.id)&&x&&typeof x==="object")o[d.id]=x});S[c][id]=o;if(c==="l"&&id===me&&sealOn()&&!s.metadata.fromCache)migrateLetters(id);soon()},fail));
+ if(id===me&&sealOn())db.collection("s/"+id+"/l").limit(500).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&isStr(x.text))o[d.id]=x.text});SEAL[id]=o;soon()},fail);
+ db.collection("p/"+id+"/x").limit(1000).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data(),q=JMAP[d.id]||d.id;if(QT[q]&&x&&isStr(x.a)&&(!o[q]||(+x.e||0)>(+o[q].e||0)))o[q]=x});S.ans[id]=o;soon()},fail);
 }
 async function boot(){
  applyTheme();
@@ -2475,16 +2491,16 @@ async function boot(){
  else{
   mode="shared";
   try{const c=await user.can("data.write");if(c===false)canWrite=false}catch{}
-  const timer=setTimeout(()=>{loadNote="Still connecting. Your latest updates may not show yet.";render()},10000);
+  const timer=setTimeout(()=>{loadNote="Still connecting. Your latest updates may not show yet.";soon()},10000);
   db.collection("p").onSnapshot(s=>{
    const pl={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")pl[d.id]=x});
    if(S.players[me]&&!pl[me])pl[me]=S.players[me];
    S.players=pl;gotPlayers=true;Object.keys(pl).forEach(watch);
    if(!s.metadata.fromCache){clearTimeout(timer);if(loadNote){loadNote=""}}
-   render();
-  },e=>{clearTimeout(timer);gotPlayers=true;if(e&&e.code==="revoked"){mode="local";db=null}else loadNote="Couldn't reach your shared data. Check your connection.";render()});
+   soon();
+  },e=>{clearTimeout(timer);gotPlayers=true;if(e&&e.code==="revoked"){mode="local";db=null}else loadNote="Couldn't reach your shared data. Check your connection.";soon()});
   watch(me);
-  db.collection("data/users/"+me+"/cl").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(okId(d.id)&&x&&isStr(x.text))o[d.id]=x});PRIV.cl=o;render()},()=>{});
+  db.collection("data/users/"+me+"/cl").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(okId(d.id)&&x&&isStr(x.text))o[d.id]=x});PRIV.cl=o;soon()},()=>{});
  }
  await loadLock();
  lstate=lockHash?"enter":"create";showLock();

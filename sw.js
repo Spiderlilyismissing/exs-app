@@ -1,6 +1,6 @@
 // Lets the app open fast and work offline. The page is always fetched fresh
 // when online, so updates show up on the next open.
-const CACHE = "exs-v7";
+const CACHE = "exs-v8";
 const CORE = ["./", "index.html", "config.js", "firebase.js", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
@@ -15,7 +15,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   const same = url.origin === location.origin;
-  const staticCdn = /(^|\.)gstatic\.com$|fonts\.googleapis\.com$/.test(url.hostname);
+  const staticCdn = /(^|\.)gstatic\.com$/.test(url.hostname);
   if (!same && !staticCdn) return; // Firestore and sign-in traffic go straight through
   const fresh = same && (req.mode === "navigate" || /\.(html|js|webmanifest)$/.test(url.pathname) || url.pathname.endsWith("/"));
   if (fresh) {

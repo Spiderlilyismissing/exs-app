@@ -1,0 +1,1 @@
+The fonts in this folder (Playfair Display, Nunito, Caveat) are from Google Fonts and are free to use under the SIL Open Font License 1.1 (https://openfontlicense.org).
